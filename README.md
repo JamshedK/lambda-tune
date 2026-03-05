@@ -53,7 +53,7 @@ where the benchmark results are saved, and `$DBMS` the database system to tune (
 ### Getting configurations from the LLM
 Users can either use the already existing configurations under the `configs` directory, or, create their own. To do so,
 the `config_gen true` argument has to be provided. In that case, the OpenAI API key have to be set using the 
-`OPENAI_API_KEY` environmental variable.
+`LAMBDATUNE_OPENAI_API_KEY` environmental variable.
 
 ### Examples
 1. To run the Join Order Benchmark over Postgres using the provided `tpch_postgres_1` configuration directory, 

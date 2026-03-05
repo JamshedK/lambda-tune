@@ -2,3 +2,8 @@ __pycache__/
 benchbase/
 .venv/
 tmp/
+tests/
+new_config/
+
+final_data/
+gurobi.lic

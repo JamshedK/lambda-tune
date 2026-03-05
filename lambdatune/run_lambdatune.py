@@ -83,10 +83,10 @@ if __name__ == "__main__":
                                             num_cores=cores,
                                             num_configs=3)
 
-    timeouts = [120]
+    timeouts = [350]
 
     configurations = ConfigurationSelector.load_configs(llm_configs_dir, system=system)
-
+    
     for timeout in timeouts:
         selector = ConfigurationSelector(configs=configurations,
                                          driver=driver,

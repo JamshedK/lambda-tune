@@ -8,12 +8,12 @@ from lambdatune.utils import get_llm, get_openai_key
 
 
 encoding = tiktoken.encoding_for_model(get_llm())
-openai.api_key = os.getenv("OPENAI_API_KEY")
+openai.api_key = os.getenv("LAMBDATUNE_OPENAI_API_KEY")
 
 
 def get_response(text: str, temperature: float):
     response = openai.ChatCompletion.create(
-        model="gpt-4",
+        model="gpt-4o",
         messages=[
             {"role": "system", "content": "You are a helpful Database Administrator."},
             {"role": "user", "content": text}
