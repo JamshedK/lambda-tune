@@ -1,0 +1,2810 @@
+Starting Lambda-Tune run 3 at Sun Feb  8 18:11:07 UTC 2026
+Start time: 2026-02-08 18:11:07
+Start time (Unix): 1770574267
+Running PostgreSQL recovery script...
+📦 Removing corrupted postgresql.auto.conf...
+🔁 Restarting PostgreSQL 14 ...
+RAN command pg_ctlcluster 14 main restart
+Waiting 5 seconds for initial startup...
+⏳ Waiting for PostgreSQL to be ready...
+✅ PostgreSQL 14 is ready!
+/home/karimnazarovj/lambda-tune/lambdatune/utils.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+INFO:root:LLM Config Dir: new_config
+INFO:root:Getting DBMS driver for POSTGRES with user postgres and db tpch_1_template
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Set parameter WLSAccessID
+INFO:gurobipy:Set parameter WLSAccessID
+Set parameter WLSSecret
+INFO:gurobipy:Set parameter WLSSecret
+Set parameter LicenseID to value 2776476
+INFO:gurobipy:Set parameter LicenseID to value 2776476
+Academic license 2776476 - for non-commercial use only - registered to ja___@ou.edu
+INFO:gurobipy:Academic license 2776476 - for non-commercial use only - registered to ja___@ou.edu
+DEBUG:openai:message='Request to OpenAI API' method=post path=https://api.openai.com/v1/chat/completions
+DEBUG:openai:api_version=None data='{"model": "gpt-4o", "messages": [{"role": "system", "content": "You are a helpful Database Administrator."}, {"role": "user", "content": "Recommend some configuration parameters for postgres to optimize the system\'s performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).\\n\\nEach row in the following list has the following format:\\n{a join key A}:{all the joins with A in the workload}.\\n\\nsupplier.s_nationkey: [\'nation.n_nationkey\']\\nnation.n_regionkey: [\'region.r_regionkey\']\\npartsupp.ps_suppkey: [\'supplier.s_suppkey\']\\npartsupp.ps_partkey: [\'part.p_partkey\']\\norders.o_custkey: [\'customer.c_custkey\']\\nlineitem.l_orderkey: [\'lineitem.l_orderkey\', \'orders.o_orderkey\']\\ncustomer.c_nationkey: [\'nation.n_nationkey\']\\nlineitem.l_partkey: [\'lineitem.l_partkey\', \'part.p_partkey\']\\norders.o_orderkey: [\'lineitem.l_orderkey\']\\ncustomer.c_custkey: [\'orders.o_custkey\']\\nsupplier.s_suppkey: [\'--\', \'lineitem.l_suppkey\', \'partsupp.ps_suppkey\']\\npart.p_partkey: [\'lineitem.l_partkey\']\\nnation.n_nationkey: [\'supplier.s_nationkey\']\\nlineitem.l_suppkey: [\'supplier.s_suppkey\']\\n\\nThe workload runs on a system with the following specs:memory: 32GiB\\ncores: 4\\n\\nYour response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.\\n{\\n\\tcommands: [list of the SQL commands]\\n}"}], "temperature": 0.2, "max_tokens": 4096}' message='Post details'
+DEBUG:urllib3.util.retry:Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.openai.com:443
+DEBUG:urllib3.connectionpool:https://api.openai.com:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+DEBUG:openai:message='OpenAI API response' path=https://api.openai.com/v1/chat/completions processing_ms=3587 request_id=req_ccb39f55854246efb6ae33db1de9bf3b response_code=200
+DEBUG:openai:message='Request to OpenAI API' method=post path=https://api.openai.com/v1/chat/completions
+DEBUG:openai:api_version=None data='{"model": "gpt-4o", "messages": [{"role": "system", "content": "You are a helpful Database Administrator."}, {"role": "user", "content": "Recommend some configuration parameters for postgres to optimize the system\'s performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).\\n\\nEach row in the following list has the following format:\\n{a join key A}:{all the joins with A in the workload}.\\n\\nsupplier.s_nationkey: [\'nation.n_nationkey\']\\nnation.n_regionkey: [\'region.r_regionkey\']\\npartsupp.ps_suppkey: [\'supplier.s_suppkey\']\\npartsupp.ps_partkey: [\'part.p_partkey\']\\norders.o_custkey: [\'customer.c_custkey\']\\nlineitem.l_orderkey: [\'lineitem.l_orderkey\', \'orders.o_orderkey\']\\ncustomer.c_nationkey: [\'nation.n_nationkey\']\\nlineitem.l_partkey: [\'lineitem.l_partkey\', \'part.p_partkey\']\\norders.o_orderkey: [\'lineitem.l_orderkey\']\\ncustomer.c_custkey: [\'orders.o_custkey\']\\nsupplier.s_suppkey: [\'--\', \'lineitem.l_suppkey\', \'partsupp.ps_suppkey\']\\npart.p_partkey: [\'lineitem.l_partkey\']\\nnation.n_nationkey: [\'supplier.s_nationkey\']\\nlineitem.l_suppkey: [\'supplier.s_suppkey\']\\n\\nThe workload runs on a system with the following specs:memory: 32GiB\\ncores: 4\\n\\nYour response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.\\n{\\n\\tcommands: [list of the SQL commands]\\n}"}], "temperature": 0.2, "max_tokens": 4096}' message='Post details'
+DEBUG:urllib3.connectionpool:https://api.openai.com:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+DEBUG:openai:message='OpenAI API response' path=https://api.openai.com/v1/chat/completions processing_ms=3650 request_id=req_8964a3fbcea54970b32e745634dff1c2 response_code=200
+DEBUG:openai:message='Request to OpenAI API' method=post path=https://api.openai.com/v1/chat/completions
+DEBUG:openai:api_version=None data='{"model": "gpt-4o", "messages": [{"role": "system", "content": "You are a helpful Database Administrator."}, {"role": "user", "content": "Recommend some configuration parameters for postgres to optimize the system\'s performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).\\n\\nEach row in the following list has the following format:\\n{a join key A}:{all the joins with A in the workload}.\\n\\nsupplier.s_nationkey: [\'nation.n_nationkey\']\\nnation.n_regionkey: [\'region.r_regionkey\']\\npartsupp.ps_suppkey: [\'supplier.s_suppkey\']\\npartsupp.ps_partkey: [\'part.p_partkey\']\\norders.o_custkey: [\'customer.c_custkey\']\\nlineitem.l_orderkey: [\'lineitem.l_orderkey\', \'orders.o_orderkey\']\\ncustomer.c_nationkey: [\'nation.n_nationkey\']\\nlineitem.l_partkey: [\'lineitem.l_partkey\', \'part.p_partkey\']\\norders.o_orderkey: [\'lineitem.l_orderkey\']\\ncustomer.c_custkey: [\'orders.o_custkey\']\\nsupplier.s_suppkey: [\'--\', \'lineitem.l_suppkey\', \'partsupp.ps_suppkey\']\\npart.p_partkey: [\'lineitem.l_partkey\']\\nnation.n_nationkey: [\'supplier.s_nationkey\']\\nlineitem.l_suppkey: [\'supplier.s_suppkey\']\\n\\nThe workload runs on a system with the following specs:memory: 32GiB\\ncores: 4\\n\\nYour response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.\\n{\\n\\tcommands: [list of the SQL commands]\\n}"}], "temperature": 0.2, "max_tokens": 4096}' message='Post details'
+DEBUG:urllib3.connectionpool:https://api.openai.com:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+DEBUG:openai:message='OpenAI API response' path=https://api.openai.com/v1/chat/completions processing_ms=3691 request_id=req_5dedd8642c9c4100966bf0f90cacb166 response_code=200
+INFO:root:Initializing Configuration Selector with the following parameters
+INFO:root:Reset Command: ALTER SYSTEM RESET ALL;
+INFO:root:Enable Query Scheduler: False
+INFO:root:Adaptive Tiimeout: True
+INFO:root:Create All Indexes First: False
+INFO:root:Create Indexes: False
+INFO:root:Drop Indexes: False
+INFO:root:Initial Timeout Seconds: 200
+INFO:root:Timeout Interval: 10
+INFO:root:Max Rounds: 5
+INFO:root:Benchmark Name: tpch
+INFO:root:System: POSTGRES
+INFO:root:Results dir: ./test
+INFO:root:Resetting configuration
+INFO:root:Resetting Postgres configuration
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+DEBUG:root:Resetting config took: 0.011136531829833984
+INFO:root:Resetting Postgres
+INFO:root:Setting config: ALTER SYSTEM SET shared_buffers = '8GB';
+INFO:root:Setting config: ALTER SYSTEM SET effective_cache_size = '24GB';
+INFO:root:Setting config: ALTER SYSTEM SET effective_io_concurrency = 200;
+INFO:root:Setting config: ALTER SYSTEM SET max_worker_processes = 4;
+INFO:root:Setting config: ALTER SYSTEM SET random_page_cost = 1.1;
+INFO:root:Setting config: ALTER SYSTEM SET work_mem = '256MB';
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers_per_gather = 2;
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers = 4;
+INFO:root:Setting config: ALTER SYSTEM SET maintenance_work_mem = '2GB';
+INFO:root:Restarting Postgres
+INFO:root:Done!
+INFO:root:waiting 5 secs...
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+INFO:root:Trying config: config_tpch_tokens_9223372036854775807_0.2_1770574279
+INFO:root:Running query: q1_1 with timeout: 200
+INFO:root:Running query: q1_2 with timeout: 197.87834906578064
+INFO:root:Running query: q1_3 with timeout: 196.1707057952881
+INFO:root:Running query: q1_4 with timeout: 194.48762249946594
+INFO:root:Running query: q1_5 with timeout: 192.78794622421265
+INFO:root:Running query: q1_6 with timeout: 191.07837510108948
+INFO:root:Running query: q1_7 with timeout: 189.36922955513
+INFO:root:Running query: q1_8 with timeout: 187.69399690628052
+INFO:root:Running query: q1_9 with timeout: 185.99323081970215
+INFO:root:Running query: q1_10 with timeout: 184.30112147331238
+INFO:root:Running query: q2_1 with timeout: 182.6107461452484
+INFO:root:Running query: q2_2 with timeout: 182.23787379264832
+INFO:root:Running query: q2_3 with timeout: 182.03110122680664
+INFO:root:Running query: q2_4 with timeout: 181.83153915405273
+INFO:root:Running query: q2_5 with timeout: 181.63402199745178
+INFO:root:Running query: q2_6 with timeout: 181.43149399757385
+INFO:root:Running query: q2_7 with timeout: 181.23147463798523
+INFO:root:Running query: q2_8 with timeout: 181.0307741165161
+INFO:root:Running query: q2_9 with timeout: 180.8354470729828
+INFO:root:Running query: q2_10 with timeout: 180.63680386543274
+INFO:root:Running query: q3_1 with timeout: 180.43796515464783
+INFO:root:Running query: q3_2 with timeout: 179.8052806854248
+INFO:root:Running query: q3_3 with timeout: 179.34498023986816
+INFO:root:Running query: q3_4 with timeout: 178.89273357391357
+INFO:root:Running query: q3_5 with timeout: 178.44764113426208
+INFO:root:Running query: q3_6 with timeout: 177.99196076393127
+INFO:root:Running query: q3_7 with timeout: 177.55065655708313
+INFO:root:Running query: q3_8 with timeout: 177.07839179039001
+INFO:root:Running query: q3_9 with timeout: 176.63004517555237
+INFO:root:Running query: q3_10 with timeout: 176.13633060455322
+INFO:root:Running query: q4_1 with timeout: 175.6677029132843
+INFO:root:Running query: q4_2 with timeout: 175.49285793304443
+INFO:root:Running query: q4_3 with timeout: 175.31874418258667
+INFO:root:Running query: q4_4 with timeout: 175.14315605163574
+INFO:root:Running query: q4_5 with timeout: 174.96874570846558
+INFO:root:Running query: q4_6 with timeout: 174.79484224319458
+INFO:root:Running query: q4_7 with timeout: 174.6210913658142
+INFO:root:Running query: q4_8 with timeout: 174.45184993743896
+INFO:root:Running query: q4_9 with timeout: 174.28802061080933
+INFO:root:Running query: q4_10 with timeout: 174.1234073638916
+INFO:root:Running query: q5_1 with timeout: 173.95740580558777
+INFO:root:Running query: q5_2 with timeout: 173.6931676864624
+INFO:root:Running query: q5_3 with timeout: 173.41784524917603
+INFO:root:Running query: q5_4 with timeout: 173.14514875411987
+INFO:root:Running query: q5_5 with timeout: 172.86827445030212
+INFO:root:Running query: q5_6 with timeout: 172.580224275589
+INFO:root:Running query: q5_7 with timeout: 172.3106279373169
+INFO:root:Running query: q5_8 with timeout: 172.02724695205688
+INFO:root:Running query: q5_9 with timeout: 171.75439548492432
+INFO:root:Running query: q5_10 with timeout: 171.4917597770691
+INFO:root:Running query: q6_1 with timeout: 171.22682237625122
+INFO:root:Running query: q6_2 with timeout: 170.94792366027832
+INFO:root:Running query: q6_3 with timeout: 170.66973614692688
+INFO:root:Running query: q6_4 with timeout: 170.3899335861206
+INFO:root:Running query: q6_5 with timeout: 170.11198568344116
+INFO:root:Running query: q6_6 with timeout: 169.83435916900635
+INFO:root:Running query: q6_7 with timeout: 169.5533378124237
+INFO:root:Running query: q6_8 with timeout: 169.26754069328308
+INFO:root:Running query: q6_9 with timeout: 168.98141837120056
+INFO:root:Running query: q6_10 with timeout: 168.70475459098816
+INFO:root:Running query: q7_1 with timeout: 168.4313440322876
+INFO:root:Running query: q7_2 with timeout: 168.0903296470642
+INFO:root:Running query: q7_3 with timeout: 167.74669098854065
+INFO:root:Running query: q7_4 with timeout: 167.39838981628418
+INFO:root:Running query: q7_5 with timeout: 167.0403697490692
+INFO:root:Running query: q7_6 with timeout: 166.68346619606018
+INFO:root:Running query: q7_7 with timeout: 166.33821368217468
+INFO:root:Running query: q7_8 with timeout: 166.00684475898743
+INFO:root:Running query: q7_9 with timeout: 165.66629600524902
+INFO:root:Running query: q7_10 with timeout: 165.33076453208923
+INFO:root:Running query: q8_1 with timeout: 164.9964518547058
+INFO:root:Running query: q8_2 with timeout: 164.8004732131958
+INFO:root:Running query: q8_3 with timeout: 164.62639665603638
+INFO:root:Running query: q8_4 with timeout: 164.4451389312744
+INFO:root:Running query: q8_5 with timeout: 164.26776909828186
+INFO:root:Running query: q8_6 with timeout: 164.09117078781128
+INFO:root:Running query: q8_7 with timeout: 163.92133784294128
+INFO:root:Running query: q8_8 with timeout: 163.74825429916382
+INFO:root:Running query: q8_9 with timeout: 163.57665085792542
+INFO:root:Running query: q8_10 with timeout: 163.403089761734
+INFO:root:Running query: q9_1 with timeout: 163.23288583755493
+INFO:root:Running query: q9_2 with timeout: 162.6508913040161
+INFO:root:Running query: q9_3 with timeout: 162.06418442726135
+INFO:root:Running query: q9_4 with timeout: 161.46950840950012
+INFO:root:Running query: q9_5 with timeout: 160.88388895988464
+INFO:root:Running query: q9_6 with timeout: 160.31212711334229
+INFO:root:Running query: q9_7 with timeout: 159.74045181274414
+INFO:root:Running query: q9_8 with timeout: 159.0153136253357
+INFO:root:Running query: q9_9 with timeout: 158.46252369880676
+INFO:root:Running query: q9_10 with timeout: 157.89661121368408
+INFO:root:Running query: q10_1 with timeout: 157.3237280845642
+INFO:root:Running query: q10_2 with timeout: 156.99936866760254
+INFO:root:Running query: q10_3 with timeout: 156.66762781143188
+INFO:root:Running query: q10_4 with timeout: 156.35978078842163
+INFO:root:Running query: q10_5 with timeout: 156.04307794570923
+INFO:root:Running query: q10_6 with timeout: 155.71831941604614
+INFO:root:Running query: q10_7 with timeout: 155.39546990394592
+INFO:root:Running query: q10_8 with timeout: 155.0680902004242
+INFO:root:Running query: q10_9 with timeout: 154.74813103675842
+INFO:root:Running query: q10_10 with timeout: 154.42644882202148
+INFO:root:Running query: q11_1 with timeout: 154.10758566856384
+INFO:root:Running query: q11_2 with timeout: 154.0284559726715
+INFO:root:Running query: q11_3 with timeout: 153.95347476005554
+INFO:root:Running query: q11_4 with timeout: 153.87859463691711
+INFO:root:Running query: q11_5 with timeout: 153.80432653427124
+INFO:root:Running query: q11_6 with timeout: 153.7318959236145
+INFO:root:Running query: q11_7 with timeout: 153.6628839969635
+INFO:root:Running query: q11_8 with timeout: 153.59267210960388
+INFO:root:Running query: q11_9 with timeout: 153.52390480041504
+INFO:root:Running query: q11_10 with timeout: 153.4536280632019
+INFO:root:Running query: q12_1 with timeout: 153.3696038722992
+INFO:root:Running query: q12_2 with timeout: 152.9335160255432
+INFO:root:Running query: q12_3 with timeout: 152.50421023368835
+INFO:root:Running query: q12_4 with timeout: 152.06852388381958
+INFO:root:Running query: q12_5 with timeout: 151.63151359558105
+INFO:root:Running query: q12_6 with timeout: 151.18842387199402
+INFO:root:Running query: q12_7 with timeout: 150.7472050189972
+INFO:root:Running query: q12_8 with timeout: 150.30943894386292
+INFO:root:Running query: q12_9 with timeout: 149.8814878463745
+INFO:root:Running query: q12_10 with timeout: 149.44859766960144
+INFO:root:Running query: q13_1 with timeout: 149.0155394077301
+INFO:root:Running query: q13_2 with timeout: 147.71852326393127
+INFO:root:Running query: q13_3 with timeout: 146.41300916671753
+INFO:root:Running query: q13_4 with timeout: 145.05750370025635
+INFO:root:Running query: q13_5 with timeout: 143.73567008972168
+INFO:root:Running query: q13_6 with timeout: 142.38058185577393
+INFO:root:Running query: q13_7 with timeout: 141.13958597183228
+INFO:root:Running query: q13_8 with timeout: 139.82021617889404
+INFO:root:Running query: q13_9 with timeout: 138.56718587875366
+INFO:root:Running query: q13_10 with timeout: 137.32159185409546
+INFO:root:Running query: q14_1 with timeout: 136.05218148231506
+INFO:root:Running query: q14_2 with timeout: 134.17503213882446
+INFO:root:Running query: q14_3 with timeout: 132.25652432441711
+INFO:root:Running query: q14_4 with timeout: 130.3312017917633
+INFO:root:Running query: q14_5 with timeout: 128.45723867416382
+INFO:root:Running query: q14_6 with timeout: 126.54211163520813
+INFO:root:Running query: q14_7 with timeout: 124.65177297592163
+INFO:root:Running query: q14_8 with timeout: 122.79359269142151
+INFO:root:Running query: q14_9 with timeout: 120.89058351516724
+INFO:root:Running query: q14_10 with timeout: 118.98846554756165
+INFO:root:Running query: q15_1 with timeout: 117.14066410064697
+INFO:root:Running query: q15_2 with timeout: 116.82333469390869
+INFO:root:Running query: q15_3 with timeout: 116.50502419471741
+INFO:root:Running query: q15_4 with timeout: 116.18076181411743
+INFO:root:Running query: q15_5 with timeout: 115.86490488052368
+INFO:root:Running query: q15_6 with timeout: 115.55128574371338
+INFO:root:Running query: q15_7 with timeout: 115.23388028144836
+INFO:root:Running query: q15_8 with timeout: 114.92141914367676
+INFO:root:Running query: q15_9 with timeout: 114.6096408367157
+INFO:root:Running query: q15_10 with timeout: 114.29682803153992
+INFO:root:Running query: q16_1 with timeout: 113.9834988117218
+INFO:root:Running query: q16_2 with timeout: 113.77998423576355
+INFO:root:Running query: q16_3 with timeout: 113.5822319984436
+INFO:root:Running query: q16_4 with timeout: 113.38310670852661
+INFO:root:Running query: q16_5 with timeout: 113.18678784370422
+INFO:root:Running query: q16_6 with timeout: 112.99187731742859
+INFO:root:Running query: q16_7 with timeout: 112.79403018951416
+INFO:root:Running query: q16_8 with timeout: 112.59696340560913
+INFO:root:Running query: q16_9 with timeout: 112.40073680877686
+INFO:root:Running query: q16_10 with timeout: 112.20475792884827
+INFO:root:Running query: q17_1 with timeout: 112.00861978530884
+INFO:root:Running query: q17_2 with timeout: 109.98998618125916
+INFO:root:Running query: q17_3 with timeout: 107.98708081245422
+INFO:root:Running query: q17_4 with timeout: 105.94177460670471
+INFO:root:Running query: q17_5 with timeout: 103.93687295913696
+INFO:root:Running query: q17_6 with timeout: 101.91867971420288
+INFO:root:Running query: q17_7 with timeout: 99.89099740982056
+INFO:root:Running query: q17_8 with timeout: 97.90352725982666
+INFO:root:Running query: q17_9 with timeout: 95.94274163246155
+INFO:root:Running query: q17_10 with timeout: 93.97653198242188
+INFO:root:Running query: q18_1 with timeout: 92.06720161437988
+INFO:root:Running query: q18_2 with timeout: 88.3176577091217
+INFO:root:Running query: q18_3 with timeout: 84.64846587181091
+INFO:root:Running query: q18_4 with timeout: 80.97324085235596
+INFO:root:Running query: q18_5 with timeout: 77.26282835006714
+INFO:root:Running query: q18_6 with timeout: 73.60766935348511
+INFO:root:Running query: q18_7 with timeout: 69.9213650226593
+INFO:root:Running query: q18_8 with timeout: 66.24158835411072
+INFO:root:Running query: q18_9 with timeout: 62.58168601989746
+INFO:root:Running query: q18_10 with timeout: 58.90380001068115
+INFO:root:Running query: q19_1 with timeout: 55.185868978500366
+INFO:root:Running query: q19_2 with timeout: 55.1295804977417
+INFO:root:Running query: q19_3 with timeout: 55.07305908203125
+INFO:root:Running query: q19_4 with timeout: 55.01434588432312
+INFO:root:Running query: q19_5 with timeout: 54.95965886116028
+INFO:root:Running query: q19_6 with timeout: 54.90374231338501
+INFO:root:Running query: q19_7 with timeout: 54.846516847610474
+INFO:root:Running query: q19_8 with timeout: 54.791762828826904
+INFO:root:Running query: q19_9 with timeout: 54.736884117126465
+INFO:root:Running query: q19_10 with timeout: 54.682674169540405
+INFO:root:Running query: q20_1 with timeout: 54.62784194946289
+INFO:root:Running query: q20_2 with timeout: 53.22472810745239
+INFO:root:Running query: q20_3 with timeout: 51.82025146484375
+INFO:root:Running query: q20_4 with timeout: 50.44416403770447
+INFO:root:Running query: q20_5 with timeout: 49.04404067993164
+INFO:root:Running query: q20_6 with timeout: 47.64545488357544
+INFO:root:Running query: q20_7 with timeout: 46.235289573669434
+INFO:root:Running query: q20_8 with timeout: 44.83817720413208
+INFO:root:Running query: q20_9 with timeout: 43.46914744377136
+INFO:root:Running query: q20_10 with timeout: 42.06582975387573
+INFO:root:Running query: q21_1 with timeout: 40.67106008529663
+INFO:root:Running query: q21_2 with timeout: 40.199859619140625
+INFO:root:Running query: q21_3 with timeout: 39.730063676834106
+INFO:root:Running query: q21_4 with timeout: 39.25147747993469
+INFO:root:Running query: q21_5 with timeout: 38.778462171554565
+INFO:root:Running query: q21_6 with timeout: 38.30414581298828
+INFO:root:Running query: q21_7 with timeout: 37.81520223617554
+INFO:root:Running query: q21_8 with timeout: 37.31232833862305
+INFO:root:Running query: q21_9 with timeout: 36.82103419303894
+INFO:root:Running query: q21_10 with timeout: 36.350093603134155
+INFO:root:Running query: q22_1 with timeout: 35.88220524787903
+INFO:root:Running query: q22_2 with timeout: 35.79908323287964
+INFO:root:Running query: q22_3 with timeout: 35.71850275993347
+INFO:root:Running query: q22_4 with timeout: 35.63337755203247
+INFO:root:Running query: q22_5 with timeout: 35.547571420669556
+INFO:root:Running query: q22_6 with timeout: 35.46408700942993
+INFO:root:Running query: q22_7 with timeout: 35.37791633605957
+INFO:root:Running query: q22_8 with timeout: 35.29515743255615
+INFO:root:Running query: q22_9 with timeout: 35.21378517150879
+INFO:root:Running query: q22_10 with timeout: 35.12573575973511
+INFO:root:Config config_tpch_tokens_9223372036854775807_0.2_1770574279 succeeded!
+DEBUG:root:Created Indexes: 0, Total Indexes: 14
+INFO:root:{
+  "config_id": "config_tpch_tokens_9223372036854775807_0.2_1770574279",
+  "total_query_execution_time": 164.95266270637512,
+  "total_completed_query_execution_time": 164.95266270637512,
+  "best_execution_time": 164.95266270637512,
+  "duration_seconds": 172.57039189338684,
+  "start_time": 1770574288.252107,
+  "report_ts": 1770574460.8224986,
+  "round_num_indexes_created": 0,
+  "round_index_creation_time": 0.0,
+  "round_query_execution_time": 164.95266270637512,
+  "round_completed_queries": 220,
+  "round_config_reset_time": 0.011136531829833984,
+  "round_reconfiguration_time": 7.537620306015015,
+  "queries_completed_total": 220,
+  "num_indexes_created_total": 0,
+  "num_indexes_total": 14,
+  "completed": true,
+  "timeout": 200,
+  "alpha": 10,
+  "driver_config": {
+    "allow_in_place_tablespaces": "off",
+    "allow_system_table_mods": "off",
+    "application_name": "",
+    "archive_cleanup_command": "",
+    "archive_command": "(disabled)",
+    "archive_mode": "off",
+    "archive_timeout": "0",
+    "array_nulls": "on",
+    "authentication_timeout": "1min",
+    "autovacuum": "on",
+    "autovacuum_analyze_scale_factor": "0.1",
+    "autovacuum_analyze_threshold": "50",
+    "autovacuum_freeze_max_age": "200000000",
+    "autovacuum_max_workers": "3",
+    "autovacuum_multixact_freeze_max_age": "400000000",
+    "autovacuum_naptime": "1min",
+    "autovacuum_vacuum_cost_delay": "2ms",
+    "autovacuum_vacuum_cost_limit": "-1",
+    "autovacuum_vacuum_insert_scale_factor": "0.2",
+    "autovacuum_vacuum_insert_threshold": "1000",
+    "autovacuum_vacuum_scale_factor": "0.2",
+    "autovacuum_vacuum_threshold": "50",
+    "autovacuum_work_mem": "-1",
+    "backend_flush_after": "0",
+    "backslash_quote": "safe_encoding",
+    "backtrace_functions": "",
+    "bgwriter_delay": "200ms",
+    "bgwriter_flush_after": "512kB",
+    "bgwriter_lru_maxpages": "100",
+    "bgwriter_lru_multiplier": "2",
+    "block_size": "8192",
+    "bonjour": "off",
+    "bonjour_name": "",
+    "bytea_output": "hex",
+    "check_function_bodies": "on",
+    "checkpoint_completion_target": "0.9",
+    "checkpoint_flush_after": "256kB",
+    "checkpoint_timeout": "5min",
+    "checkpoint_warning": "30s",
+    "client_connection_check_interval": "0",
+    "client_encoding": "UTF8",
+    "client_min_messages": "notice",
+    "cluster_name": "14/main",
+    "commit_delay": "0",
+    "commit_siblings": "5",
+    "compute_query_id": "auto",
+    "config_file": "/etc/postgresql/14/main/postgresql.conf",
+    "constraint_exclusion": "partition",
+    "cpu_index_tuple_cost": "0.005",
+    "cpu_operator_cost": "0.0025",
+    "cpu_tuple_cost": "0.01",
+    "cursor_tuple_fraction": "0.1",
+    "data_checksums": "off",
+    "data_directory": "/var/lib/postgresql/14/main",
+    "data_directory_mode": "0700",
+    "data_sync_retry": "off",
+    "DateStyle": "ISO, MDY",
+    "db_user_namespace": "off",
+    "deadlock_timeout": "1s",
+    "debug_assertions": "off",
+    "debug_discard_caches": "0",
+    "debug_pretty_print": "on",
+    "debug_print_parse": "off",
+    "debug_print_plan": "off",
+    "debug_print_rewritten": "off",
+    "default_statistics_target": "100",
+    "default_table_access_method": "heap",
+    "default_tablespace": "",
+    "default_text_search_config": "pg_catalog.english",
+    "default_toast_compression": "pglz",
+    "default_transaction_deferrable": "off",
+    "default_transaction_isolation": "read committed",
+    "default_transaction_read_only": "off",
+    "dynamic_library_path": "$libdir",
+    "dynamic_shared_memory_type": "posix",
+    "effective_cache_size": "24GB",
+    "effective_io_concurrency": "200",
+    "enable_async_append": "on",
+    "enable_bitmapscan": "on",
+    "enable_gathermerge": "on",
+    "enable_hashagg": "on",
+    "enable_hashjoin": "on",
+    "enable_incremental_sort": "on",
+    "enable_indexonlyscan": "on",
+    "enable_indexscan": "on",
+    "enable_material": "on",
+    "enable_memoize": "on",
+    "enable_mergejoin": "on",
+    "enable_nestloop": "on",
+    "enable_parallel_append": "on",
+    "enable_parallel_hash": "on",
+    "enable_partition_pruning": "on",
+    "enable_partitionwise_aggregate": "off",
+    "enable_partitionwise_join": "off",
+    "enable_seqscan": "on",
+    "enable_sort": "on",
+    "enable_tidscan": "on",
+    "escape_string_warning": "on",
+    "event_source": "PostgreSQL",
+    "exit_on_error": "off",
+    "extension_destdir": "",
+    "external_pid_file": "/var/run/postgresql/14-main.pid",
+    "extra_float_digits": "1",
+    "force_parallel_mode": "off",
+    "from_collapse_limit": "8",
+    "fsync": "on",
+    "full_page_writes": "on",
+    "geqo": "on",
+    "geqo_effort": "5",
+    "geqo_generations": "0",
+    "geqo_pool_size": "0",
+    "geqo_seed": "0",
+    "geqo_selection_bias": "2",
+    "geqo_threshold": "12",
+    "gin_fuzzy_search_limit": "0",
+    "gin_pending_list_limit": "4MB",
+    "hash_mem_multiplier": "1",
+    "hba_file": "/etc/postgresql/14/main/pg_hba.conf",
+    "hot_standby": "on",
+    "hot_standby_feedback": "off",
+    "huge_page_size": "0",
+    "huge_pages": "try",
+    "ident_file": "/etc/postgresql/14/main/pg_ident.conf",
+    "idle_in_transaction_session_timeout": "0",
+    "idle_session_timeout": "0",
+    "ignore_checksum_failure": "off",
+    "ignore_invalid_pages": "off",
+    "ignore_system_indexes": "off",
+    "in_hot_standby": "off",
+    "integer_datetimes": "on",
+    "IntervalStyle": "postgres",
+    "jit": "on",
+    "jit_above_cost": "100000",
+    "jit_debugging_support": "off",
+    "jit_dump_bitcode": "off",
+    "jit_expressions": "on",
+    "jit_inline_above_cost": "500000",
+    "jit_optimize_above_cost": "500000",
+    "jit_profiling_support": "off",
+    "jit_provider": "llvmjit",
+    "jit_tuple_deforming": "on",
+    "join_collapse_limit": "8",
+    "krb_caseins_users": "off",
+    "krb_server_keyfile": "FILE:/etc/postgresql-common/krb5.keytab",
+    "lc_collate": "C.UTF-8",
+    "lc_ctype": "C.UTF-8",
+    "lc_messages": "C.UTF-8",
+    "lc_monetary": "C.UTF-8",
+    "lc_numeric": "C.UTF-8",
+    "lc_time": "C.UTF-8",
+    "listen_addresses": "localhost",
+    "lo_compat_privileges": "off",
+    "local_preload_libraries": "",
+    "lock_timeout": "0",
+    "log_autovacuum_min_duration": "-1",
+    "log_checkpoints": "off",
+    "log_connections": "off",
+    "log_destination": "stderr",
+    "log_directory": "log",
+    "log_disconnections": "off",
+    "log_duration": "off",
+    "log_error_verbosity": "default",
+    "log_executor_stats": "off",
+    "log_file_mode": "0600",
+    "log_filename": "postgresql-%Y-%m-%d_%H%M%S.log",
+    "log_hostname": "off",
+    "log_line_prefix": "%m [%p] %q%u@%d ",
+    "log_lock_waits": "off",
+    "log_min_duration_sample": "-1",
+    "log_min_duration_statement": "-1",
+    "log_min_error_statement": "error",
+    "log_min_messages": "warning",
+    "log_parameter_max_length": "-1",
+    "log_parameter_max_length_on_error": "0",
+    "log_parser_stats": "off",
+    "log_planner_stats": "off",
+    "log_recovery_conflict_waits": "off",
+    "log_replication_commands": "off",
+    "log_rotation_age": "1d",
+    "log_rotation_size": "10MB",
+    "log_statement": "none",
+    "log_statement_sample_rate": "1",
+    "log_statement_stats": "off",
+    "log_temp_files": "-1",
+    "log_timezone": "Etc/UTC",
+    "log_transaction_sample_rate": "0",
+    "log_truncate_on_rotation": "off",
+    "logging_collector": "off",
+    "logical_decoding_work_mem": "64MB",
+    "maintenance_io_concurrency": "10",
+    "maintenance_work_mem": "2GB",
+    "max_connections": "100",
+    "max_files_per_process": "1000",
+    "max_function_args": "100",
+    "max_identifier_length": "63",
+    "max_index_keys": "32",
+    "max_locks_per_transaction": "64",
+    "max_logical_replication_workers": "4",
+    "max_parallel_maintenance_workers": "2",
+    "max_parallel_workers": "4",
+    "max_parallel_workers_per_gather": "2",
+    "max_pred_locks_per_page": "2",
+    "max_pred_locks_per_relation": "-2",
+    "max_pred_locks_per_transaction": "64",
+    "max_prepared_transactions": "0",
+    "max_replication_slots": "10",
+    "max_slot_wal_keep_size": "-1",
+    "max_stack_depth": "2MB",
+    "max_standby_archive_delay": "30s",
+    "max_standby_streaming_delay": "30s",
+    "max_sync_workers_per_subscription": "2",
+    "max_wal_senders": "10",
+    "max_wal_size": "1GB",
+    "max_worker_processes": "4",
+    "min_dynamic_shared_memory": "0",
+    "min_parallel_index_scan_size": "512kB",
+    "min_parallel_table_scan_size": "8MB",
+    "min_wal_size": "80MB",
+    "old_snapshot_threshold": "-1",
+    "parallel_leader_participation": "on",
+    "parallel_setup_cost": "1000",
+    "parallel_tuple_cost": "0.1",
+    "password_encryption": "scram-sha-256",
+    "plan_cache_mode": "auto",
+    "port": "5432",
+    "post_auth_delay": "0",
+    "pre_auth_delay": "0",
+    "primary_conninfo": "",
+    "primary_slot_name": "",
+    "promote_trigger_file": "",
+    "quote_all_identifiers": "off",
+    "random_page_cost": "1.1",
+    "recovery_end_command": "",
+    "recovery_init_sync_method": "fsync",
+    "recovery_min_apply_delay": "0",
+    "recovery_target": "",
+    "recovery_target_action": "pause",
+    "recovery_target_inclusive": "on",
+    "recovery_target_lsn": "",
+    "recovery_target_name": "",
+    "recovery_target_time": "",
+    "recovery_target_timeline": "latest",
+    "recovery_target_xid": "",
+    "remove_temp_files_after_crash": "on",
+    "restart_after_crash": "on",
+    "restore_command": "",
+    "restrict_nonsystem_relation_kind": "",
+    "row_security": "on",
+    "search_path": "\"$user\", public",
+    "segment_size": "1GB",
+    "seq_page_cost": "1",
+    "server_encoding": "UTF8",
+    "server_version": "14.20 (Ubuntu 14.20-0ubuntu0.22.04.1)",
+    "server_version_num": "140020",
+    "session_preload_libraries": "",
+    "session_replication_role": "origin",
+    "shared_buffers": "8GB",
+    "shared_memory_type": "mmap",
+    "shared_preload_libraries": "",
+    "ssl": "on",
+    "ssl_ca_file": "",
+    "ssl_cert_file": "/etc/ssl/certs/ssl-cert-snakeoil.pem",
+    "ssl_ciphers": "HIGH:MEDIUM:+3DES:!aNULL",
+    "ssl_crl_dir": "",
+    "ssl_crl_file": "",
+    "ssl_dh_params_file": "",
+    "ssl_ecdh_curve": "prime256v1",
+    "ssl_key_file": "/etc/ssl/private/ssl-cert-snakeoil.key",
+    "ssl_library": "OpenSSL",
+    "ssl_max_protocol_version": "",
+    "ssl_min_protocol_version": "TLSv1.2",
+    "ssl_passphrase_command": "",
+    "ssl_passphrase_command_supports_reload": "off",
+    "ssl_prefer_server_ciphers": "on",
+    "standard_conforming_strings": "on",
+    "statement_timeout": "0",
+    "stats_temp_directory": "/var/run/postgresql/14-main.pg_stat_tmp",
+    "superuser_reserved_connections": "3",
+    "synchronize_seqscans": "on",
+    "synchronous_commit": "on",
+    "synchronous_standby_names": "",
+    "syslog_facility": "local0",
+    "syslog_ident": "postgres",
+    "syslog_sequence_numbers": "on",
+    "syslog_split_messages": "on",
+    "tcp_keepalives_count": "9",
+    "tcp_keepalives_idle": "7200",
+    "tcp_keepalives_interval": "75",
+    "tcp_user_timeout": "0",
+    "temp_buffers": "8MB",
+    "temp_file_limit": "-1",
+    "temp_tablespaces": "",
+    "TimeZone": "Etc/UTC",
+    "timezone_abbreviations": "Default",
+    "trace_notify": "off",
+    "trace_recovery_messages": "log",
+    "trace_sort": "off",
+    "track_activities": "on",
+    "track_activity_query_size": "1kB",
+    "track_commit_timestamp": "off",
+    "track_counts": "on",
+    "track_functions": "none",
+    "track_io_timing": "off",
+    "track_wal_io_timing": "off",
+    "transaction_deferrable": "off",
+    "transaction_isolation": "read committed",
+    "transaction_read_only": "off",
+    "transform_null_equals": "off",
+    "unix_socket_directories": "/var/run/postgresql",
+    "unix_socket_group": "",
+    "unix_socket_permissions": "0777",
+    "update_process_title": "on",
+    "vacuum_cost_delay": "0",
+    "vacuum_cost_limit": "200",
+    "vacuum_cost_page_dirty": "20",
+    "vacuum_cost_page_hit": "1",
+    "vacuum_cost_page_miss": "2",
+    "vacuum_defer_cleanup_age": "0",
+    "vacuum_failsafe_age": "1600000000",
+    "vacuum_freeze_min_age": "50000000",
+    "vacuum_freeze_table_age": "150000000",
+    "vacuum_multixact_failsafe_age": "1600000000",
+    "vacuum_multixact_freeze_min_age": "5000000",
+    "vacuum_multixact_freeze_table_age": "150000000",
+    "wal_block_size": "8192",
+    "wal_buffers": "16MB",
+    "wal_compression": "off",
+    "wal_consistency_checking": "",
+    "wal_init_zero": "on",
+    "wal_keep_size": "0",
+    "wal_level": "replica",
+    "wal_log_hints": "off",
+    "wal_receiver_create_temp_slot": "off",
+    "wal_receiver_status_interval": "10s",
+    "wal_receiver_timeout": "1min",
+    "wal_recycle": "on",
+    "wal_retrieve_retry_interval": "5s",
+    "wal_segment_size": "16MB",
+    "wal_sender_timeout": "1min",
+    "wal_skip_threshold": "2MB",
+    "wal_sync_method": "fdatasync",
+    "wal_writer_delay": "200ms",
+    "wal_writer_flush_after": "1MB",
+    "work_mem": "256MB",
+    "xmlbinary": "base64",
+    "xmloption": "content",
+    "zero_damaged_pages": "off"
+  },
+  "lambda_tune_config": [
+    "ALTER SYSTEM SET shared_buffers = '8GB';",
+    "ALTER SYSTEM SET effective_cache_size = '24GB';",
+    "ALTER SYSTEM SET effective_io_concurrency = 200;",
+    "ALTER SYSTEM SET max_worker_processes = 4;",
+    "ALTER SYSTEM SET random_page_cost = 1.1;",
+    "ALTER SYSTEM SET work_mem = '256MB';",
+    "ALTER SYSTEM SET max_parallel_workers_per_gather = 2;",
+    "ALTER SYSTEM SET max_parallel_workers = 4;",
+    "ALTER SYSTEM SET maintenance_work_mem = '2GB';"
+  ],
+  "created_indexes": [
+    "idx_supplier_nationkey",
+    "idx_partsupp_partkey",
+    "idx_partsupp_suppkey",
+    "idx_customer_nationkey",
+    "idx_orders_custkey",
+    "idx_lineitem_orderkey",
+    "idx_lineitem_partkey_suppkey",
+    "idx_nation_regionkey"
+  ],
+  "round_completed_query_times": {
+    "q1_1": 2.1216509342193604,
+    "q1_2": 1.7076432704925537,
+    "q1_3": 1.6830832958221436,
+    "q1_4": 1.699676275253296,
+    "q1_5": 1.709571123123169,
+    "q1_6": 1.7091455459594727,
+    "q1_7": 1.6752326488494873,
+    "q1_8": 1.7007660865783691,
+    "q1_9": 1.6921093463897705,
+    "q1_10": 1.6903753280639648,
+    "q2_1": 0.37287235260009766,
+    "q2_2": 0.2067725658416748,
+    "q2_3": 0.19956207275390625,
+    "q2_4": 0.19751715660095215,
+    "q2_5": 0.2025279998779297,
+    "q2_6": 0.20001935958862305,
+    "q2_7": 0.2007005214691162,
+    "q2_8": 0.1953270435333252,
+    "q2_9": 0.19864320755004883,
+    "q2_10": 0.1988387107849121,
+    "q3_1": 0.6326844692230225,
+    "q3_2": 0.4603004455566406,
+    "q3_3": 0.45224666595458984,
+    "q3_4": 0.44509243965148926,
+    "q3_5": 0.45568037033081055,
+    "q3_6": 0.44130420684814453,
+    "q3_7": 0.47226476669311523,
+    "q3_8": 0.4483466148376465,
+    "q3_9": 0.4937145709991455,
+    "q3_10": 0.4686276912689209,
+    "q4_1": 0.17484498023986816,
+    "q4_2": 0.17411375045776367,
+    "q4_3": 0.17558813095092773,
+    "q4_4": 0.17441034317016602,
+    "q4_5": 0.1739034652709961,
+    "q4_6": 0.1737508773803711,
+    "q4_7": 0.16924142837524414,
+    "q4_8": 0.16382932662963867,
+    "q4_9": 0.1646132469177246,
+    "q4_10": 0.166001558303833,
+    "q5_1": 0.2642381191253662,
+    "q5_2": 0.27532243728637695,
+    "q5_3": 0.27269649505615234,
+    "q5_4": 0.276874303817749,
+    "q5_5": 0.28805017471313477,
+    "q5_6": 0.2695963382720947,
+    "q5_7": 0.28338098526000977,
+    "q5_8": 0.27285146713256836,
+    "q5_9": 0.2626357078552246,
+    "q5_10": 0.2649374008178711,
+    "q6_1": 0.2788987159729004,
+    "q6_2": 0.27818751335144043,
+    "q6_3": 0.2798025608062744,
+    "q6_4": 0.27794790267944336,
+    "q6_5": 0.27762651443481445,
+    "q6_6": 0.2810213565826416,
+    "q6_7": 0.285797119140625,
+    "q6_8": 0.28612232208251953,
+    "q6_9": 0.27666378021240234,
+    "q6_10": 0.2734105587005615,
+    "q7_1": 0.34101438522338867,
+    "q7_2": 0.34363865852355957,
+    "q7_3": 0.3483011722564697,
+    "q7_4": 0.3580200672149658,
+    "q7_5": 0.3569035530090332,
+    "q7_6": 0.34525251388549805,
+    "q7_7": 0.33136892318725586,
+    "q7_8": 0.3405487537384033,
+    "q7_9": 0.33553147315979004,
+    "q7_10": 0.33431267738342285,
+    "q8_1": 0.19597864151000977,
+    "q8_2": 0.17407655715942383,
+    "q8_3": 0.1812577247619629,
+    "q8_4": 0.1773698329925537,
+    "q8_5": 0.17659831047058105,
+    "q8_6": 0.16983294486999512,
+    "q8_7": 0.17308354377746582,
+    "q8_8": 0.17160344123840332,
+    "q8_9": 0.17356109619140625,
+    "q8_10": 0.17020392417907715,
+    "q9_1": 0.5819945335388184,
+    "q9_2": 0.5867068767547607,
+    "q9_3": 0.5946760177612305,
+    "q9_4": 0.5856194496154785,
+    "q9_5": 0.5717618465423584,
+    "q9_6": 0.5716753005981445,
+    "q9_7": 0.7251381874084473,
+    "q9_8": 0.5527899265289307,
+    "q9_9": 0.5659124851226807,
+    "q9_10": 0.572883129119873,
+    "q10_1": 0.3243594169616699,
+    "q10_2": 0.3317408561706543,
+    "q10_3": 0.3078470230102539,
+    "q10_4": 0.31670284271240234,
+    "q10_5": 0.32475852966308594,
+    "q10_6": 0.3228495121002197,
+    "q10_7": 0.3273797035217285,
+    "q10_8": 0.3199591636657715,
+    "q10_9": 0.3216822147369385,
+    "q10_10": 0.3188631534576416,
+    "q11_1": 0.07912969589233398,
+    "q11_2": 0.0749812126159668,
+    "q11_3": 0.07488012313842773,
+    "q11_4": 0.07426810264587402,
+    "q11_5": 0.07243061065673828,
+    "q11_6": 0.06901192665100098,
+    "q11_7": 0.07021188735961914,
+    "q11_8": 0.06876730918884277,
+    "q11_9": 0.07027673721313477,
+    "q11_10": 0.08402419090270996,
+    "q12_1": 0.43608784675598145,
+    "q12_2": 0.4293057918548584,
+    "q12_3": 0.4356863498687744,
+    "q12_4": 0.4370102882385254,
+    "q12_5": 0.44308972358703613,
+    "q12_6": 0.44121885299682617,
+    "q12_7": 0.43776607513427734,
+    "q12_8": 0.4279510974884033,
+    "q12_9": 0.4328901767730713,
+    "q12_10": 0.4330582618713379,
+    "q13_1": 1.2970161437988281,
+    "q13_2": 1.3055140972137451,
+    "q13_3": 1.3555054664611816,
+    "q13_4": 1.321833610534668,
+    "q13_5": 1.355088233947754,
+    "q13_6": 1.2409958839416504,
+    "q13_7": 1.3193697929382324,
+    "q13_8": 1.2530303001403809,
+    "q13_9": 1.2455940246582031,
+    "q13_10": 1.2694103717803955,
+    "q14_1": 1.8771493434906006,
+    "q14_2": 1.9185078144073486,
+    "q14_3": 1.9253225326538086,
+    "q14_4": 1.8739631175994873,
+    "q14_5": 1.9151270389556885,
+    "q14_6": 1.890338659286499,
+    "q14_7": 1.858180284500122,
+    "q14_8": 1.9030091762542725,
+    "q14_9": 1.9021179676055908,
+    "q14_10": 1.8478014469146729,
+    "q15_1": 0.31732940673828125,
+    "q15_2": 0.3183104991912842,
+    "q15_3": 0.3242623805999756,
+    "q15_4": 0.31585693359375,
+    "q15_5": 0.31361913681030273,
+    "q15_6": 0.31740546226501465,
+    "q15_7": 0.31246113777160645,
+    "q15_8": 0.31177830696105957,
+    "q15_9": 0.31281280517578125,
+    "q15_10": 0.31332921981811523,
+    "q16_1": 0.20351457595825195,
+    "q16_2": 0.1977522373199463,
+    "q16_3": 0.1991252899169922,
+    "q16_4": 0.1963188648223877,
+    "q16_5": 0.19491052627563477,
+    "q16_6": 0.1978471279144287,
+    "q16_7": 0.1970667839050293,
+    "q16_8": 0.1962265968322754,
+    "q16_9": 0.19597887992858887,
+    "q16_10": 0.1961381435394287,
+    "q17_1": 2.0186336040496826,
+    "q17_2": 2.0029053688049316,
+    "q17_3": 2.0453062057495117,
+    "q17_4": 2.004901647567749,
+    "q17_5": 2.018193244934082,
+    "q17_6": 2.027682304382324,
+    "q17_7": 1.9874701499938965,
+    "q17_8": 1.9607856273651123,
+    "q17_9": 1.9662096500396729,
+    "q17_10": 1.9093303680419922,
+    "q18_1": 3.7495439052581787,
+    "q18_2": 3.669191837310791,
+    "q18_3": 3.675225019454956,
+    "q18_4": 3.7104125022888184,
+    "q18_5": 3.6551589965820312,
+    "q18_6": 3.6863043308258057,
+    "q18_7": 3.679776668548584,
+    "q18_8": 3.659902334213257,
+    "q18_9": 3.6778860092163086,
+    "q18_10": 3.717931032180786,
+    "q19_1": 0.05628848075866699,
+    "q19_2": 0.05652141571044922,
+    "q19_3": 0.05871319770812988,
+    "q19_4": 0.0546870231628418,
+    "q19_5": 0.055916547775268555,
+    "q19_6": 0.05722546577453613,
+    "q19_7": 0.054754018783569336,
+    "q19_8": 0.05487871170043945,
+    "q19_9": 0.05420994758605957,
+    "q19_10": 0.05483222007751465,
+    "q20_1": 1.403113842010498,
+    "q20_2": 1.4044766426086426,
+    "q20_3": 1.3760874271392822,
+    "q20_4": 1.4001233577728271,
+    "q20_5": 1.3985857963562012,
+    "q20_6": 1.4101653099060059,
+    "q20_7": 1.3971123695373535,
+    "q20_8": 1.3690297603607178,
+    "q20_9": 1.4033176898956299,
+    "q20_10": 1.3947696685791016,
+    "q21_1": 0.47120046615600586,
+    "q21_2": 0.46979594230651855,
+    "q21_3": 0.47858619689941406,
+    "q21_4": 0.47301530838012695,
+    "q21_5": 0.4743163585662842,
+    "q21_6": 0.48894357681274414,
+    "q21_7": 0.5028738975524902,
+    "q21_8": 0.49129414558410645,
+    "q21_9": 0.47094058990478516,
+    "q21_10": 0.46788835525512695,
+    "q22_1": 0.08312201499938965,
+    "q22_2": 0.08058047294616699,
+    "q22_3": 0.08512520790100098,
+    "q22_4": 0.08580613136291504,
+    "q22_5": 0.08348441123962402,
+    "q22_6": 0.08617067337036133,
+    "q22_7": 0.08275890350341797,
+    "q22_8": 0.08137226104736328,
+    "q22_9": 0.08804941177368164,
+    "q22_10": 0.07839846611022949
+  }
+}
+INFO:root:Resetting configuration
+INFO:root:Resetting Postgres configuration
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+DEBUG:root:Resetting config took: 0.010343551635742188
+INFO:root:Resetting Postgres
+INFO:root:Setting config: ALTER SYSTEM SET shared_buffers = '8GB';
+INFO:root:Setting config: ALTER SYSTEM SET effective_cache_size = '24GB';
+INFO:root:Setting config: ALTER SYSTEM SET effective_io_concurrency = 200;
+INFO:root:Setting config: ALTER SYSTEM SET max_worker_processes = 4;
+INFO:root:Setting config: ALTER SYSTEM SET random_page_cost = 1.1;
+INFO:root:Setting config: ALTER SYSTEM SET work_mem = '256MB';
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers_per_gather = 2;
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers = 4;
+INFO:root:Setting config: ALTER SYSTEM SET maintenance_work_mem = '2GB';
+INFO:root:Restarting Postgres
+INFO:root:Done!
+INFO:root:waiting 5 secs...
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+INFO:root:Trying config: config_tpch_tokens_9223372036854775807_0.2_1770574283
+INFO:root:Found best execution time. Setting timeout to 164.95266270637512 - 0.0 = 164.95266270637512
+INFO:root:Running query: q1_1 with timeout: 164.95266270637512
+INFO:root:Running query: q1_2 with timeout: 162.88974165916443
+INFO:root:Running query: q1_3 with timeout: 161.16977381706238
+INFO:root:Running query: q1_4 with timeout: 159.48442459106445
+INFO:root:Running query: q1_5 with timeout: 157.7882318496704
+INFO:root:Running query: q1_6 with timeout: 156.07377648353577
+INFO:root:Running query: q1_7 with timeout: 154.3757357597351
+INFO:root:Running query: q1_8 with timeout: 152.7065441608429
+INFO:root:Running query: q1_9 with timeout: 151.01499915122986
+INFO:root:Running query: q1_10 with timeout: 149.3169813156128
+INFO:root:Running query: q2_1 with timeout: 147.63081192970276
+INFO:root:Running query: q2_2 with timeout: 147.26108860969543
+INFO:root:Running query: q2_3 with timeout: 147.05819725990295
+INFO:root:Running query: q2_4 with timeout: 146.85140705108643
+INFO:root:Running query: q2_5 with timeout: 146.64591717720032
+INFO:root:Running query: q2_6 with timeout: 146.4440793991089
+INFO:root:Running query: q2_7 with timeout: 146.23484253883362
+INFO:root:Running query: q2_8 with timeout: 146.00803422927856
+INFO:root:Running query: q2_9 with timeout: 145.78805136680603
+INFO:root:Running query: q2_10 with timeout: 145.5829222202301
+INFO:root:Running query: q3_1 with timeout: 145.3755738735199
+INFO:root:Running query: q3_2 with timeout: 144.73583436012268
+INFO:root:Running query: q3_3 with timeout: 144.2790162563324
+INFO:root:Running query: q3_4 with timeout: 143.82736158370972
+INFO:root:Running query: q3_5 with timeout: 143.34248852729797
+INFO:root:Running query: q3_6 with timeout: 142.87884426116943
+INFO:root:Running query: q3_7 with timeout: 142.41987657546997
+INFO:root:Running query: q3_8 with timeout: 141.95681738853455
+INFO:root:Running query: q3_9 with timeout: 141.50938940048218
+INFO:root:Running query: q3_10 with timeout: 141.05229234695435
+INFO:root:Running query: q4_1 with timeout: 140.59444189071655
+INFO:root:Running query: q4_2 with timeout: 140.42932677268982
+INFO:root:Running query: q4_3 with timeout: 140.26291418075562
+INFO:root:Running query: q4_4 with timeout: 140.0946125984192
+INFO:root:Running query: q4_5 with timeout: 139.9278085231781
+INFO:root:Running query: q4_6 with timeout: 139.75993013381958
+INFO:root:Running query: q4_7 with timeout: 139.59203672409058
+INFO:root:Running query: q4_8 with timeout: 139.42347884178162
+INFO:root:Running query: q4_9 with timeout: 139.25746536254883
+INFO:root:Running query: q4_10 with timeout: 139.09167098999023
+INFO:root:Running query: q5_1 with timeout: 138.92525672912598
+INFO:root:Running query: q5_2 with timeout: 138.66080403327942
+INFO:root:Running query: q5_3 with timeout: 138.3938798904419
+INFO:root:Running query: q5_4 with timeout: 138.12651205062866
+INFO:root:Running query: q5_5 with timeout: 137.86313462257385
+INFO:root:Running query: q5_6 with timeout: 137.59219098091125
+INFO:root:Running query: q5_7 with timeout: 137.32783341407776
+INFO:root:Running query: q5_8 with timeout: 137.05663466453552
+INFO:root:Running query: q5_9 with timeout: 136.7880871295929
+INFO:root:Running query: q5_10 with timeout: 136.52200841903687
+INFO:root:Running query: q6_1 with timeout: 136.24312496185303
+INFO:root:Running query: q6_2 with timeout: 135.9643166065216
+INFO:root:Running query: q6_3 with timeout: 135.68523120880127
+INFO:root:Running query: q6_4 with timeout: 135.4031801223755
+INFO:root:Running query: q6_5 with timeout: 135.11961317062378
+INFO:root:Running query: q6_6 with timeout: 134.837641954422
+INFO:root:Running query: q6_7 with timeout: 134.55977034568787
+INFO:root:Running query: q6_8 with timeout: 134.28298139572144
+INFO:root:Running query: q6_9 with timeout: 133.99691891670227
+INFO:root:Running query: q6_10 with timeout: 133.71253156661987
+INFO:root:Running query: q7_1 with timeout: 133.43699479103088
+INFO:root:Running query: q7_2 with timeout: 133.07845950126648
+INFO:root:Running query: q7_3 with timeout: 132.7354278564453
+INFO:root:Running query: q7_4 with timeout: 132.3960566520691
+INFO:root:Running query: q7_5 with timeout: 132.04891085624695
+INFO:root:Running query: q7_6 with timeout: 131.7070209980011
+INFO:root:Running query: q7_7 with timeout: 131.37642121315002
+INFO:root:Running query: q7_8 with timeout: 131.04039311408997
+INFO:root:Running query: q7_9 with timeout: 130.69674348831177
+INFO:root:Running query: q7_10 with timeout: 130.35986638069153
+INFO:root:Running query: q8_1 with timeout: 130.02471685409546
+INFO:root:Running query: q8_2 with timeout: 129.82720303535461
+INFO:root:Running query: q8_3 with timeout: 129.64608335494995
+INFO:root:Running query: q8_4 with timeout: 129.46459937095642
+INFO:root:Running query: q8_5 with timeout: 129.2916476726532
+INFO:root:Running query: q8_6 with timeout: 129.11755347251892
+INFO:root:Running query: q8_7 with timeout: 128.9456844329834
+INFO:root:Running query: q8_8 with timeout: 128.76773858070374
+INFO:root:Running query: q8_9 with timeout: 128.58411741256714
+INFO:root:Running query: q8_10 with timeout: 128.4008047580719
+INFO:root:Running query: q9_1 with timeout: 128.2194540500641
+INFO:root:Running query: q9_2 with timeout: 127.6159086227417
+INFO:root:Running query: q9_3 with timeout: 127.04715728759766
+INFO:root:Running query: q9_4 with timeout: 126.47374820709229
+INFO:root:Running query: q9_5 with timeout: 125.89589190483093
+INFO:root:Running query: q9_6 with timeout: 125.31284141540527
+INFO:root:Running query: q9_7 with timeout: 124.75349998474121
+INFO:root:Running query: q9_8 with timeout: 124.02802443504333
+INFO:root:Running query: q9_9 with timeout: 123.46063923835754
+INFO:root:Running query: q9_10 with timeout: 122.88975143432617
+INFO:root:Running query: q10_1 with timeout: 122.28760313987732
+INFO:root:Running query: q10_2 with timeout: 121.96860909461975
+INFO:root:Running query: q10_3 with timeout: 121.6473343372345
+INFO:root:Running query: q10_4 with timeout: 121.33696103096008
+INFO:root:Running query: q10_5 with timeout: 121.01718664169312
+INFO:root:Running query: q10_6 with timeout: 120.69019031524658
+INFO:root:Running query: q10_7 with timeout: 120.35292077064514
+INFO:root:Running query: q10_8 with timeout: 120.02134251594543
+INFO:root:Running query: q10_9 with timeout: 119.69745111465454
+INFO:root:Running query: q10_10 with timeout: 119.37132334709167
+INFO:root:Running query: q11_1 with timeout: 119.04703330993652
+INFO:root:Running query: q11_2 with timeout: 118.96659970283508
+INFO:root:Running query: q11_3 with timeout: 118.88767266273499
+INFO:root:Running query: q11_4 with timeout: 118.80828094482422
+INFO:root:Running query: q11_5 with timeout: 118.73469591140747
+INFO:root:Running query: q11_6 with timeout: 118.65916395187378
+INFO:root:Running query: q11_7 with timeout: 118.58428525924683
+INFO:root:Running query: q11_8 with timeout: 118.50929474830627
+INFO:root:Running query: q11_9 with timeout: 118.43511605262756
+INFO:root:Running query: q11_10 with timeout: 118.35885310173035
+INFO:root:Running query: q12_1 with timeout: 118.27192664146423
+INFO:root:Running query: q12_2 with timeout: 117.83571147918701
+INFO:root:Running query: q12_3 with timeout: 117.40040564537048
+INFO:root:Running query: q12_4 with timeout: 116.96192049980164
+INFO:root:Running query: q12_5 with timeout: 116.5234797000885
+INFO:root:Running query: q12_6 with timeout: 116.08188843727112
+INFO:root:Running query: q12_7 with timeout: 115.63696241378784
+INFO:root:Running query: q12_8 with timeout: 115.19220781326294
+INFO:root:Running query: q12_9 with timeout: 114.75421857833862
+INFO:root:Running query: q12_10 with timeout: 114.3151204586029
+INFO:root:Running query: q13_1 with timeout: 113.87185955047607
+INFO:root:Running query: q13_2 with timeout: 112.55635499954224
+INFO:root:Running query: q13_3 with timeout: 111.38220453262329
+INFO:root:Running query: q13_4 with timeout: 110.07498145103455
+INFO:root:Running query: q13_5 with timeout: 108.9028959274292
+INFO:root:Running query: q13_6 with timeout: 107.7002055644989
+INFO:root:Running query: q13_7 with timeout: 106.49618196487427
+INFO:root:Running query: q13_8 with timeout: 105.16310214996338
+INFO:root:Running query: q13_9 with timeout: 103.86518144607544
+INFO:root:Running query: q13_10 with timeout: 102.62617182731628
+INFO:root:Running query: q14_1 with timeout: 101.3123152256012
+INFO:root:Running query: q14_2 with timeout: 99.42676615715027
+INFO:root:Running query: q14_3 with timeout: 97.45668506622314
+INFO:root:Running query: q14_4 with timeout: 95.63614320755005
+INFO:root:Running query: q14_5 with timeout: 93.75168776512146
+INFO:root:Running query: q14_6 with timeout: 91.84582734107971
+INFO:root:Running query: q14_7 with timeout: 89.91666841506958
+INFO:root:Running query: q14_8 with timeout: 88.00102639198303
+INFO:root:Running query: q14_9 with timeout: 86.15220022201538
+INFO:root:Running query: q14_10 with timeout: 84.33756637573242
+INFO:root:Running query: q15_1 with timeout: 82.4093406200409
+INFO:root:Running query: q15_2 with timeout: 82.08563160896301
+INFO:root:Running query: q15_3 with timeout: 81.76371574401855
+INFO:root:Running query: q15_4 with timeout: 81.44355487823486
+INFO:root:Running query: q15_5 with timeout: 81.12050700187683
+INFO:root:Running query: q15_6 with timeout: 80.80177474021912
+INFO:root:Running query: q15_7 with timeout: 80.48012828826904
+INFO:root:Running query: q15_8 with timeout: 80.15836954116821
+INFO:root:Running query: q15_9 with timeout: 79.83870959281921
+INFO:root:Running query: q15_10 with timeout: 79.51872563362122
+INFO:root:Running query: q16_1 with timeout: 79.19834494590759
+INFO:root:Running query: q16_2 with timeout: 78.99666285514832
+INFO:root:Running query: q16_3 with timeout: 78.79639077186584
+INFO:root:Running query: q16_4 with timeout: 78.60057353973389
+INFO:root:Running query: q16_5 with timeout: 78.40421295166016
+INFO:root:Running query: q16_6 with timeout: 78.20907616615295
+INFO:root:Running query: q16_7 with timeout: 78.01099228858948
+INFO:root:Running query: q16_8 with timeout: 77.80921912193298
+INFO:root:Running query: q16_9 with timeout: 77.61514163017273
+INFO:root:Running query: q16_10 with timeout: 77.4186544418335
+INFO:root:Running query: q17_1 with timeout: 77.21957230567932
+INFO:root:Running query: q17_2 with timeout: 75.24355220794678
+INFO:root:Running query: q17_3 with timeout: 73.2614541053772
+INFO:root:Running query: q17_4 with timeout: 71.34525656700134
+INFO:root:Running query: q17_5 with timeout: 69.40930652618408
+INFO:root:Running query: q17_6 with timeout: 67.43101072311401
+INFO:root:Running query: q17_7 with timeout: 65.46610569953918
+INFO:root:Running query: q17_8 with timeout: 63.51512265205383
+INFO:root:Running query: q17_9 with timeout: 61.509458780288696
+INFO:root:Running query: q17_10 with timeout: 59.497581243515015
+INFO:root:Running query: q18_1 with timeout: 57.50033783912659
+INFO:root:Running query: q18_2 with timeout: 53.7445170879364
+INFO:root:Running query: q18_3 with timeout: 50.08000564575195
+INFO:root:Running query: q18_4 with timeout: 46.382487297058105
+INFO:root:Running query: q18_5 with timeout: 42.64089322090149
+INFO:root:Running query: q18_6 with timeout: 38.94717049598694
+INFO:root:Running query: q18_7 with timeout: 35.24755883216858
+INFO:root:Running query: q18_8 with timeout: 31.561281442642212
+INFO:root:Running query: q18_9 with timeout: 27.833313703536987
+INFO:root:Running query: q18_10 with timeout: 24.15611982345581
+INFO:root:Running query: q19_1 with timeout: 20.438924551010132
+INFO:root:Running query: q19_2 with timeout: 20.385318756103516
+INFO:root:Running query: q19_3 with timeout: 20.331552505493164
+INFO:root:Running query: q19_4 with timeout: 20.263967752456665
+INFO:root:Running query: q19_5 with timeout: 20.19081139564514
+INFO:root:Running query: q19_6 with timeout: 20.12545919418335
+INFO:root:Running query: q19_7 with timeout: 20.072542428970337
+INFO:root:Running query: q19_8 with timeout: 20.019380569458008
+INFO:root:Running query: q19_9 with timeout: 19.966394901275635
+INFO:root:Running query: q19_10 with timeout: 19.912343740463257
+INFO:root:Running query: q20_1 with timeout: 19.857879638671875
+INFO:root:Running query: q20_2 with timeout: 18.467207193374634
+INFO:root:Running query: q20_3 with timeout: 17.09393048286438
+INFO:root:Running query: q20_4 with timeout: 15.72151494026184
+INFO:root:Running query: q20_5 with timeout: 14.318780183792114
+INFO:root:Running query: q20_6 with timeout: 12.937180042266846
+INFO:root:Running query: q20_7 with timeout: 11.57950496673584
+INFO:root:Running query: q20_8 with timeout: 10.197849750518799
+INFO:root:Running query: q20_9 with timeout: 8.837301969528198
+INFO:root:Running query: q20_10 with timeout: 7.4474265575408936
+INFO:root:Running query: q21_1 with timeout: 6.0486860275268555
+INFO:root:Running query: q21_2 with timeout: 5.573582410812378
+INFO:root:Running query: q21_3 with timeout: 5.105798959732056
+INFO:root:Running query: q21_4 with timeout: 4.6090052127838135
+INFO:root:Running query: q21_5 with timeout: 4.118595838546753
+INFO:root:Running query: q21_6 with timeout: 3.6421587467193604
+INFO:root:Running query: q21_7 with timeout: 3.172332286834717
+INFO:root:Running query: q21_8 with timeout: 2.6892623901367188
+INFO:root:Running query: q21_9 with timeout: 2.213780164718628
+INFO:root:Running query: q21_10 with timeout: 1.7432010173797607
+INFO:root:Running query: q22_1 with timeout: 1.2691831588745117
+INFO:root:Running query: q22_2 with timeout: 1.1884799003601074
+INFO:root:Running query: q22_3 with timeout: 1.110358715057373
+INFO:root:Running query: q22_4 with timeout: 1.022428035736084
+INFO:root:Running query: q22_5 with timeout: 0.9322307109832764
+INFO:root:Running query: q22_6 with timeout: 0.8440747261047363
+INFO:root:Running query: q22_7 with timeout: 0.7533657550811768
+INFO:root:Running query: q22_8 with timeout: 0.6645939350128174
+INFO:root:Running query: q22_9 with timeout: 0.5808060169219971
+INFO:root:Running query: q22_10 with timeout: 0.4932537078857422
+INFO:root:Config config_tpch_tokens_9223372036854775807_0.2_1770574283 succeeded!
+DEBUG:root:Created Indexes: 0, Total Indexes: 14
+INFO:root:{
+  "config_id": "config_tpch_tokens_9223372036854775807_0.2_1770574283",
+  "total_query_execution_time": 164.54024720191956,
+  "total_completed_query_execution_time": 164.54024720191956,
+  "best_execution_time": 164.54024720191956,
+  "duration_seconds": 345.0242750644684,
+  "start_time": 1770574460.8258648,
+  "report_ts": 1770574633.276382,
+  "round_num_indexes_created": 0,
+  "round_index_creation_time": 0.0,
+  "round_query_execution_time": 164.54024720191956,
+  "round_completed_queries": 220,
+  "round_config_reset_time": 0.010343551635742188,
+  "round_reconfiguration_time": 7.834012985229492,
+  "queries_completed_total": 220,
+  "num_indexes_created_total": 0,
+  "num_indexes_total": 14,
+  "completed": true,
+  "timeout": 164.95266270637512,
+  "alpha": 10,
+  "driver_config": {
+    "allow_in_place_tablespaces": "off",
+    "allow_system_table_mods": "off",
+    "application_name": "",
+    "archive_cleanup_command": "",
+    "archive_command": "(disabled)",
+    "archive_mode": "off",
+    "archive_timeout": "0",
+    "array_nulls": "on",
+    "authentication_timeout": "1min",
+    "autovacuum": "on",
+    "autovacuum_analyze_scale_factor": "0.1",
+    "autovacuum_analyze_threshold": "50",
+    "autovacuum_freeze_max_age": "200000000",
+    "autovacuum_max_workers": "3",
+    "autovacuum_multixact_freeze_max_age": "400000000",
+    "autovacuum_naptime": "1min",
+    "autovacuum_vacuum_cost_delay": "2ms",
+    "autovacuum_vacuum_cost_limit": "-1",
+    "autovacuum_vacuum_insert_scale_factor": "0.2",
+    "autovacuum_vacuum_insert_threshold": "1000",
+    "autovacuum_vacuum_scale_factor": "0.2",
+    "autovacuum_vacuum_threshold": "50",
+    "autovacuum_work_mem": "-1",
+    "backend_flush_after": "0",
+    "backslash_quote": "safe_encoding",
+    "backtrace_functions": "",
+    "bgwriter_delay": "200ms",
+    "bgwriter_flush_after": "512kB",
+    "bgwriter_lru_maxpages": "100",
+    "bgwriter_lru_multiplier": "2",
+    "block_size": "8192",
+    "bonjour": "off",
+    "bonjour_name": "",
+    "bytea_output": "hex",
+    "check_function_bodies": "on",
+    "checkpoint_completion_target": "0.9",
+    "checkpoint_flush_after": "256kB",
+    "checkpoint_timeout": "5min",
+    "checkpoint_warning": "30s",
+    "client_connection_check_interval": "0",
+    "client_encoding": "UTF8",
+    "client_min_messages": "notice",
+    "cluster_name": "14/main",
+    "commit_delay": "0",
+    "commit_siblings": "5",
+    "compute_query_id": "auto",
+    "config_file": "/etc/postgresql/14/main/postgresql.conf",
+    "constraint_exclusion": "partition",
+    "cpu_index_tuple_cost": "0.005",
+    "cpu_operator_cost": "0.0025",
+    "cpu_tuple_cost": "0.01",
+    "cursor_tuple_fraction": "0.1",
+    "data_checksums": "off",
+    "data_directory": "/var/lib/postgresql/14/main",
+    "data_directory_mode": "0700",
+    "data_sync_retry": "off",
+    "DateStyle": "ISO, MDY",
+    "db_user_namespace": "off",
+    "deadlock_timeout": "1s",
+    "debug_assertions": "off",
+    "debug_discard_caches": "0",
+    "debug_pretty_print": "on",
+    "debug_print_parse": "off",
+    "debug_print_plan": "off",
+    "debug_print_rewritten": "off",
+    "default_statistics_target": "100",
+    "default_table_access_method": "heap",
+    "default_tablespace": "",
+    "default_text_search_config": "pg_catalog.english",
+    "default_toast_compression": "pglz",
+    "default_transaction_deferrable": "off",
+    "default_transaction_isolation": "read committed",
+    "default_transaction_read_only": "off",
+    "dynamic_library_path": "$libdir",
+    "dynamic_shared_memory_type": "posix",
+    "effective_cache_size": "24GB",
+    "effective_io_concurrency": "200",
+    "enable_async_append": "on",
+    "enable_bitmapscan": "on",
+    "enable_gathermerge": "on",
+    "enable_hashagg": "on",
+    "enable_hashjoin": "on",
+    "enable_incremental_sort": "on",
+    "enable_indexonlyscan": "on",
+    "enable_indexscan": "on",
+    "enable_material": "on",
+    "enable_memoize": "on",
+    "enable_mergejoin": "on",
+    "enable_nestloop": "on",
+    "enable_parallel_append": "on",
+    "enable_parallel_hash": "on",
+    "enable_partition_pruning": "on",
+    "enable_partitionwise_aggregate": "off",
+    "enable_partitionwise_join": "off",
+    "enable_seqscan": "on",
+    "enable_sort": "on",
+    "enable_tidscan": "on",
+    "escape_string_warning": "on",
+    "event_source": "PostgreSQL",
+    "exit_on_error": "off",
+    "extension_destdir": "",
+    "external_pid_file": "/var/run/postgresql/14-main.pid",
+    "extra_float_digits": "1",
+    "force_parallel_mode": "off",
+    "from_collapse_limit": "8",
+    "fsync": "on",
+    "full_page_writes": "on",
+    "geqo": "on",
+    "geqo_effort": "5",
+    "geqo_generations": "0",
+    "geqo_pool_size": "0",
+    "geqo_seed": "0",
+    "geqo_selection_bias": "2",
+    "geqo_threshold": "12",
+    "gin_fuzzy_search_limit": "0",
+    "gin_pending_list_limit": "4MB",
+    "hash_mem_multiplier": "1",
+    "hba_file": "/etc/postgresql/14/main/pg_hba.conf",
+    "hot_standby": "on",
+    "hot_standby_feedback": "off",
+    "huge_page_size": "0",
+    "huge_pages": "try",
+    "ident_file": "/etc/postgresql/14/main/pg_ident.conf",
+    "idle_in_transaction_session_timeout": "0",
+    "idle_session_timeout": "0",
+    "ignore_checksum_failure": "off",
+    "ignore_invalid_pages": "off",
+    "ignore_system_indexes": "off",
+    "in_hot_standby": "off",
+    "integer_datetimes": "on",
+    "IntervalStyle": "postgres",
+    "jit": "on",
+    "jit_above_cost": "100000",
+    "jit_debugging_support": "off",
+    "jit_dump_bitcode": "off",
+    "jit_expressions": "on",
+    "jit_inline_above_cost": "500000",
+    "jit_optimize_above_cost": "500000",
+    "jit_profiling_support": "off",
+    "jit_provider": "llvmjit",
+    "jit_tuple_deforming": "on",
+    "join_collapse_limit": "8",
+    "krb_caseins_users": "off",
+    "krb_server_keyfile": "FILE:/etc/postgresql-common/krb5.keytab",
+    "lc_collate": "C.UTF-8",
+    "lc_ctype": "C.UTF-8",
+    "lc_messages": "C.UTF-8",
+    "lc_monetary": "C.UTF-8",
+    "lc_numeric": "C.UTF-8",
+    "lc_time": "C.UTF-8",
+    "listen_addresses": "localhost",
+    "lo_compat_privileges": "off",
+    "local_preload_libraries": "",
+    "lock_timeout": "0",
+    "log_autovacuum_min_duration": "-1",
+    "log_checkpoints": "off",
+    "log_connections": "off",
+    "log_destination": "stderr",
+    "log_directory": "log",
+    "log_disconnections": "off",
+    "log_duration": "off",
+    "log_error_verbosity": "default",
+    "log_executor_stats": "off",
+    "log_file_mode": "0600",
+    "log_filename": "postgresql-%Y-%m-%d_%H%M%S.log",
+    "log_hostname": "off",
+    "log_line_prefix": "%m [%p] %q%u@%d ",
+    "log_lock_waits": "off",
+    "log_min_duration_sample": "-1",
+    "log_min_duration_statement": "-1",
+    "log_min_error_statement": "error",
+    "log_min_messages": "warning",
+    "log_parameter_max_length": "-1",
+    "log_parameter_max_length_on_error": "0",
+    "log_parser_stats": "off",
+    "log_planner_stats": "off",
+    "log_recovery_conflict_waits": "off",
+    "log_replication_commands": "off",
+    "log_rotation_age": "1d",
+    "log_rotation_size": "10MB",
+    "log_statement": "none",
+    "log_statement_sample_rate": "1",
+    "log_statement_stats": "off",
+    "log_temp_files": "-1",
+    "log_timezone": "Etc/UTC",
+    "log_transaction_sample_rate": "0",
+    "log_truncate_on_rotation": "off",
+    "logging_collector": "off",
+    "logical_decoding_work_mem": "64MB",
+    "maintenance_io_concurrency": "10",
+    "maintenance_work_mem": "2GB",
+    "max_connections": "100",
+    "max_files_per_process": "1000",
+    "max_function_args": "100",
+    "max_identifier_length": "63",
+    "max_index_keys": "32",
+    "max_locks_per_transaction": "64",
+    "max_logical_replication_workers": "4",
+    "max_parallel_maintenance_workers": "2",
+    "max_parallel_workers": "4",
+    "max_parallel_workers_per_gather": "2",
+    "max_pred_locks_per_page": "2",
+    "max_pred_locks_per_relation": "-2",
+    "max_pred_locks_per_transaction": "64",
+    "max_prepared_transactions": "0",
+    "max_replication_slots": "10",
+    "max_slot_wal_keep_size": "-1",
+    "max_stack_depth": "2MB",
+    "max_standby_archive_delay": "30s",
+    "max_standby_streaming_delay": "30s",
+    "max_sync_workers_per_subscription": "2",
+    "max_wal_senders": "10",
+    "max_wal_size": "1GB",
+    "max_worker_processes": "4",
+    "min_dynamic_shared_memory": "0",
+    "min_parallel_index_scan_size": "512kB",
+    "min_parallel_table_scan_size": "8MB",
+    "min_wal_size": "80MB",
+    "old_snapshot_threshold": "-1",
+    "parallel_leader_participation": "on",
+    "parallel_setup_cost": "1000",
+    "parallel_tuple_cost": "0.1",
+    "password_encryption": "scram-sha-256",
+    "plan_cache_mode": "auto",
+    "port": "5432",
+    "post_auth_delay": "0",
+    "pre_auth_delay": "0",
+    "primary_conninfo": "",
+    "primary_slot_name": "",
+    "promote_trigger_file": "",
+    "quote_all_identifiers": "off",
+    "random_page_cost": "1.1",
+    "recovery_end_command": "",
+    "recovery_init_sync_method": "fsync",
+    "recovery_min_apply_delay": "0",
+    "recovery_target": "",
+    "recovery_target_action": "pause",
+    "recovery_target_inclusive": "on",
+    "recovery_target_lsn": "",
+    "recovery_target_name": "",
+    "recovery_target_time": "",
+    "recovery_target_timeline": "latest",
+    "recovery_target_xid": "",
+    "remove_temp_files_after_crash": "on",
+    "restart_after_crash": "on",
+    "restore_command": "",
+    "restrict_nonsystem_relation_kind": "",
+    "row_security": "on",
+    "search_path": "\"$user\", public",
+    "segment_size": "1GB",
+    "seq_page_cost": "1",
+    "server_encoding": "UTF8",
+    "server_version": "14.20 (Ubuntu 14.20-0ubuntu0.22.04.1)",
+    "server_version_num": "140020",
+    "session_preload_libraries": "",
+    "session_replication_role": "origin",
+    "shared_buffers": "8GB",
+    "shared_memory_type": "mmap",
+    "shared_preload_libraries": "",
+    "ssl": "on",
+    "ssl_ca_file": "",
+    "ssl_cert_file": "/etc/ssl/certs/ssl-cert-snakeoil.pem",
+    "ssl_ciphers": "HIGH:MEDIUM:+3DES:!aNULL",
+    "ssl_crl_dir": "",
+    "ssl_crl_file": "",
+    "ssl_dh_params_file": "",
+    "ssl_ecdh_curve": "prime256v1",
+    "ssl_key_file": "/etc/ssl/private/ssl-cert-snakeoil.key",
+    "ssl_library": "OpenSSL",
+    "ssl_max_protocol_version": "",
+    "ssl_min_protocol_version": "TLSv1.2",
+    "ssl_passphrase_command": "",
+    "ssl_passphrase_command_supports_reload": "off",
+    "ssl_prefer_server_ciphers": "on",
+    "standard_conforming_strings": "on",
+    "statement_timeout": "0",
+    "stats_temp_directory": "/var/run/postgresql/14-main.pg_stat_tmp",
+    "superuser_reserved_connections": "3",
+    "synchronize_seqscans": "on",
+    "synchronous_commit": "on",
+    "synchronous_standby_names": "",
+    "syslog_facility": "local0",
+    "syslog_ident": "postgres",
+    "syslog_sequence_numbers": "on",
+    "syslog_split_messages": "on",
+    "tcp_keepalives_count": "9",
+    "tcp_keepalives_idle": "7200",
+    "tcp_keepalives_interval": "75",
+    "tcp_user_timeout": "0",
+    "temp_buffers": "8MB",
+    "temp_file_limit": "-1",
+    "temp_tablespaces": "",
+    "TimeZone": "Etc/UTC",
+    "timezone_abbreviations": "Default",
+    "trace_notify": "off",
+    "trace_recovery_messages": "log",
+    "trace_sort": "off",
+    "track_activities": "on",
+    "track_activity_query_size": "1kB",
+    "track_commit_timestamp": "off",
+    "track_counts": "on",
+    "track_functions": "none",
+    "track_io_timing": "off",
+    "track_wal_io_timing": "off",
+    "transaction_deferrable": "off",
+    "transaction_isolation": "read committed",
+    "transaction_read_only": "off",
+    "transform_null_equals": "off",
+    "unix_socket_directories": "/var/run/postgresql",
+    "unix_socket_group": "",
+    "unix_socket_permissions": "0777",
+    "update_process_title": "on",
+    "vacuum_cost_delay": "0",
+    "vacuum_cost_limit": "200",
+    "vacuum_cost_page_dirty": "20",
+    "vacuum_cost_page_hit": "1",
+    "vacuum_cost_page_miss": "2",
+    "vacuum_defer_cleanup_age": "0",
+    "vacuum_failsafe_age": "1600000000",
+    "vacuum_freeze_min_age": "50000000",
+    "vacuum_freeze_table_age": "150000000",
+    "vacuum_multixact_failsafe_age": "1600000000",
+    "vacuum_multixact_freeze_min_age": "5000000",
+    "vacuum_multixact_freeze_table_age": "150000000",
+    "wal_block_size": "8192",
+    "wal_buffers": "16MB",
+    "wal_compression": "off",
+    "wal_consistency_checking": "",
+    "wal_init_zero": "on",
+    "wal_keep_size": "0",
+    "wal_level": "replica",
+    "wal_log_hints": "off",
+    "wal_receiver_create_temp_slot": "off",
+    "wal_receiver_status_interval": "10s",
+    "wal_receiver_timeout": "1min",
+    "wal_recycle": "on",
+    "wal_retrieve_retry_interval": "5s",
+    "wal_segment_size": "16MB",
+    "wal_sender_timeout": "1min",
+    "wal_skip_threshold": "2MB",
+    "wal_sync_method": "fdatasync",
+    "wal_writer_delay": "200ms",
+    "wal_writer_flush_after": "1MB",
+    "work_mem": "256MB",
+    "xmlbinary": "base64",
+    "xmloption": "content",
+    "zero_damaged_pages": "off"
+  },
+  "lambda_tune_config": [
+    "ALTER SYSTEM SET shared_buffers = '8GB';",
+    "ALTER SYSTEM SET effective_cache_size = '24GB';",
+    "ALTER SYSTEM SET effective_io_concurrency = 200;",
+    "ALTER SYSTEM SET max_worker_processes = 4;",
+    "ALTER SYSTEM SET random_page_cost = 1.1;",
+    "ALTER SYSTEM SET work_mem = '256MB';",
+    "ALTER SYSTEM SET max_parallel_workers_per_gather = 2;",
+    "ALTER SYSTEM SET max_parallel_workers = 4;",
+    "ALTER SYSTEM SET maintenance_work_mem = '2GB';"
+  ],
+  "created_indexes": [
+    "idx_supplier_nationkey",
+    "idx_partsupp_partkey",
+    "idx_partsupp_suppkey",
+    "idx_customer_nationkey",
+    "idx_orders_custkey",
+    "idx_lineitem_orderkey",
+    "idx_lineitem_partkey_suppkey",
+    "idx_nation_regionkey"
+  ],
+  "round_completed_query_times": {
+    "q1_1": 2.0629210472106934,
+    "q1_2": 1.7199678421020508,
+    "q1_3": 1.6853492259979248,
+    "q1_4": 1.696192741394043,
+    "q1_5": 1.7144553661346436,
+    "q1_6": 1.6980407238006592,
+    "q1_7": 1.669191598892212,
+    "q1_8": 1.691545009613037,
+    "q1_9": 1.6980178356170654,
+    "q1_10": 1.6861693859100342,
+    "q2_1": 0.3697233200073242,
+    "q2_2": 0.20289134979248047,
+    "q2_3": 0.20679020881652832,
+    "q2_4": 0.2054898738861084,
+    "q2_5": 0.20183777809143066,
+    "q2_6": 0.20923686027526855,
+    "q2_7": 0.2268083095550537,
+    "q2_8": 0.21998286247253418,
+    "q2_9": 0.20512914657592773,
+    "q2_10": 0.20734834671020508,
+    "q3_1": 0.6397395133972168,
+    "q3_2": 0.4568181037902832,
+    "q3_3": 0.45165467262268066,
+    "q3_4": 0.48487305641174316,
+    "q3_5": 0.46364426612854004,
+    "q3_6": 0.4589676856994629,
+    "q3_7": 0.4630591869354248,
+    "q3_8": 0.44742798805236816,
+    "q3_9": 0.45709705352783203,
+    "q3_10": 0.45785045623779297,
+    "q4_1": 0.1651151180267334,
+    "q4_2": 0.1664125919342041,
+    "q4_3": 0.16830158233642578,
+    "q4_4": 0.16680407524108887,
+    "q4_5": 0.1678783893585205,
+    "q4_6": 0.1678934097290039,
+    "q4_7": 0.16855788230895996,
+    "q4_8": 0.16601347923278809,
+    "q4_9": 0.16579437255859375,
+    "q4_10": 0.1664142608642578,
+    "q5_1": 0.2644526958465576,
+    "q5_2": 0.2669241428375244,
+    "q5_3": 0.2673678398132324,
+    "q5_4": 0.26337742805480957,
+    "q5_5": 0.27094364166259766,
+    "q5_6": 0.2643575668334961,
+    "q5_7": 0.27119874954223633,
+    "q5_8": 0.26854753494262695,
+    "q5_9": 0.2660787105560303,
+    "q5_10": 0.2788834571838379,
+    "q6_1": 0.2788083553314209,
+    "q6_2": 0.2790853977203369,
+    "q6_3": 0.28205108642578125,
+    "q6_4": 0.283566951751709,
+    "q6_5": 0.2819712162017822,
+    "q6_6": 0.27787160873413086,
+    "q6_7": 0.27678894996643066,
+    "q6_8": 0.28606247901916504,
+    "q6_9": 0.28438735008239746,
+    "q6_10": 0.27553677558898926,
+    "q7_1": 0.3585352897644043,
+    "q7_2": 0.343031644821167,
+    "q7_3": 0.3393712043762207,
+    "q7_4": 0.34714579582214355,
+    "q7_5": 0.3418898582458496,
+    "q7_6": 0.3305997848510742,
+    "q7_7": 0.3360280990600586,
+    "q7_8": 0.34364962577819824,
+    "q7_9": 0.33687710762023926,
+    "q7_10": 0.33514952659606934,
+    "q8_1": 0.19751381874084473,
+    "q8_2": 0.18111968040466309,
+    "q8_3": 0.18148398399353027,
+    "q8_4": 0.17295169830322266,
+    "q8_5": 0.17409420013427734,
+    "q8_6": 0.17186903953552246,
+    "q8_7": 0.17794585227966309,
+    "q8_8": 0.18362116813659668,
+    "q8_9": 0.18331265449523926,
+    "q8_10": 0.1813507080078125,
+    "q9_1": 0.6035454273223877,
+    "q9_2": 0.568751335144043,
+    "q9_3": 0.5734090805053711,
+    "q9_4": 0.5778563022613525,
+    "q9_5": 0.5830504894256592,
+    "q9_6": 0.5593414306640625,
+    "q9_7": 0.725475549697876,
+    "q9_8": 0.567385196685791,
+    "q9_9": 0.5708878040313721,
+    "q9_10": 0.6021482944488525,
+    "q10_1": 0.31899404525756836,
+    "q10_2": 0.3212747573852539,
+    "q10_3": 0.31037330627441406,
+    "q10_4": 0.3197743892669678,
+    "q10_5": 0.3269963264465332,
+    "q10_6": 0.33726954460144043,
+    "q10_7": 0.33157825469970703,
+    "q10_8": 0.32389140129089355,
+    "q10_9": 0.3261277675628662,
+    "q10_10": 0.32429003715515137,
+    "q11_1": 0.08043360710144043,
+    "q11_2": 0.07892704010009766,
+    "q11_3": 0.0793917179107666,
+    "q11_4": 0.07358503341674805,
+    "q11_5": 0.0755319595336914,
+    "q11_6": 0.07487869262695312,
+    "q11_7": 0.07499051094055176,
+    "q11_8": 0.07417869567871094,
+    "q11_9": 0.0762629508972168,
+    "q11_10": 0.08692646026611328,
+    "q12_1": 0.4362151622772217,
+    "q12_2": 0.4353058338165283,
+    "q12_3": 0.43848514556884766,
+    "q12_4": 0.43844079971313477,
+    "q12_5": 0.4415912628173828,
+    "q12_6": 0.44492602348327637,
+    "q12_7": 0.44475460052490234,
+    "q12_8": 0.4379892349243164,
+    "q12_9": 0.4390981197357178,
+    "q12_10": 0.44326090812683105,
+    "q13_1": 1.315504550933838,
+    "q13_2": 1.1741504669189453,
+    "q13_3": 1.3072230815887451,
+    "q13_4": 1.1720855236053467,
+    "q13_5": 1.2026903629302979,
+    "q13_6": 1.2040235996246338,
+    "q13_7": 1.3330798149108887,
+    "q13_8": 1.2979207038879395,
+    "q13_9": 1.2390096187591553,
+    "q13_10": 1.313856601715088,
+    "q14_1": 1.8855490684509277,
+    "q14_2": 1.970081090927124,
+    "q14_3": 1.8205418586730957,
+    "q14_4": 1.8844554424285889,
+    "q14_5": 1.905860424041748,
+    "q14_6": 1.9291589260101318,
+    "q14_7": 1.9156420230865479,
+    "q14_8": 1.8488261699676514,
+    "q14_9": 1.814633846282959,
+    "q14_10": 1.9282257556915283,
+    "q15_1": 0.32370901107788086,
+    "q15_2": 0.321915864944458,
+    "q15_3": 0.3201608657836914,
+    "q15_4": 0.3230478763580322,
+    "q15_5": 0.31873226165771484,
+    "q15_6": 0.32164645195007324,
+    "q15_7": 0.3217587471008301,
+    "q15_8": 0.319659948348999,
+    "q15_9": 0.31998395919799805,
+    "q15_10": 0.32038068771362305,
+    "q16_1": 0.20168209075927734,
+    "q16_2": 0.2002720832824707,
+    "q16_3": 0.195817232131958,
+    "q16_4": 0.19636058807373047,
+    "q16_5": 0.19513678550720215,
+    "q16_6": 0.19808387756347656,
+    "q16_7": 0.20177316665649414,
+    "q16_8": 0.1940774917602539,
+    "q16_9": 0.1964871883392334,
+    "q16_10": 0.1990821361541748,
+    "q17_1": 1.976020097732544,
+    "q17_2": 1.98209810256958,
+    "q17_3": 1.9161975383758545,
+    "q17_4": 1.9359500408172607,
+    "q17_5": 1.9782958030700684,
+    "q17_6": 1.964905023574829,
+    "q17_7": 1.9509830474853516,
+    "q17_8": 2.0056638717651367,
+    "q17_9": 2.0118775367736816,
+    "q17_10": 1.9972434043884277,
+    "q18_1": 3.7558207511901855,
+    "q18_2": 3.6645114421844482,
+    "q18_3": 3.6975183486938477,
+    "q18_4": 3.741594076156616,
+    "q18_5": 3.693722724914551,
+    "q18_6": 3.6996116638183594,
+    "q18_7": 3.686277389526367,
+    "q18_8": 3.7279677391052246,
+    "q18_9": 3.6771938800811768,
+    "q18_10": 3.7171952724456787,
+    "q19_1": 0.05360579490661621,
+    "q19_2": 0.05376625061035156,
+    "q19_3": 0.06758475303649902,
+    "q19_4": 0.07315635681152344,
+    "q19_5": 0.06535220146179199,
+    "q19_6": 0.052916765213012695,
+    "q19_7": 0.0531618595123291,
+    "q19_8": 0.05298566818237305,
+    "q19_9": 0.05405116081237793,
+    "q19_10": 0.054464101791381836,
+    "q20_1": 1.3906724452972412,
+    "q20_2": 1.373276710510254,
+    "q20_3": 1.372415542602539,
+    "q20_4": 1.4027347564697266,
+    "q20_5": 1.3816001415252686,
+    "q20_6": 1.3576750755310059,
+    "q20_7": 1.381655216217041,
+    "q20_8": 1.3605477809906006,
+    "q20_9": 1.3898754119873047,
+    "q20_10": 1.398740530014038,
+    "q21_1": 0.47510361671447754,
+    "q21_2": 0.46778345108032227,
+    "q21_3": 0.4967937469482422,
+    "q21_4": 0.49040937423706055,
+    "q21_5": 0.4764370918273926,
+    "q21_6": 0.46982645988464355,
+    "q21_7": 0.48306989669799805,
+    "q21_8": 0.4754822254180908,
+    "q21_9": 0.4705791473388672,
+    "q21_10": 0.474017858505249,
+    "q22_1": 0.0807032585144043,
+    "q22_2": 0.07812118530273438,
+    "q22_3": 0.08793067932128906,
+    "q22_4": 0.09019732475280762,
+    "q22_5": 0.08815598487854004,
+    "q22_6": 0.09070897102355957,
+    "q22_7": 0.08877182006835938,
+    "q22_8": 0.08378791809082031,
+    "q22_9": 0.08755230903625488,
+    "q22_10": 0.08083820343017578
+  }
+}
+INFO:root:Resetting configuration
+INFO:root:Resetting Postgres configuration
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+DEBUG:root:Resetting config took: 0.011309623718261719
+INFO:root:Resetting Postgres
+INFO:root:Setting config: ALTER SYSTEM SET shared_buffers = '8GB';
+INFO:root:Setting config: ALTER SYSTEM SET effective_cache_size = '24GB';
+INFO:root:Setting config: ALTER SYSTEM SET effective_io_concurrency = 200;
+INFO:root:Setting config: ALTER SYSTEM SET max_worker_processes = 4;
+INFO:root:Setting config: ALTER SYSTEM SET random_page_cost = 1.1;
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers_per_gather = 2;
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers = 4;
+INFO:root:Setting config: ALTER SYSTEM SET maintenance_work_mem = '2GB';
+INFO:root:Setting config: ALTER SYSTEM SET work_mem = '64MB';
+INFO:root:Restarting Postgres
+INFO:root:Done!
+INFO:root:waiting 5 secs...
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+INFO:root:Trying config: config_tpch_tokens_9223372036854775807_0.2_1770574287
+INFO:root:Found best execution time. Setting timeout to 164.54024720191956 - 0.0 = 164.54024720191956
+INFO:root:Running query: q1_1 with timeout: 164.54024720191956
+INFO:root:Running query: q1_2 with timeout: 162.47140192985535
+INFO:root:Running query: q1_3 with timeout: 160.7399458885193
+INFO:root:Running query: q1_4 with timeout: 159.06225848197937
+INFO:root:Running query: q1_5 with timeout: 157.37489438056946
+INFO:root:Running query: q1_6 with timeout: 155.64914846420288
+INFO:root:Running query: q1_7 with timeout: 153.9506118297577
+INFO:root:Running query: q1_8 with timeout: 152.2758378982544
+INFO:root:Running query: q1_9 with timeout: 150.5475332736969
+INFO:root:Running query: q1_10 with timeout: 148.8450939655304
+INFO:root:Running query: q2_1 with timeout: 147.16004371643066
+INFO:root:Running query: q2_2 with timeout: 146.79491758346558
+INFO:root:Running query: q2_3 with timeout: 146.59557461738586
+INFO:root:Running query: q2_4 with timeout: 146.39882683753967
+INFO:root:Running query: q2_5 with timeout: 146.20389437675476
+INFO:root:Running query: q2_6 with timeout: 146.00311040878296
+INFO:root:Running query: q2_7 with timeout: 145.8052577972412
+INFO:root:Running query: q2_8 with timeout: 145.59340906143188
+INFO:root:Running query: q2_9 with timeout: 145.3928074836731
+INFO:root:Running query: q2_10 with timeout: 145.17609858512878
+INFO:root:Running query: q3_1 with timeout: 144.9569571018219
+INFO:root:Running query: q3_2 with timeout: 144.2966024875641
+INFO:root:Running query: q3_3 with timeout: 143.8350327014923
+INFO:root:Running query: q3_4 with timeout: 143.3768548965454
+INFO:root:Running query: q3_5 with timeout: 142.8880066871643
+INFO:root:Running query: q3_6 with timeout: 142.38757276535034
+INFO:root:Running query: q3_7 with timeout: 141.895605802536
+INFO:root:Running query: q3_8 with timeout: 141.41839718818665
+INFO:root:Running query: q3_9 with timeout: 140.92651653289795
+INFO:root:Running query: q3_10 with timeout: 140.44136214256287
+INFO:root:Running query: q4_1 with timeout: 139.9573516845703
+INFO:root:Running query: q4_2 with timeout: 139.78033661842346
+INFO:root:Running query: q4_3 with timeout: 139.60259461402893
+INFO:root:Running query: q4_4 with timeout: 139.42815232276917
+INFO:root:Running query: q4_5 with timeout: 139.25182342529297
+INFO:root:Running query: q4_6 with timeout: 139.07495832443237
+INFO:root:Running query: q4_7 with timeout: 138.90193915367126
+INFO:root:Running query: q4_8 with timeout: 138.7329616546631
+INFO:root:Running query: q4_9 with timeout: 138.5678505897522
+INFO:root:Running query: q4_10 with timeout: 138.40219521522522
+INFO:root:Running query: q5_1 with timeout: 138.23542881011963
+INFO:root:Running query: q5_2 with timeout: 137.9696066379547
+INFO:root:Running query: q5_3 with timeout: 137.6987807750702
+INFO:root:Running query: q5_4 with timeout: 137.4293830394745
+INFO:root:Running query: q5_5 with timeout: 137.15930199623108
+INFO:root:Running query: q5_6 with timeout: 136.8872618675232
+INFO:root:Running query: q5_7 with timeout: 136.62036800384521
+INFO:root:Running query: q5_8 with timeout: 136.34398818016052
+INFO:root:Running query: q5_9 with timeout: 136.0736801624298
+INFO:root:Running query: q5_10 with timeout: 135.8045139312744
+INFO:root:Running query: q6_1 with timeout: 135.51424956321716
+INFO:root:Running query: q6_2 with timeout: 135.2361466884613
+INFO:root:Running query: q6_3 with timeout: 134.95780611038208
+INFO:root:Running query: q6_4 with timeout: 134.67624521255493
+INFO:root:Running query: q6_5 with timeout: 134.38298296928406
+INFO:root:Running query: q6_6 with timeout: 134.10220503807068
+INFO:root:Running query: q6_7 with timeout: 133.82229709625244
+INFO:root:Running query: q6_8 with timeout: 133.54680562019348
+INFO:root:Running query: q6_9 with timeout: 133.265930891037
+INFO:root:Running query: q6_10 with timeout: 132.9848656654358
+INFO:root:Running query: q7_1 with timeout: 132.70882868766785
+INFO:root:Running query: q7_2 with timeout: 132.36096000671387
+INFO:root:Running query: q7_3 with timeout: 132.01945304870605
+INFO:root:Running query: q7_4 with timeout: 131.6577582359314
+INFO:root:Running query: q7_5 with timeout: 131.31228590011597
+INFO:root:Running query: q7_6 with timeout: 130.97301530838013
+INFO:root:Running query: q7_7 with timeout: 130.63993525505066
+INFO:root:Running query: q7_8 with timeout: 130.31010007858276
+INFO:root:Running query: q7_9 with timeout: 129.97522354125977
+INFO:root:Running query: q7_10 with timeout: 129.63836550712585
+INFO:root:Running query: q8_1 with timeout: 129.29239201545715
+INFO:root:Running query: q8_2 with timeout: 129.0827362537384
+INFO:root:Running query: q8_3 with timeout: 128.86763262748718
+INFO:root:Running query: q8_4 with timeout: 128.68537425994873
+INFO:root:Running query: q8_5 with timeout: 128.50804662704468
+INFO:root:Running query: q8_6 with timeout: 128.33323287963867
+INFO:root:Running query: q8_7 with timeout: 128.15909576416016
+INFO:root:Running query: q8_8 with timeout: 127.98217558860779
+INFO:root:Running query: q8_9 with timeout: 127.80894613265991
+INFO:root:Running query: q8_10 with timeout: 127.62612915039062
+INFO:root:Running query: q9_1 with timeout: 127.4461841583252
+INFO:root:Running query: q9_2 with timeout: 126.8504638671875
+INFO:root:Running query: q9_3 with timeout: 126.25046992301941
+INFO:root:Running query: q9_4 with timeout: 125.6604495048523
+INFO:root:Running query: q9_5 with timeout: 125.0722427368164
+INFO:root:Running query: q9_6 with timeout: 124.41077589988708
+INFO:root:Running query: q9_7 with timeout: 123.81280899047852
+INFO:root:Running query: q9_8 with timeout: 123.04033398628235
+INFO:root:Running query: q9_9 with timeout: 122.44471049308777
+INFO:root:Running query: q9_10 with timeout: 121.86106777191162
+INFO:root:Running query: q10_1 with timeout: 121.27379870414734
+INFO:root:Running query: q10_2 with timeout: 120.94986009597778
+INFO:root:Running query: q10_3 with timeout: 120.61376714706421
+INFO:root:Running query: q10_4 with timeout: 120.29288649559021
+INFO:root:Running query: q10_5 with timeout: 119.96527624130249
+INFO:root:Running query: q10_6 with timeout: 119.63524317741394
+INFO:root:Running query: q10_7 with timeout: 119.3122284412384
+INFO:root:Running query: q10_8 with timeout: 118.98557209968567
+INFO:root:Running query: q10_9 with timeout: 118.66073942184448
+INFO:root:Running query: q10_10 with timeout: 118.33763766288757
+INFO:root:Running query: q11_1 with timeout: 118.01397562026978
+INFO:root:Running query: q11_2 with timeout: 117.9254982471466
+INFO:root:Running query: q11_3 with timeout: 117.82851505279541
+INFO:root:Running query: q11_4 with timeout: 117.73224020004272
+INFO:root:Running query: q11_5 with timeout: 117.63839340209961
+INFO:root:Running query: q11_6 with timeout: 117.54827404022217
+INFO:root:Running query: q11_7 with timeout: 117.46014833450317
+INFO:root:Running query: q11_8 with timeout: 117.36799240112305
+INFO:root:Running query: q11_9 with timeout: 117.27967381477356
+INFO:root:Running query: q11_10 with timeout: 117.1920268535614
+INFO:root:Running query: q12_1 with timeout: 117.09659767150879
+INFO:root:Running query: q12_2 with timeout: 116.64046812057495
+INFO:root:Running query: q12_3 with timeout: 116.19712686538696
+INFO:root:Running query: q12_4 with timeout: 115.7468090057373
+INFO:root:Running query: q12_5 with timeout: 115.29725646972656
+INFO:root:Running query: q12_6 with timeout: 114.81779670715332
+INFO:root:Running query: q12_7 with timeout: 114.35675859451294
+INFO:root:Running query: q12_8 with timeout: 113.89678573608398
+INFO:root:Running query: q12_9 with timeout: 113.44880962371826
+INFO:root:Running query: q12_10 with timeout: 112.99951362609863
+INFO:root:Running query: q13_1 with timeout: 112.54615569114685
+INFO:root:Running query: q13_2 with timeout: 111.23281574249268
+INFO:root:Running query: q13_3 with timeout: 109.98789405822754
+INFO:root:Running query: q13_4 with timeout: 108.64411354064941
+INFO:root:Running query: q13_5 with timeout: 107.4057993888855
+INFO:root:Running query: q13_6 with timeout: 106.10936307907104
+INFO:root:Running query: q13_7 with timeout: 104.79390501976013
+INFO:root:Running query: q13_8 with timeout: 103.47940707206726
+INFO:root:Running query: q13_9 with timeout: 102.08744478225708
+INFO:root:Running query: q13_10 with timeout: 100.71624112129211
+INFO:root:Running query: q14_1 with timeout: 99.34693789482117
+INFO:root:Running query: q14_2 with timeout: 97.26586556434631
+INFO:root:Running query: q14_3 with timeout: 95.18799614906311
+INFO:root:Running query: q14_4 with timeout: 93.11202788352966
+INFO:root:Running query: q14_5 with timeout: 91.00101351737976
+INFO:root:Running query: q14_6 with timeout: 88.89391112327576
+INFO:root:Running query: q14_7 with timeout: 87.02324151992798
+INFO:root:Running query: q14_8 with timeout: 85.19505023956299
+INFO:root:Running query: q14_9 with timeout: 83.36072754859924
+INFO:root:Running query: q14_10 with timeout: 81.37126159667969
+INFO:root:Running query: q15_1 with timeout: 79.46594548225403
+INFO:root:Running query: q15_2 with timeout: 79.14292883872986
+Recommend some configuration parameters for postgres to optimize the system's performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).
+
+Each row in the following list has the following format:
+{a join key A}:{all the joins with A in the workload}.
+
+supplier.s_nationkey: ['nation.n_nationkey']
+nation.n_regionkey: ['region.r_regionkey']
+partsupp.ps_suppkey: ['supplier.s_suppkey']
+partsupp.ps_partkey: ['part.p_partkey']
+orders.o_custkey: ['customer.c_custkey']
+lineitem.l_orderkey: ['lineitem.l_orderkey', 'orders.o_orderkey']
+customer.c_nationkey: ['nation.n_nationkey']
+lineitem.l_partkey: ['lineitem.l_partkey', 'part.p_partkey']
+orders.o_orderkey: ['lineitem.l_orderkey']
+customer.c_custkey: ['orders.o_custkey']
+supplier.s_suppkey: ['--', 'lineitem.l_suppkey', 'partsupp.ps_suppkey']
+part.p_partkey: ['lineitem.l_partkey']
+nation.n_nationkey: ['supplier.s_nationkey']
+lineitem.l_suppkey: ['supplier.s_suppkey']
+
+The workload runs on a system with the following specs:memory: 32GiB
+cores: 4
+
+Your response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.
+{
+	commands: [list of the SQL commands]
+}
+Done: new_config
+Recommend some configuration parameters for postgres to optimize the system's performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).
+
+Each row in the following list has the following format:
+{a join key A}:{all the joins with A in the workload}.
+
+supplier.s_nationkey: ['nation.n_nationkey']
+nation.n_regionkey: ['region.r_regionkey']
+partsupp.ps_suppkey: ['supplier.s_suppkey']
+partsupp.ps_partkey: ['part.p_partkey']
+orders.o_custkey: ['customer.c_custkey']
+lineitem.l_orderkey: ['lineitem.l_orderkey', 'orders.o_orderkey']
+customer.c_nationkey: ['nation.n_nationkey']
+lineitem.l_partkey: ['lineitem.l_partkey', 'part.p_partkey']
+orders.o_orderkey: ['lineitem.l_orderkey']
+customer.c_custkey: ['orders.o_custkey']
+supplier.s_suppkey: ['--', 'lineitem.l_suppkey', 'partsupp.ps_suppkey']
+part.p_partkey: ['lineitem.l_partkey']
+nation.n_nationkey: ['supplier.s_nationkey']
+lineitem.l_suppkey: ['supplier.s_suppkey']
+
+The workload runs on a system with the following specs:memory: 32GiB
+cores: 4
+
+Your response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.
+{
+	commands: [list of the SQL commands]
+}
+Done: new_config
+Recommend some configuration parameters for postgres to optimize the system's performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).
+
+Each row in the following list has the following format:
+{a join key A}:{all the joins with A in the workload}.
+
+supplier.s_nationkey: ['nation.n_nationkey']
+nation.n_regionkey: ['region.r_regionkey']
+partsupp.ps_suppkey: ['supplier.s_suppkey']
+partsupp.ps_partkey: ['part.p_partkey']
+orders.o_custkey: ['customer.c_custkey']
+lineitem.l_orderkey: ['lineitem.l_orderkey', 'orders.o_orderkey']
+customer.c_nationkey: ['nation.n_nationkey']
+lineitem.l_partkey: ['lineitem.l_partkey', 'part.p_partkey']
+orders.o_orderkey: ['lineitem.l_orderkey']
+customer.c_custkey: ['orders.o_custkey']
+supplier.s_suppkey: ['--', 'lineitem.l_suppkey', 'partsupp.ps_suppkey']
+part.p_partkey: ['lineitem.l_partkey']
+nation.n_nationkey: ['supplier.s_nationkey']
+lineitem.l_suppkey: ['supplier.s_suppkey']
+
+The workload runs on a system with the following specs:memory: 32GiB
+cores: 4
+
+Your response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.
+{
+	commands: [list of the SQL commands]
+}
+Done: new_config
+Loading: config_tpch_tokens_9223372036854775807_0.2_1770574287.json
+Loading: config_tpch_tokens_9223372036854775807_0.2_1770574283.json
+Loading: config_tpch_tokens_9223372036854775807_0.2_1770574279.json
+CREATE INDEX idx_lineitem_l_orderkey ON lineitem(l_orderkey);
+CREATE INDEX idx_partsupp_ps_suppkey ON partsupp(ps_suppkey);
+CREATE INDEX idx_lineitem_l_partkey ON lineitem(l_partkey);
+CREATE INDEX idx_customer_c_nationkey ON customer(c_nationkey);
+CREATE INDEX idx_partsupp_ps_partkey ON partsupp(ps_partkey);
+CREATE INDEX idx_nation_n_regionkey ON nation(n_regionkey);
+CREATE INDEX idx_customer_c_custkey ON customer(c_custkey);
+CREATE INDEX idx_part_p_partkey ON part(p_partkey);
+CREATE INDEX idx_orders_o_custkey ON orders(o_custkey);
+CREATE INDEX idx_supplier_s_suppkey ON supplier(s_suppkey);
+CREATE INDEX idx_orders_o_orderkey ON orders(o_orderkey);
+CREATE INDEX idx_nation_n_nationkey ON nation(n_nationkey);
+CREATE INDEX idx_supplier_s_nationkey ON supplier(s_nationkey);
+CREATE INDEX idx_lineitem_l_suppkey ON lineitem(l_suppkey);
+CREATE INDEX ON lineitem (l_suppkey);
+CREATE INDEX ON nation (n_regionkey);
+CREATE INDEX ON partsupp (ps_suppkey);
+CREATE INDEX ON part (p_partkey);
+CREATE INDEX ON partsupp (ps_partkey);
+CREATE INDEX ON orders (o_orderkey);
+CREATE INDEX ON orders (o_custkey);
+CREATE INDEX ON customer (c_custkey);
+CREATE INDEX ON lineitem (l_partkey);
+CREATE INDEX ON lineitem (l_orderkey);
+CREATE INDEX ON nation (n_nationkey);
+CREATE INDEX ON customer (c_nationkey);
+CREATE INDEX ON supplier (s_nationkey);
+CREATE INDEX ON supplier (s_suppkey);
+CREATE INDEX idx_lineitem_l_orderkey ON lineitem(l_orderkey);
+CREATE INDEX idx_partsupp_ps_suppkey ON partsupp(ps_suppkey);
+CREATE INDEX idx_lineitem_l_partkey ON lineitem(l_partkey);
+CREATE INDEX idx_customer_c_nationkey ON customer(c_nationkey);
+CREATE INDEX idx_partsupp_ps_partkey ON partsupp(ps_partkey);
+CREATE INDEX idx_nation_n_regionkey ON nation(n_regionkey);
+CREATE INDEX idx_customer_c_custkey ON customer(c_custkey);
+CREATE INDEX idx_part_p_partkey ON part(p_partkey);
+CREATE INDEX idx_orders_o_custkey ON orders(o_custkey);
+CREATE INDEX idx_supplier_s_suppkey ON supplier(s_suppkey);
+CREATE INDEX idx_orders_o_orderkey ON orders(o_orderkey);
+CREATE INDEX idx_nation_n_nationkey ON nation(n_nationkey);
+CREATE INDEX idx_supplier_s_nationkey ON supplier(s_nationkey);
+CREATE INDEX idx_lineitem_l_suppkey ON lineitem(l_suppkey);
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+INFO:root:Running query: q15_3 with timeout: 78.82578420639038
+INFO:root:Running query: q15_4 with timeout: 78.50960850715637
+INFO:root:Running query: q15_5 with timeout: 78.18983888626099
+INFO:root:Running query: q15_6 with timeout: 77.86995100975037
+INFO:root:Running query: q15_7 with timeout: 77.55146169662476
+INFO:root:Running query: q15_8 with timeout: 77.2343225479126
+INFO:root:Running query: q15_9 with timeout: 76.91099381446838
+INFO:root:Running query: q15_10 with timeout: 76.5860686302185
+INFO:root:Running query: q16_1 with timeout: 76.26321482658386
+INFO:root:Running query: q16_2 with timeout: 76.05849170684814
+INFO:root:Running query: q16_3 with timeout: 75.86097621917725
+INFO:root:Running query: q16_4 with timeout: 75.66079211235046
+INFO:root:Running query: q16_5 with timeout: 75.45992112159729
+INFO:root:Running query: q16_6 with timeout: 75.26153421401978
+INFO:root:Running query: q16_7 with timeout: 75.05807447433472
+INFO:root:Running query: q16_8 with timeout: 74.86008501052856
+INFO:root:Running query: q16_9 with timeout: 74.66446137428284
+INFO:root:Running query: q16_10 with timeout: 74.46766018867493
+INFO:root:Running query: q17_1 with timeout: 74.26721000671387
+INFO:root:Running query: q17_2 with timeout: 72.09266829490662
+INFO:root:Running query: q17_3 with timeout: 69.91779637336731
+INFO:root:Running query: q17_4 with timeout: 67.87484908103943
+INFO:root:Running query: q17_5 with timeout: 65.69807744026184
+INFO:root:Running query: q17_6 with timeout: 63.53687906265259
+INFO:root:Running query: q17_7 with timeout: 61.418882846832275
+INFO:root:Running query: q17_8 with timeout: 59.25622487068176
+INFO:root:Running query: q17_9 with timeout: 57.147332191467285
+INFO:root:Running query: q17_10 with timeout: 55.00982141494751
+INFO:root:Running query: q18_1 with timeout: 52.912357330322266
+INFO:root:Running query: q18_2 with timeout: 51.19349479675293
+INFO:root:Running query: q18_3 with timeout: 49.480252265930176
+INFO:root:Running query: q18_4 with timeout: 47.770899057388306
+INFO:root:Running query: q18_5 with timeout: 46.07256817817688
+INFO:root:Running query: q18_6 with timeout: 44.34759163856506
+INFO:root:Running query: q18_7 with timeout: 42.620304346084595
+INFO:root:Running query: q18_8 with timeout: 40.872321128845215
+INFO:root:Running query: q18_9 with timeout: 39.1750864982605
+INFO:root:Running query: q18_10 with timeout: 37.46600341796875
+INFO:root:Running query: q19_1 with timeout: 35.751140832901
+INFO:root:Running query: q19_2 with timeout: 35.698665618896484
+INFO:root:Running query: q19_3 with timeout: 35.64668822288513
+INFO:root:Running query: q19_4 with timeout: 35.58438301086426
+INFO:root:Running query: q19_5 with timeout: 35.53338146209717
+INFO:root:Running query: q19_6 with timeout: 35.480430126190186
+INFO:root:Running query: q19_7 with timeout: 35.427570819854736
+INFO:root:Running query: q19_8 with timeout: 35.37419867515564
+INFO:root:Running query: q19_9 with timeout: 35.321022510528564
+INFO:root:Running query: q19_10 with timeout: 35.268569469451904
+INFO:root:Running query: q20_1 with timeout: 35.2161340713501
+INFO:root:Running query: q20_2 with timeout: 33.77838969230652
+INFO:root:Running query: q20_3 with timeout: 32.32132816314697
+INFO:root:Running query: q20_4 with timeout: 30.892192840576172
+INFO:root:Running query: q20_5 with timeout: 29.43241024017334
+INFO:root:Running query: q20_6 with timeout: 27.97763204574585
+INFO:root:Running query: q20_7 with timeout: 26.530741214752197
+INFO:root:Running query: q20_8 with timeout: 25.042004346847534
+INFO:root:Running query: q20_9 with timeout: 23.621492862701416
+INFO:root:Running query: q20_10 with timeout: 22.174760580062866
+INFO:root:Running query: q21_1 with timeout: 20.703290700912476
+INFO:root:Running query: q21_2 with timeout: 20.232709884643555
+INFO:root:Running query: q21_3 with timeout: 19.771734952926636
+INFO:root:Running query: q21_4 with timeout: 19.29853057861328
+INFO:root:Running query: q21_5 with timeout: 18.819297552108765
+INFO:root:Running query: q21_6 with timeout: 18.309414386749268
+INFO:root:Running query: q21_7 with timeout: 17.83426332473755
+INFO:root:Running query: q21_8 with timeout: 17.356614589691162
+INFO:root:Running query: q21_9 with timeout: 16.882648468017578
+INFO:root:Running query: q21_10 with timeout: 16.412270307540894
+INFO:root:Running query: q22_1 with timeout: 15.940186977386475
+INFO:root:Running query: q22_2 with timeout: 15.860718727111816
+INFO:root:Running query: q22_3 with timeout: 15.780681610107422
+INFO:root:Running query: q22_4 with timeout: 15.690942525863647
+INFO:root:Running query: q22_5 with timeout: 15.602242708206177
+INFO:root:Running query: q22_6 with timeout: 15.514074802398682
+INFO:root:Running query: q22_7 with timeout: 15.427057266235352
+INFO:root:Running query: q22_8 with timeout: 15.343517065048218
+INFO:root:Running query: q22_9 with timeout: 15.264468431472778
+INFO:root:Running query: q22_10 with timeout: 15.181286573410034
+INFO:root:Config config_tpch_tokens_9223372036854775807_0.2_1770574287 succeeded!
+DEBUG:root:Created Indexes: 0, Total Indexes: 14
+INFO:root:{
+  "config_id": "config_tpch_tokens_9223372036854775807_0.2_1770574287",
+  "total_query_execution_time": 149.43550658226013,
+  "total_completed_query_execution_time": 149.43550658226013,
+  "best_execution_time": 149.43550658226013,
+  "duration_seconds": 502.3859832286835,
+  "start_time": 1770574633.282045,
+  "report_ts": 1770574790.63809,
+  "round_num_indexes_created": 0,
+  "round_index_creation_time": 0.0,
+  "round_query_execution_time": 149.43550658226013,
+  "round_completed_queries": 220,
+  "round_config_reset_time": 0.011309623718261719,
+  "round_reconfiguration_time": 7.843029260635376,
+  "queries_completed_total": 220,
+  "num_indexes_created_total": 0,
+  "num_indexes_total": 14,
+  "completed": true,
+  "timeout": 164.54024720191956,
+  "alpha": 10,
+  "driver_config": {
+    "allow_in_place_tablespaces": "off",
+    "allow_system_table_mods": "off",
+    "application_name": "",
+    "archive_cleanup_command": "",
+    "archive_command": "(disabled)",
+    "archive_mode": "off",
+    "archive_timeout": "0",
+    "array_nulls": "on",
+    "authentication_timeout": "1min",
+    "autovacuum": "on",
+    "autovacuum_analyze_scale_factor": "0.1",
+    "autovacuum_analyze_threshold": "50",
+    "autovacuum_freeze_max_age": "200000000",
+    "autovacuum_max_workers": "3",
+    "autovacuum_multixact_freeze_max_age": "400000000",
+    "autovacuum_naptime": "1min",
+    "autovacuum_vacuum_cost_delay": "2ms",
+    "autovacuum_vacuum_cost_limit": "-1",
+    "autovacuum_vacuum_insert_scale_factor": "0.2",
+    "autovacuum_vacuum_insert_threshold": "1000",
+    "autovacuum_vacuum_scale_factor": "0.2",
+    "autovacuum_vacuum_threshold": "50",
+    "autovacuum_work_mem": "-1",
+    "backend_flush_after": "0",
+    "backslash_quote": "safe_encoding",
+    "backtrace_functions": "",
+    "bgwriter_delay": "200ms",
+    "bgwriter_flush_after": "512kB",
+    "bgwriter_lru_maxpages": "100",
+    "bgwriter_lru_multiplier": "2",
+    "block_size": "8192",
+    "bonjour": "off",
+    "bonjour_name": "",
+    "bytea_output": "hex",
+    "check_function_bodies": "on",
+    "checkpoint_completion_target": "0.9",
+    "checkpoint_flush_after": "256kB",
+    "checkpoint_timeout": "5min",
+    "checkpoint_warning": "30s",
+    "client_connection_check_interval": "0",
+    "client_encoding": "UTF8",
+    "client_min_messages": "notice",
+    "cluster_name": "14/main",
+    "commit_delay": "0",
+    "commit_siblings": "5",
+    "compute_query_id": "auto",
+    "config_file": "/etc/postgresql/14/main/postgresql.conf",
+    "constraint_exclusion": "partition",
+    "cpu_index_tuple_cost": "0.005",
+    "cpu_operator_cost": "0.0025",
+    "cpu_tuple_cost": "0.01",
+    "cursor_tuple_fraction": "0.1",
+    "data_checksums": "off",
+    "data_directory": "/var/lib/postgresql/14/main",
+    "data_directory_mode": "0700",
+    "data_sync_retry": "off",
+    "DateStyle": "ISO, MDY",
+    "db_user_namespace": "off",
+    "deadlock_timeout": "1s",
+    "debug_assertions": "off",
+    "debug_discard_caches": "0",
+    "debug_pretty_print": "on",
+    "debug_print_parse": "off",
+    "debug_print_plan": "off",
+    "debug_print_rewritten": "off",
+    "default_statistics_target": "100",
+    "default_table_access_method": "heap",
+    "default_tablespace": "",
+    "default_text_search_config": "pg_catalog.english",
+    "default_toast_compression": "pglz",
+    "default_transaction_deferrable": "off",
+    "default_transaction_isolation": "read committed",
+    "default_transaction_read_only": "off",
+    "dynamic_library_path": "$libdir",
+    "dynamic_shared_memory_type": "posix",
+    "effective_cache_size": "24GB",
+    "effective_io_concurrency": "200",
+    "enable_async_append": "on",
+    "enable_bitmapscan": "on",
+    "enable_gathermerge": "on",
+    "enable_hashagg": "on",
+    "enable_hashjoin": "on",
+    "enable_incremental_sort": "on",
+    "enable_indexonlyscan": "on",
+    "enable_indexscan": "on",
+    "enable_material": "on",
+    "enable_memoize": "on",
+    "enable_mergejoin": "on",
+    "enable_nestloop": "on",
+    "enable_parallel_append": "on",
+    "enable_parallel_hash": "on",
+    "enable_partition_pruning": "on",
+    "enable_partitionwise_aggregate": "off",
+    "enable_partitionwise_join": "off",
+    "enable_seqscan": "on",
+    "enable_sort": "on",
+    "enable_tidscan": "on",
+    "escape_string_warning": "on",
+    "event_source": "PostgreSQL",
+    "exit_on_error": "off",
+    "extension_destdir": "",
+    "external_pid_file": "/var/run/postgresql/14-main.pid",
+    "extra_float_digits": "1",
+    "force_parallel_mode": "off",
+    "from_collapse_limit": "8",
+    "fsync": "on",
+    "full_page_writes": "on",
+    "geqo": "on",
+    "geqo_effort": "5",
+    "geqo_generations": "0",
+    "geqo_pool_size": "0",
+    "geqo_seed": "0",
+    "geqo_selection_bias": "2",
+    "geqo_threshold": "12",
+    "gin_fuzzy_search_limit": "0",
+    "gin_pending_list_limit": "4MB",
+    "hash_mem_multiplier": "1",
+    "hba_file": "/etc/postgresql/14/main/pg_hba.conf",
+    "hot_standby": "on",
+    "hot_standby_feedback": "off",
+    "huge_page_size": "0",
+    "huge_pages": "try",
+    "ident_file": "/etc/postgresql/14/main/pg_ident.conf",
+    "idle_in_transaction_session_timeout": "0",
+    "idle_session_timeout": "0",
+    "ignore_checksum_failure": "off",
+    "ignore_invalid_pages": "off",
+    "ignore_system_indexes": "off",
+    "in_hot_standby": "off",
+    "integer_datetimes": "on",
+    "IntervalStyle": "postgres",
+    "jit": "on",
+    "jit_above_cost": "100000",
+    "jit_debugging_support": "off",
+    "jit_dump_bitcode": "off",
+    "jit_expressions": "on",
+    "jit_inline_above_cost": "500000",
+    "jit_optimize_above_cost": "500000",
+    "jit_profiling_support": "off",
+    "jit_provider": "llvmjit",
+    "jit_tuple_deforming": "on",
+    "join_collapse_limit": "8",
+    "krb_caseins_users": "off",
+    "krb_server_keyfile": "FILE:/etc/postgresql-common/krb5.keytab",
+    "lc_collate": "C.UTF-8",
+    "lc_ctype": "C.UTF-8",
+    "lc_messages": "C.UTF-8",
+    "lc_monetary": "C.UTF-8",
+    "lc_numeric": "C.UTF-8",
+    "lc_time": "C.UTF-8",
+    "listen_addresses": "localhost",
+    "lo_compat_privileges": "off",
+    "local_preload_libraries": "",
+    "lock_timeout": "0",
+    "log_autovacuum_min_duration": "-1",
+    "log_checkpoints": "off",
+    "log_connections": "off",
+    "log_destination": "stderr",
+    "log_directory": "log",
+    "log_disconnections": "off",
+    "log_duration": "off",
+    "log_error_verbosity": "default",
+    "log_executor_stats": "off",
+    "log_file_mode": "0600",
+    "log_filename": "postgresql-%Y-%m-%d_%H%M%S.log",
+    "log_hostname": "off",
+    "log_line_prefix": "%m [%p] %q%u@%d ",
+    "log_lock_waits": "off",
+    "log_min_duration_sample": "-1",
+    "log_min_duration_statement": "-1",
+    "log_min_error_statement": "error",
+    "log_min_messages": "warning",
+    "log_parameter_max_length": "-1",
+    "log_parameter_max_length_on_error": "0",
+    "log_parser_stats": "off",
+    "log_planner_stats": "off",
+    "log_recovery_conflict_waits": "off",
+    "log_replication_commands": "off",
+    "log_rotation_age": "1d",
+    "log_rotation_size": "10MB",
+    "log_statement": "none",
+    "log_statement_sample_rate": "1",
+    "log_statement_stats": "off",
+    "log_temp_files": "-1",
+    "log_timezone": "Etc/UTC",
+    "log_transaction_sample_rate": "0",
+    "log_truncate_on_rotation": "off",
+    "logging_collector": "off",
+    "logical_decoding_work_mem": "64MB",
+    "maintenance_io_concurrency": "10",
+    "maintenance_work_mem": "2GB",
+    "max_connections": "100",
+    "max_files_per_process": "1000",
+    "max_function_args": "100",
+    "max_identifier_length": "63",
+    "max_index_keys": "32",
+    "max_locks_per_transaction": "64",
+    "max_logical_replication_workers": "4",
+    "max_parallel_maintenance_workers": "2",
+    "max_parallel_workers": "4",
+    "max_parallel_workers_per_gather": "2",
+    "max_pred_locks_per_page": "2",
+    "max_pred_locks_per_relation": "-2",
+    "max_pred_locks_per_transaction": "64",
+    "max_prepared_transactions": "0",
+    "max_replication_slots": "10",
+    "max_slot_wal_keep_size": "-1",
+    "max_stack_depth": "2MB",
+    "max_standby_archive_delay": "30s",
+    "max_standby_streaming_delay": "30s",
+    "max_sync_workers_per_subscription": "2",
+    "max_wal_senders": "10",
+    "max_wal_size": "1GB",
+    "max_worker_processes": "4",
+    "min_dynamic_shared_memory": "0",
+    "min_parallel_index_scan_size": "512kB",
+    "min_parallel_table_scan_size": "8MB",
+    "min_wal_size": "80MB",
+    "old_snapshot_threshold": "-1",
+    "parallel_leader_participation": "on",
+    "parallel_setup_cost": "1000",
+    "parallel_tuple_cost": "0.1",
+    "password_encryption": "scram-sha-256",
+    "plan_cache_mode": "auto",
+    "port": "5432",
+    "post_auth_delay": "0",
+    "pre_auth_delay": "0",
+    "primary_conninfo": "",
+    "primary_slot_name": "",
+    "promote_trigger_file": "",
+    "quote_all_identifiers": "off",
+    "random_page_cost": "1.1",
+    "recovery_end_command": "",
+    "recovery_init_sync_method": "fsync",
+    "recovery_min_apply_delay": "0",
+    "recovery_target": "",
+    "recovery_target_action": "pause",
+    "recovery_target_inclusive": "on",
+    "recovery_target_lsn": "",
+    "recovery_target_name": "",
+    "recovery_target_time": "",
+    "recovery_target_timeline": "latest",
+    "recovery_target_xid": "",
+    "remove_temp_files_after_crash": "on",
+    "restart_after_crash": "on",
+    "restore_command": "",
+    "restrict_nonsystem_relation_kind": "",
+    "row_security": "on",
+    "search_path": "\"$user\", public",
+    "segment_size": "1GB",
+    "seq_page_cost": "1",
+    "server_encoding": "UTF8",
+    "server_version": "14.20 (Ubuntu 14.20-0ubuntu0.22.04.1)",
+    "server_version_num": "140020",
+    "session_preload_libraries": "",
+    "session_replication_role": "origin",
+    "shared_buffers": "8GB",
+    "shared_memory_type": "mmap",
+    "shared_preload_libraries": "",
+    "ssl": "on",
+    "ssl_ca_file": "",
+    "ssl_cert_file": "/etc/ssl/certs/ssl-cert-snakeoil.pem",
+    "ssl_ciphers": "HIGH:MEDIUM:+3DES:!aNULL",
+    "ssl_crl_dir": "",
+    "ssl_crl_file": "",
+    "ssl_dh_params_file": "",
+    "ssl_ecdh_curve": "prime256v1",
+    "ssl_key_file": "/etc/ssl/private/ssl-cert-snakeoil.key",
+    "ssl_library": "OpenSSL",
+    "ssl_max_protocol_version": "",
+    "ssl_min_protocol_version": "TLSv1.2",
+    "ssl_passphrase_command": "",
+    "ssl_passphrase_command_supports_reload": "off",
+    "ssl_prefer_server_ciphers": "on",
+    "standard_conforming_strings": "on",
+    "statement_timeout": "0",
+    "stats_temp_directory": "/var/run/postgresql/14-main.pg_stat_tmp",
+    "superuser_reserved_connections": "3",
+    "synchronize_seqscans": "on",
+    "synchronous_commit": "on",
+    "synchronous_standby_names": "",
+    "syslog_facility": "local0",
+    "syslog_ident": "postgres",
+    "syslog_sequence_numbers": "on",
+    "syslog_split_messages": "on",
+    "tcp_keepalives_count": "9",
+    "tcp_keepalives_idle": "7200",
+    "tcp_keepalives_interval": "75",
+    "tcp_user_timeout": "0",
+    "temp_buffers": "8MB",
+    "temp_file_limit": "-1",
+    "temp_tablespaces": "",
+    "TimeZone": "Etc/UTC",
+    "timezone_abbreviations": "Default",
+    "trace_notify": "off",
+    "trace_recovery_messages": "log",
+    "trace_sort": "off",
+    "track_activities": "on",
+    "track_activity_query_size": "1kB",
+    "track_commit_timestamp": "off",
+    "track_counts": "on",
+    "track_functions": "none",
+    "track_io_timing": "off",
+    "track_wal_io_timing": "off",
+    "transaction_deferrable": "off",
+    "transaction_isolation": "read committed",
+    "transaction_read_only": "off",
+    "transform_null_equals": "off",
+    "unix_socket_directories": "/var/run/postgresql",
+    "unix_socket_group": "",
+    "unix_socket_permissions": "0777",
+    "update_process_title": "on",
+    "vacuum_cost_delay": "0",
+    "vacuum_cost_limit": "200",
+    "vacuum_cost_page_dirty": "20",
+    "vacuum_cost_page_hit": "1",
+    "vacuum_cost_page_miss": "2",
+    "vacuum_defer_cleanup_age": "0",
+    "vacuum_failsafe_age": "1600000000",
+    "vacuum_freeze_min_age": "50000000",
+    "vacuum_freeze_table_age": "150000000",
+    "vacuum_multixact_failsafe_age": "1600000000",
+    "vacuum_multixact_freeze_min_age": "5000000",
+    "vacuum_multixact_freeze_table_age": "150000000",
+    "wal_block_size": "8192",
+    "wal_buffers": "16MB",
+    "wal_compression": "off",
+    "wal_consistency_checking": "",
+    "wal_init_zero": "on",
+    "wal_keep_size": "0",
+    "wal_level": "replica",
+    "wal_log_hints": "off",
+    "wal_receiver_create_temp_slot": "off",
+    "wal_receiver_status_interval": "10s",
+    "wal_receiver_timeout": "1min",
+    "wal_recycle": "on",
+    "wal_retrieve_retry_interval": "5s",
+    "wal_segment_size": "16MB",
+    "wal_sender_timeout": "1min",
+    "wal_skip_threshold": "2MB",
+    "wal_sync_method": "fdatasync",
+    "wal_writer_delay": "200ms",
+    "wal_writer_flush_after": "1MB",
+    "work_mem": "64MB",
+    "xmlbinary": "base64",
+    "xmloption": "content",
+    "zero_damaged_pages": "off"
+  },
+  "lambda_tune_config": [
+    "ALTER SYSTEM SET shared_buffers = '8GB';",
+    "ALTER SYSTEM SET effective_cache_size = '24GB';",
+    "ALTER SYSTEM SET effective_io_concurrency = 200;",
+    "ALTER SYSTEM SET max_worker_processes = 4;",
+    "ALTER SYSTEM SET random_page_cost = 1.1;",
+    "ALTER SYSTEM SET max_parallel_workers_per_gather = 2;",
+    "ALTER SYSTEM SET max_parallel_workers = 4;",
+    "ALTER SYSTEM SET maintenance_work_mem = '2GB';",
+    "ALTER SYSTEM SET work_mem = '64MB';"
+  ],
+  "created_indexes": [
+    "idx_supplier_nationkey",
+    "idx_partsupp_partkey",
+    "idx_partsupp_suppkey",
+    "idx_customer_nationkey",
+    "idx_orders_custkey",
+    "idx_lineitem_orderkey",
+    "idx_lineitem_partkey_suppkey",
+    "idx_nation_regionkey"
+  ],
+  "round_completed_query_times": {
+    "q1_1": 2.068845272064209,
+    "q1_2": 1.7314560413360596,
+    "q1_3": 1.677687406539917,
+    "q1_4": 1.687364101409912,
+    "q1_5": 1.7257459163665771,
+    "q1_6": 1.6985366344451904,
+    "q1_7": 1.674773931503296,
+    "q1_8": 1.7283046245574951,
+    "q1_9": 1.702439308166504,
+    "q1_10": 1.6850502490997314,
+    "q2_1": 0.3651261329650879,
+    "q2_2": 0.19934296607971191,
+    "q2_3": 0.1967477798461914,
+    "q2_4": 0.1949324607849121,
+    "q2_5": 0.20078396797180176,
+    "q2_6": 0.19785261154174805,
+    "q2_7": 0.21184873580932617,
+    "q2_8": 0.20060157775878906,
+    "q2_9": 0.21670889854431152,
+    "q2_10": 0.21914148330688477,
+    "q3_1": 0.6603546142578125,
+    "q3_2": 0.46156978607177734,
+    "q3_3": 0.4581778049468994,
+    "q3_4": 0.4888482093811035,
+    "q3_5": 0.5004339218139648,
+    "q3_6": 0.49196696281433105,
+    "q3_7": 0.47720861434936523,
+    "q3_8": 0.4918806552886963,
+    "q3_9": 0.485154390335083,
+    "q3_10": 0.4840104579925537,
+    "q4_1": 0.17701506614685059,
+    "q4_2": 0.17774200439453125,
+    "q4_3": 0.17444229125976562,
+    "q4_4": 0.1763288974761963,
+    "q4_5": 0.1768651008605957,
+    "q4_6": 0.1730191707611084,
+    "q4_7": 0.1689774990081787,
+    "q4_8": 0.16511106491088867,
+    "q4_9": 0.16565537452697754,
+    "q4_10": 0.16676640510559082,
+    "q5_1": 0.265822172164917,
+    "q5_2": 0.2708258628845215,
+    "q5_3": 0.2693977355957031,
+    "q5_4": 0.2700810432434082,
+    "q5_5": 0.27204012870788574,
+    "q5_6": 0.2668938636779785,
+    "q5_7": 0.2763798236846924,
+    "q5_8": 0.2703080177307129,
+    "q5_9": 0.2691662311553955,
+    "q5_10": 0.290264368057251,
+    "q6_1": 0.2781028747558594,
+    "q6_2": 0.27834057807922363,
+    "q6_3": 0.28156089782714844,
+    "q6_4": 0.293262243270874,
+    "q6_5": 0.2807779312133789,
+    "q6_6": 0.2799079418182373,
+    "q6_7": 0.27549147605895996,
+    "q6_8": 0.28087472915649414,
+    "q6_9": 0.2810652256011963,
+    "q6_10": 0.27603697776794434,
+    "q7_1": 0.3478686809539795,
+    "q7_2": 0.3415069580078125,
+    "q7_3": 0.3616948127746582,
+    "q7_4": 0.3454723358154297,
+    "q7_5": 0.33927059173583984,
+    "q7_6": 0.3330800533294678,
+    "q7_7": 0.3298351764678955,
+    "q7_8": 0.33487653732299805,
+    "q7_9": 0.33685803413391113,
+    "q7_10": 0.34597349166870117,
+    "q8_1": 0.20965576171875,
+    "q8_2": 0.2151036262512207,
+    "q8_3": 0.18225836753845215,
+    "q8_4": 0.17732763290405273,
+    "q8_5": 0.17481374740600586,
+    "q8_6": 0.17413711547851562,
+    "q8_7": 0.17692017555236816,
+    "q8_8": 0.17322945594787598,
+    "q8_9": 0.1828169822692871,
+    "q8_10": 0.1799449920654297,
+    "q9_1": 0.5957202911376953,
+    "q9_2": 0.5999939441680908,
+    "q9_3": 0.5900204181671143,
+    "q9_4": 0.5882067680358887,
+    "q9_5": 0.6614668369293213,
+    "q9_6": 0.5979669094085693,
+    "q9_7": 0.772475004196167,
+    "q9_8": 0.5956234931945801,
+    "q9_9": 0.5836427211761475,
+    "q9_10": 0.5872690677642822,
+    "q10_1": 0.32393860816955566,
+    "q10_2": 0.3360929489135742,
+    "q10_3": 0.320880651473999,
+    "q10_4": 0.3276102542877197,
+    "q10_5": 0.3300330638885498,
+    "q10_6": 0.3230147361755371,
+    "q10_7": 0.3266563415527344,
+    "q10_8": 0.3248326778411865,
+    "q10_9": 0.3231017589569092,
+    "q10_10": 0.32366204261779785,
+    "q11_1": 0.08847737312316895,
+    "q11_2": 0.09698319435119629,
+    "q11_3": 0.09627485275268555,
+    "q11_4": 0.09384679794311523,
+    "q11_5": 0.0901193618774414,
+    "q11_6": 0.08812570571899414,
+    "q11_7": 0.09215593338012695,
+    "q11_8": 0.0883185863494873,
+    "q11_9": 0.0876469612121582,
+    "q11_10": 0.0954291820526123,
+    "q12_1": 0.4561295509338379,
+    "q12_2": 0.4433412551879883,
+    "q12_3": 0.4503178596496582,
+    "q12_4": 0.4495525360107422,
+    "q12_5": 0.4794597625732422,
+    "q12_6": 0.46103811264038086,
+    "q12_7": 0.4599728584289551,
+    "q12_8": 0.44797611236572266,
+    "q12_9": 0.4492959976196289,
+    "q12_10": 0.4533579349517822,
+    "q13_1": 1.3133399486541748,
+    "q13_2": 1.2449216842651367,
+    "q13_3": 1.343780517578125,
+    "q13_4": 1.238314151763916,
+    "q13_5": 1.2964363098144531,
+    "q13_6": 1.315458059310913,
+    "q13_7": 1.314497947692871,
+    "q13_8": 1.3919622898101807,
+    "q13_9": 1.3712036609649658,
+    "q13_10": 1.3693032264709473,
+    "q14_1": 2.0810723304748535,
+    "q14_2": 2.077869415283203,
+    "q14_3": 2.0759682655334473,
+    "q14_4": 2.1110143661499023,
+    "q14_5": 2.107102394104004,
+    "q14_6": 1.8706696033477783,
+    "q14_7": 1.8281912803649902,
+    "q14_8": 1.8343226909637451,
+    "q14_9": 1.9894659519195557,
+    "q14_10": 1.9053161144256592,
+    "q15_1": 0.3230166435241699,
+    "q15_2": 0.31714463233947754,
+    "q15_3": 0.3161756992340088,
+    "q15_4": 0.31976962089538574,
+    "q15_5": 0.3198878765106201,
+    "q15_6": 0.31848931312561035,
+    "q15_7": 0.3171391487121582,
+    "q15_8": 0.32332873344421387,
+    "q15_9": 0.32492518424987793,
+    "q15_10": 0.32285380363464355,
+    "q16_1": 0.20472311973571777,
+    "q16_2": 0.19751548767089844,
+    "q16_3": 0.20018410682678223,
+    "q16_4": 0.20087099075317383,
+    "q16_5": 0.19838690757751465,
+    "q16_6": 0.2034597396850586,
+    "q16_7": 0.19798946380615234,
+    "q16_8": 0.19562363624572754,
+    "q16_9": 0.19680118560791016,
+    "q16_10": 0.20045018196105957,
+    "q17_1": 2.174541711807251,
+    "q17_2": 2.1748719215393066,
+    "q17_3": 2.042947292327881,
+    "q17_4": 2.176771640777588,
+    "q17_5": 2.161198377609253,
+    "q17_6": 2.1179962158203125,
+    "q17_7": 2.1626579761505127,
+    "q17_8": 2.1088926792144775,
+    "q17_9": 2.1375107765197754,
+    "q17_10": 2.097464084625244,
+    "q18_1": 1.718862533569336,
+    "q18_2": 1.713242530822754,
+    "q18_3": 1.7093532085418701,
+    "q18_4": 1.6983308792114258,
+    "q18_5": 1.7249765396118164,
+    "q18_6": 1.7272872924804688,
+    "q18_7": 1.7479832172393799,
+    "q18_8": 1.6972346305847168,
+    "q18_9": 1.709083080291748,
+    "q18_10": 1.714862585067749,
+    "q19_1": 0.0524752140045166,
+    "q19_2": 0.05197739601135254,
+    "q19_3": 0.06230521202087402,
+    "q19_4": 0.051001548767089844,
+    "q19_5": 0.05295133590698242,
+    "q19_6": 0.05285930633544922,
+    "q19_7": 0.05337214469909668,
+    "q19_8": 0.053176164627075195,
+    "q19_9": 0.052453041076660156,
+    "q19_10": 0.05243539810180664,
+    "q20_1": 1.437744379043579,
+    "q20_2": 1.457061529159546,
+    "q20_3": 1.4291353225708008,
+    "q20_4": 1.459782600402832,
+    "q20_5": 1.4547781944274902,
+    "q20_6": 1.4468908309936523,
+    "q20_7": 1.488736867904663,
+    "q20_8": 1.4205114841461182,
+    "q20_9": 1.4467322826385498,
+    "q20_10": 1.4714698791503906,
+    "q21_1": 0.4705808162689209,
+    "q21_2": 0.46097493171691895,
+    "q21_3": 0.4732043743133545,
+    "q21_4": 0.4792330265045166,
+    "q21_5": 0.5098831653594971,
+    "q21_6": 0.47515106201171875,
+    "q21_7": 0.4776487350463867,
+    "q21_8": 0.473966121673584,
+    "q21_9": 0.47037816047668457,
+    "q21_10": 0.47208333015441895,
+    "q22_1": 0.0794682502746582,
+    "q22_2": 0.08003711700439453,
+    "q22_3": 0.08973908424377441,
+    "q22_4": 0.0886998176574707,
+    "q22_5": 0.08816790580749512,
+    "q22_6": 0.08701753616333008,
+    "q22_7": 0.08354020118713379,
+    "q22_8": 0.07904863357543945,
+    "q22_9": 0.08318185806274414,
+    "q22_10": 0.07654595375061035
+  }
+}
+INFO:root:New config order
+INFO:root:config_tpch_tokens_9223372036854775807_0.2_1770574279.json: 220
+INFO:root:config_tpch_tokens_9223372036854775807_0.2_1770574283.json: 220
+INFO:root:config_tpch_tokens_9223372036854775807_0.2_1770574287.json: 220
+INFO:root:Resetting configuration
+INFO:root:Resetting Postgres configuration
+INFO:root:Restarting Postgres
+INFO:root:Done!
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+End time: 2026-02-08 18:19:53
+End time (Unix): 1770574793
+Finished Lambda-Tune run 3 at Sun Feb  8 18:19:53 UTC 2026. Exit code: 0
+Saving results for run 3...
+Moved configs to final_data/tpch/increase_queries/220_queries_1gb/test_3/
+Cleared new_config directory
+Moved reports.json to final_data/tpch/increase_queries/220_queries_1gb/test_3/reports_3.json
+Cleared test directory
+Results saved and directories reset for run 3
+Completed Lambda-Tune run 3

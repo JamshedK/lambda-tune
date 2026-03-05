@@ -1,0 +1,1580 @@
+Starting Lambda-Tune run 1 at Sat Feb  7 23:45:20 UTC 2026
+Start time: 2026-02-07 23:45:20
+Start time (Unix): 1770507920
+Running PostgreSQL recovery script...
+📦 Removing corrupted postgresql.auto.conf...
+🔁 Restarting PostgreSQL 14 ...
+RAN command pg_ctlcluster 14 main restart
+Waiting 5 seconds for initial startup...
+⏳ Waiting for PostgreSQL to be ready...
+✅ PostgreSQL 14 is ready!
+/home/karimnazarovj/lambda-tune/lambdatune/utils.py:4: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+INFO:root:LLM Config Dir: new_config
+INFO:root:Getting DBMS driver for POSTGRES with user postgres and db tpch_1_template
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Set parameter WLSAccessID
+INFO:gurobipy:Set parameter WLSAccessID
+Set parameter WLSSecret
+INFO:gurobipy:Set parameter WLSSecret
+Set parameter LicenseID to value 2776476
+INFO:gurobipy:Set parameter LicenseID to value 2776476
+Academic license 2776476 - for non-commercial use only - registered to ja___@ou.edu
+INFO:gurobipy:Academic license 2776476 - for non-commercial use only - registered to ja___@ou.edu
+DEBUG:openai:message='Request to OpenAI API' method=post path=https://api.openai.com/v1/chat/completions
+DEBUG:openai:api_version=None data='{"model": "gpt-4o", "messages": [{"role": "system", "content": "You are a helpful Database Administrator."}, {"role": "user", "content": "Recommend some configuration parameters for postgres to optimize the system\'s performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).\\n\\nEach row in the following list has the following format:\\n{a join key A}:{all the joins with A in the workload}.\\n\\nsupplier.s_nationkey: [\'nation.n_nationkey\']\\nnation.n_regionkey: [\'region.r_regionkey\']\\npartsupp.ps_suppkey: [\'supplier.s_suppkey\']\\npartsupp.ps_partkey: [\'part.p_partkey\']\\norders.o_custkey: [\'customer.c_custkey\']\\nlineitem.l_orderkey: [\'lineitem.l_orderkey\', \'orders.o_orderkey\']\\ncustomer.c_nationkey: [\'nation.n_nationkey\']\\nlineitem.l_partkey: [\'lineitem.l_partkey\', \'part.p_partkey\']\\norders.o_orderkey: [\'lineitem.l_orderkey\']\\ncustomer.c_custkey: [\'orders.o_custkey\']\\nsupplier.s_suppkey: [\'--\', \'lineitem.l_suppkey\', \'partsupp.ps_suppkey\']\\npart.p_partkey: [\'lineitem.l_partkey\']\\nnation.n_nationkey: [\'supplier.s_nationkey\']\\nlineitem.l_suppkey: [\'supplier.s_suppkey\']\\n\\nThe workload runs on a system with the following specs:memory: 32GiB\\ncores: 4\\n\\nYour response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.\\n{\\n\\tcommands: [list of the SQL commands]\\n}"}], "temperature": 0.2, "max_tokens": 4096}' message='Post details'
+DEBUG:urllib3.util.retry:Converted retries value: 2 -> Retry(total=2, connect=None, read=None, redirect=None, status=None)
+DEBUG:urllib3.connectionpool:Starting new HTTPS connection (1): api.openai.com:443
+DEBUG:urllib3.connectionpool:https://api.openai.com:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+DEBUG:openai:message='OpenAI API response' path=https://api.openai.com/v1/chat/completions processing_ms=2382 request_id=req_42ccf53cd17a4aa9b90acd354c00a743 response_code=200
+DEBUG:openai:message='Request to OpenAI API' method=post path=https://api.openai.com/v1/chat/completions
+DEBUG:openai:api_version=None data='{"model": "gpt-4o", "messages": [{"role": "system", "content": "You are a helpful Database Administrator."}, {"role": "user", "content": "Recommend some configuration parameters for postgres to optimize the system\'s performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).\\n\\nEach row in the following list has the following format:\\n{a join key A}:{all the joins with A in the workload}.\\n\\nsupplier.s_nationkey: [\'nation.n_nationkey\']\\nnation.n_regionkey: [\'region.r_regionkey\']\\npartsupp.ps_suppkey: [\'supplier.s_suppkey\']\\npartsupp.ps_partkey: [\'part.p_partkey\']\\norders.o_custkey: [\'customer.c_custkey\']\\nlineitem.l_orderkey: [\'lineitem.l_orderkey\', \'orders.o_orderkey\']\\ncustomer.c_nationkey: [\'nation.n_nationkey\']\\nlineitem.l_partkey: [\'lineitem.l_partkey\', \'part.p_partkey\']\\norders.o_orderkey: [\'lineitem.l_orderkey\']\\ncustomer.c_custkey: [\'orders.o_custkey\']\\nsupplier.s_suppkey: [\'--\', \'lineitem.l_suppkey\', \'partsupp.ps_suppkey\']\\npart.p_partkey: [\'lineitem.l_partkey\']\\nnation.n_nationkey: [\'supplier.s_nationkey\']\\nlineitem.l_suppkey: [\'supplier.s_suppkey\']\\n\\nThe workload runs on a system with the following specs:memory: 32GiB\\ncores: 4\\n\\nYour response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.\\n{\\n\\tcommands: [list of the SQL commands]\\n}"}], "temperature": 0.2, "max_tokens": 4096}' message='Post details'
+DEBUG:urllib3.connectionpool:https://api.openai.com:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+DEBUG:openai:message='OpenAI API response' path=https://api.openai.com/v1/chat/completions processing_ms=1969 request_id=req_ec1000fe2b624b9e856df08d5f9d2d57 response_code=200
+DEBUG:openai:message='Request to OpenAI API' method=post path=https://api.openai.com/v1/chat/completions
+DEBUG:openai:api_version=None data='{"model": "gpt-4o", "messages": [{"role": "system", "content": "You are a helpful Database Administrator."}, {"role": "user", "content": "Recommend some configuration parameters for postgres to optimize the system\'s performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).\\n\\nEach row in the following list has the following format:\\n{a join key A}:{all the joins with A in the workload}.\\n\\nsupplier.s_nationkey: [\'nation.n_nationkey\']\\nnation.n_regionkey: [\'region.r_regionkey\']\\npartsupp.ps_suppkey: [\'supplier.s_suppkey\']\\npartsupp.ps_partkey: [\'part.p_partkey\']\\norders.o_custkey: [\'customer.c_custkey\']\\nlineitem.l_orderkey: [\'lineitem.l_orderkey\', \'orders.o_orderkey\']\\ncustomer.c_nationkey: [\'nation.n_nationkey\']\\nlineitem.l_partkey: [\'lineitem.l_partkey\', \'part.p_partkey\']\\norders.o_orderkey: [\'lineitem.l_orderkey\']\\ncustomer.c_custkey: [\'orders.o_custkey\']\\nsupplier.s_suppkey: [\'--\', \'lineitem.l_suppkey\', \'partsupp.ps_suppkey\']\\npart.p_partkey: [\'lineitem.l_partkey\']\\nnation.n_nationkey: [\'supplier.s_nationkey\']\\nlineitem.l_suppkey: [\'supplier.s_suppkey\']\\n\\nThe workload runs on a system with the following specs:memory: 32GiB\\ncores: 4\\n\\nYour response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.\\n{\\n\\tcommands: [list of the SQL commands]\\n}"}], "temperature": 0.2, "max_tokens": 4096}' message='Post details'
+DEBUG:urllib3.connectionpool:https://api.openai.com:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+DEBUG:openai:message='OpenAI API response' path=https://api.openai.com/v1/chat/completions processing_ms=3094 request_id=req_404f669a1c504fd9b9ada4e4b659c1c7 response_code=200
+INFO:root:Initializing Configuration Selector with the following parameters
+INFO:root:Reset Command: ALTER SYSTEM RESET ALL;
+INFO:root:Enable Query Scheduler: False
+INFO:root:Adaptive Tiimeout: True
+INFO:root:Create All Indexes First: False
+INFO:root:Create Indexes: False
+INFO:root:Drop Indexes: False
+INFO:root:Initial Timeout Seconds: 120
+INFO:root:Timeout Interval: 10
+INFO:root:Max Rounds: 5
+INFO:root:Benchmark Name: tpch
+INFO:root:System: POSTGRES
+INFO:root:Results dir: ./test
+INFO:root:Resetting configuration
+INFO:root:Resetting Postgres configuration
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+DEBUG:root:Resetting config took: 0.010801553726196289
+INFO:root:Resetting Postgres
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers = 4;
+INFO:root:Setting config: ALTER SYSTEM SET maintenance_work_mem = '2GB';
+INFO:root:Setting config: ALTER SYSTEM SET random_page_cost = 1.1;
+INFO:root:Setting config: ALTER SYSTEM SET effective_cache_size = '24GB';
+INFO:root:Setting config: ALTER SYSTEM SET work_mem = '256MB';
+INFO:root:Setting config: ALTER SYSTEM SET max_worker_processes = 4;
+INFO:root:Setting config: ALTER SYSTEM SET seq_page_cost = 1.0;
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers_per_gather = 2;
+INFO:root:Setting config: ALTER SYSTEM SET shared_buffers = '8GB';
+INFO:root:Restarting Postgres
+INFO:root:Done!
+INFO:root:waiting 5 secs...
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+INFO:root:Trying config: config_tpch_tokens_9223372036854775807_0.2_1770507931
+INFO:root:Running query: 1 with timeout: 120
+INFO:root:Running query: 2 with timeout: 117.90408563613892
+INFO:root:Running query: 3 with timeout: 117.53765273094177
+INFO:root:Running query: 4 with timeout: 116.85879969596863
+INFO:root:Running query: 5 with timeout: 116.6849889755249
+INFO:root:Running query: 6 with timeout: 116.40292024612427
+INFO:root:Running query: 7 with timeout: 116.12841272354126
+INFO:root:Running query: 8 with timeout: 115.78837728500366
+INFO:root:Running query: 9 with timeout: 115.59306406974792
+INFO:root:Running query: 10 with timeout: 114.97604703903198
+INFO:root:Running query: 11 with timeout: 114.66282677650452
+INFO:root:Running query: 12 with timeout: 114.58774471282959
+INFO:root:Running query: 13 with timeout: 114.12175917625427
+INFO:root:Running query: 14 with timeout: 112.68992948532104
+INFO:root:Running query: 15 with timeout: 112.36632919311523
+INFO:root:Running query: 16 with timeout: 112.04159832000732
+INFO:root:Running query: 17 with timeout: 111.8263349533081
+INFO:root:Running query: 18 with timeout: 109.7144923210144
+INFO:root:Running query: 19 with timeout: 105.92606735229492
+INFO:root:Running query: 20 with timeout: 105.87216901779175
+INFO:root:Running query: 21 with timeout: 104.47966814041138
+INFO:root:Running query: 22 with timeout: 104.00441575050354
+INFO:root:Config config_tpch_tokens_9223372036854775807_0.2_1770507931 succeeded!
+DEBUG:root:Created Indexes: 0, Total Indexes: 14
+INFO:root:{
+  "config_id": "config_tpch_tokens_9223372036854775807_0.2_1770507931",
+  "total_query_execution_time": 16.0823917388916,
+  "total_completed_query_execution_time": 16.0823917388916,
+  "best_execution_time": 16.0823917388916,
+  "duration_seconds": 23.63571834564209,
+  "start_time": 1770507938.2656715,
+  "report_ts": 1770507961.9013896,
+  "round_num_indexes_created": 0,
+  "round_index_creation_time": 0.0,
+  "round_query_execution_time": 16.0823917388916,
+  "round_completed_queries": 22,
+  "round_config_reset_time": 0.010801553726196289,
+  "round_reconfiguration_time": 7.534269571304321,
+  "queries_completed_total": 22,
+  "num_indexes_created_total": 0,
+  "num_indexes_total": 14,
+  "completed": true,
+  "timeout": 120,
+  "alpha": 10,
+  "driver_config": {
+    "allow_in_place_tablespaces": "off",
+    "allow_system_table_mods": "off",
+    "application_name": "",
+    "archive_cleanup_command": "",
+    "archive_command": "(disabled)",
+    "archive_mode": "off",
+    "archive_timeout": "0",
+    "array_nulls": "on",
+    "authentication_timeout": "1min",
+    "autovacuum": "on",
+    "autovacuum_analyze_scale_factor": "0.1",
+    "autovacuum_analyze_threshold": "50",
+    "autovacuum_freeze_max_age": "200000000",
+    "autovacuum_max_workers": "3",
+    "autovacuum_multixact_freeze_max_age": "400000000",
+    "autovacuum_naptime": "1min",
+    "autovacuum_vacuum_cost_delay": "2ms",
+    "autovacuum_vacuum_cost_limit": "-1",
+    "autovacuum_vacuum_insert_scale_factor": "0.2",
+    "autovacuum_vacuum_insert_threshold": "1000",
+    "autovacuum_vacuum_scale_factor": "0.2",
+    "autovacuum_vacuum_threshold": "50",
+    "autovacuum_work_mem": "-1",
+    "backend_flush_after": "0",
+    "backslash_quote": "safe_encoding",
+    "backtrace_functions": "",
+    "bgwriter_delay": "200ms",
+    "bgwriter_flush_after": "512kB",
+    "bgwriter_lru_maxpages": "100",
+    "bgwriter_lru_multiplier": "2",
+    "block_size": "8192",
+    "bonjour": "off",
+    "bonjour_name": "",
+    "bytea_output": "hex",
+    "check_function_bodies": "on",
+    "checkpoint_completion_target": "0.9",
+    "checkpoint_flush_after": "256kB",
+    "checkpoint_timeout": "5min",
+    "checkpoint_warning": "30s",
+    "client_connection_check_interval": "0",
+    "client_encoding": "UTF8",
+    "client_min_messages": "notice",
+    "cluster_name": "14/main",
+    "commit_delay": "0",
+    "commit_siblings": "5",
+    "compute_query_id": "auto",
+    "config_file": "/etc/postgresql/14/main/postgresql.conf",
+    "constraint_exclusion": "partition",
+    "cpu_index_tuple_cost": "0.005",
+    "cpu_operator_cost": "0.0025",
+    "cpu_tuple_cost": "0.01",
+    "cursor_tuple_fraction": "0.1",
+    "data_checksums": "off",
+    "data_directory": "/var/lib/postgresql/14/main",
+    "data_directory_mode": "0700",
+    "data_sync_retry": "off",
+    "DateStyle": "ISO, MDY",
+    "db_user_namespace": "off",
+    "deadlock_timeout": "1s",
+    "debug_assertions": "off",
+    "debug_discard_caches": "0",
+    "debug_pretty_print": "on",
+    "debug_print_parse": "off",
+    "debug_print_plan": "off",
+    "debug_print_rewritten": "off",
+    "default_statistics_target": "100",
+    "default_table_access_method": "heap",
+    "default_tablespace": "",
+    "default_text_search_config": "pg_catalog.english",
+    "default_toast_compression": "pglz",
+    "default_transaction_deferrable": "off",
+    "default_transaction_isolation": "read committed",
+    "default_transaction_read_only": "off",
+    "dynamic_library_path": "$libdir",
+    "dynamic_shared_memory_type": "posix",
+    "effective_cache_size": "24GB",
+    "effective_io_concurrency": "1",
+    "enable_async_append": "on",
+    "enable_bitmapscan": "on",
+    "enable_gathermerge": "on",
+    "enable_hashagg": "on",
+    "enable_hashjoin": "on",
+    "enable_incremental_sort": "on",
+    "enable_indexonlyscan": "on",
+    "enable_indexscan": "on",
+    "enable_material": "on",
+    "enable_memoize": "on",
+    "enable_mergejoin": "on",
+    "enable_nestloop": "on",
+    "enable_parallel_append": "on",
+    "enable_parallel_hash": "on",
+    "enable_partition_pruning": "on",
+    "enable_partitionwise_aggregate": "off",
+    "enable_partitionwise_join": "off",
+    "enable_seqscan": "on",
+    "enable_sort": "on",
+    "enable_tidscan": "on",
+    "escape_string_warning": "on",
+    "event_source": "PostgreSQL",
+    "exit_on_error": "off",
+    "extension_destdir": "",
+    "external_pid_file": "/var/run/postgresql/14-main.pid",
+    "extra_float_digits": "1",
+    "force_parallel_mode": "off",
+    "from_collapse_limit": "8",
+    "fsync": "on",
+    "full_page_writes": "on",
+    "geqo": "on",
+    "geqo_effort": "5",
+    "geqo_generations": "0",
+    "geqo_pool_size": "0",
+    "geqo_seed": "0",
+    "geqo_selection_bias": "2",
+    "geqo_threshold": "12",
+    "gin_fuzzy_search_limit": "0",
+    "gin_pending_list_limit": "4MB",
+    "hash_mem_multiplier": "1",
+    "hba_file": "/etc/postgresql/14/main/pg_hba.conf",
+    "hot_standby": "on",
+    "hot_standby_feedback": "off",
+    "huge_page_size": "0",
+    "huge_pages": "try",
+    "ident_file": "/etc/postgresql/14/main/pg_ident.conf",
+    "idle_in_transaction_session_timeout": "0",
+    "idle_session_timeout": "0",
+    "ignore_checksum_failure": "off",
+    "ignore_invalid_pages": "off",
+    "ignore_system_indexes": "off",
+    "in_hot_standby": "off",
+    "integer_datetimes": "on",
+    "IntervalStyle": "postgres",
+    "jit": "on",
+    "jit_above_cost": "100000",
+    "jit_debugging_support": "off",
+    "jit_dump_bitcode": "off",
+    "jit_expressions": "on",
+    "jit_inline_above_cost": "500000",
+    "jit_optimize_above_cost": "500000",
+    "jit_profiling_support": "off",
+    "jit_provider": "llvmjit",
+    "jit_tuple_deforming": "on",
+    "join_collapse_limit": "8",
+    "krb_caseins_users": "off",
+    "krb_server_keyfile": "FILE:/etc/postgresql-common/krb5.keytab",
+    "lc_collate": "C.UTF-8",
+    "lc_ctype": "C.UTF-8",
+    "lc_messages": "C.UTF-8",
+    "lc_monetary": "C.UTF-8",
+    "lc_numeric": "C.UTF-8",
+    "lc_time": "C.UTF-8",
+    "listen_addresses": "localhost",
+    "lo_compat_privileges": "off",
+    "local_preload_libraries": "",
+    "lock_timeout": "0",
+    "log_autovacuum_min_duration": "-1",
+    "log_checkpoints": "off",
+    "log_connections": "off",
+    "log_destination": "stderr",
+    "log_directory": "log",
+    "log_disconnections": "off",
+    "log_duration": "off",
+    "log_error_verbosity": "default",
+    "log_executor_stats": "off",
+    "log_file_mode": "0600",
+    "log_filename": "postgresql-%Y-%m-%d_%H%M%S.log",
+    "log_hostname": "off",
+    "log_line_prefix": "%m [%p] %q%u@%d ",
+    "log_lock_waits": "off",
+    "log_min_duration_sample": "-1",
+    "log_min_duration_statement": "-1",
+    "log_min_error_statement": "error",
+    "log_min_messages": "warning",
+    "log_parameter_max_length": "-1",
+    "log_parameter_max_length_on_error": "0",
+    "log_parser_stats": "off",
+    "log_planner_stats": "off",
+    "log_recovery_conflict_waits": "off",
+    "log_replication_commands": "off",
+    "log_rotation_age": "1d",
+    "log_rotation_size": "10MB",
+    "log_statement": "none",
+    "log_statement_sample_rate": "1",
+    "log_statement_stats": "off",
+    "log_temp_files": "-1",
+    "log_timezone": "Etc/UTC",
+    "log_transaction_sample_rate": "0",
+    "log_truncate_on_rotation": "off",
+    "logging_collector": "off",
+    "logical_decoding_work_mem": "64MB",
+    "maintenance_io_concurrency": "10",
+    "maintenance_work_mem": "2GB",
+    "max_connections": "100",
+    "max_files_per_process": "1000",
+    "max_function_args": "100",
+    "max_identifier_length": "63",
+    "max_index_keys": "32",
+    "max_locks_per_transaction": "64",
+    "max_logical_replication_workers": "4",
+    "max_parallel_maintenance_workers": "2",
+    "max_parallel_workers": "4",
+    "max_parallel_workers_per_gather": "2",
+    "max_pred_locks_per_page": "2",
+    "max_pred_locks_per_relation": "-2",
+    "max_pred_locks_per_transaction": "64",
+    "max_prepared_transactions": "0",
+    "max_replication_slots": "10",
+    "max_slot_wal_keep_size": "-1",
+    "max_stack_depth": "2MB",
+    "max_standby_archive_delay": "30s",
+    "max_standby_streaming_delay": "30s",
+    "max_sync_workers_per_subscription": "2",
+    "max_wal_senders": "10",
+    "max_wal_size": "1GB",
+    "max_worker_processes": "4",
+    "min_dynamic_shared_memory": "0",
+    "min_parallel_index_scan_size": "512kB",
+    "min_parallel_table_scan_size": "8MB",
+    "min_wal_size": "80MB",
+    "old_snapshot_threshold": "-1",
+    "parallel_leader_participation": "on",
+    "parallel_setup_cost": "1000",
+    "parallel_tuple_cost": "0.1",
+    "password_encryption": "scram-sha-256",
+    "plan_cache_mode": "auto",
+    "port": "5432",
+    "post_auth_delay": "0",
+    "pre_auth_delay": "0",
+    "primary_conninfo": "",
+    "primary_slot_name": "",
+    "promote_trigger_file": "",
+    "quote_all_identifiers": "off",
+    "random_page_cost": "1.1",
+    "recovery_end_command": "",
+    "recovery_init_sync_method": "fsync",
+    "recovery_min_apply_delay": "0",
+    "recovery_target": "",
+    "recovery_target_action": "pause",
+    "recovery_target_inclusive": "on",
+    "recovery_target_lsn": "",
+    "recovery_target_name": "",
+    "recovery_target_time": "",
+    "recovery_target_timeline": "latest",
+    "recovery_target_xid": "",
+    "remove_temp_files_after_crash": "on",
+    "restart_after_crash": "on",
+    "restore_command": "",
+    "restrict_nonsystem_relation_kind": "",
+    "row_security": "on",
+    "search_path": "\"$user\", public",
+    "segment_size": "1GB",
+    "seq_page_cost": "1",
+    "server_encoding": "UTF8",
+    "server_version": "14.20 (Ubuntu 14.20-0ubuntu0.22.04.1)",
+    "server_version_num": "140020",
+    "session_preload_libraries": "",
+    "session_replication_role": "origin",
+    "shared_buffers": "8GB",
+    "shared_memory_type": "mmap",
+    "shared_preload_libraries": "",
+    "ssl": "on",
+    "ssl_ca_file": "",
+    "ssl_cert_file": "/etc/ssl/certs/ssl-cert-snakeoil.pem",
+    "ssl_ciphers": "HIGH:MEDIUM:+3DES:!aNULL",
+    "ssl_crl_dir": "",
+    "ssl_crl_file": "",
+    "ssl_dh_params_file": "",
+    "ssl_ecdh_curve": "prime256v1",
+    "ssl_key_file": "/etc/ssl/private/ssl-cert-snakeoil.key",
+    "ssl_library": "OpenSSL",
+    "ssl_max_protocol_version": "",
+    "ssl_min_protocol_version": "TLSv1.2",
+    "ssl_passphrase_command": "",
+    "ssl_passphrase_command_supports_reload": "off",
+    "ssl_prefer_server_ciphers": "on",
+    "standard_conforming_strings": "on",
+    "statement_timeout": "0",
+    "stats_temp_directory": "/var/run/postgresql/14-main.pg_stat_tmp",
+    "superuser_reserved_connections": "3",
+    "synchronize_seqscans": "on",
+    "synchronous_commit": "on",
+    "synchronous_standby_names": "",
+    "syslog_facility": "local0",
+    "syslog_ident": "postgres",
+    "syslog_sequence_numbers": "on",
+    "syslog_split_messages": "on",
+    "tcp_keepalives_count": "9",
+    "tcp_keepalives_idle": "7200",
+    "tcp_keepalives_interval": "75",
+    "tcp_user_timeout": "0",
+    "temp_buffers": "8MB",
+    "temp_file_limit": "-1",
+    "temp_tablespaces": "",
+    "TimeZone": "Etc/UTC",
+    "timezone_abbreviations": "Default",
+    "trace_notify": "off",
+    "trace_recovery_messages": "log",
+    "trace_sort": "off",
+    "track_activities": "on",
+    "track_activity_query_size": "1kB",
+    "track_commit_timestamp": "off",
+    "track_counts": "on",
+    "track_functions": "none",
+    "track_io_timing": "off",
+    "track_wal_io_timing": "off",
+    "transaction_deferrable": "off",
+    "transaction_isolation": "read committed",
+    "transaction_read_only": "off",
+    "transform_null_equals": "off",
+    "unix_socket_directories": "/var/run/postgresql",
+    "unix_socket_group": "",
+    "unix_socket_permissions": "0777",
+    "update_process_title": "on",
+    "vacuum_cost_delay": "0",
+    "vacuum_cost_limit": "200",
+    "vacuum_cost_page_dirty": "20",
+    "vacuum_cost_page_hit": "1",
+    "vacuum_cost_page_miss": "2",
+    "vacuum_defer_cleanup_age": "0",
+    "vacuum_failsafe_age": "1600000000",
+    "vacuum_freeze_min_age": "50000000",
+    "vacuum_freeze_table_age": "150000000",
+    "vacuum_multixact_failsafe_age": "1600000000",
+    "vacuum_multixact_freeze_min_age": "5000000",
+    "vacuum_multixact_freeze_table_age": "150000000",
+    "wal_block_size": "8192",
+    "wal_buffers": "16MB",
+    "wal_compression": "off",
+    "wal_consistency_checking": "",
+    "wal_init_zero": "on",
+    "wal_keep_size": "0",
+    "wal_level": "replica",
+    "wal_log_hints": "off",
+    "wal_receiver_create_temp_slot": "off",
+    "wal_receiver_status_interval": "10s",
+    "wal_receiver_timeout": "1min",
+    "wal_recycle": "on",
+    "wal_retrieve_retry_interval": "5s",
+    "wal_segment_size": "16MB",
+    "wal_sender_timeout": "1min",
+    "wal_skip_threshold": "2MB",
+    "wal_sync_method": "fdatasync",
+    "wal_writer_delay": "200ms",
+    "wal_writer_flush_after": "1MB",
+    "work_mem": "256MB",
+    "xmlbinary": "base64",
+    "xmloption": "content",
+    "zero_damaged_pages": "off"
+  },
+  "lambda_tune_config": [
+    "ALTER SYSTEM SET max_parallel_workers = 4;",
+    "ALTER SYSTEM SET maintenance_work_mem = '2GB';",
+    "ALTER SYSTEM SET random_page_cost = 1.1;",
+    "ALTER SYSTEM SET effective_cache_size = '24GB';",
+    "ALTER SYSTEM SET work_mem = '256MB';",
+    "ALTER SYSTEM SET max_worker_processes = 4;",
+    "ALTER SYSTEM SET seq_page_cost = 1.0;",
+    "ALTER SYSTEM SET max_parallel_workers_per_gather = 2;",
+    "ALTER SYSTEM SET shared_buffers = '8GB';"
+  ],
+  "created_indexes": [
+    "idx_supplier_nationkey",
+    "idx_partsupp_partkey",
+    "idx_partsupp_suppkey",
+    "idx_customer_nationkey",
+    "idx_orders_custkey",
+    "idx_lineitem_orderkey",
+    "idx_lineitem_partkey_suppkey",
+    "idx_nation_regionkey"
+  ],
+  "round_completed_query_times": {
+    "1": 2.095914363861084,
+    "2": 0.36643290519714355,
+    "3": 0.6788530349731445,
+    "4": 0.17381072044372559,
+    "5": 0.28206872940063477,
+    "6": 0.2745075225830078,
+    "7": 0.34003543853759766,
+    "8": 0.1953132152557373,
+    "9": 0.6170170307159424,
+    "10": 0.3132202625274658,
+    "11": 0.07508206367492676,
+    "12": 0.4659855365753174,
+    "13": 1.4318296909332275,
+    "14": 0.32360029220581055,
+    "15": 0.32473087310791016,
+    "16": 0.21526336669921875,
+    "17": 2.111842632293701,
+    "18": 3.7884249687194824,
+    "19": 0.05389833450317383,
+    "20": 1.392500877380371,
+    "21": 0.4752523899078369,
+    "22": 0.0868074893951416
+  }
+}
+INFO:root:Resetting configuration
+INFO:root:Resetting Postgres configuration
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+DEBUG:root:Resetting config took: 0.01077413558959961
+INFO:root:Resetting Postgres
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers = 4;
+INFO:root:Setting config: ALTER SYSTEM SET maintenance_work_mem = '2GB';
+INFO:root:Setting config: ALTER SYSTEM SET random_page_cost = 1.1;
+INFO:root:Setting config: ALTER SYSTEM SET effective_io_concurrency = 200;
+INFO:root:Setting config: ALTER SYSTEM SET effective_cache_size = '24GB';
+INFO:root:Setting config: ALTER SYSTEM SET max_worker_processes = 4;
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers_per_gather = 2;
+INFO:root:Setting config: ALTER SYSTEM SET work_mem = '64MB';
+INFO:root:Setting config: ALTER SYSTEM SET shared_buffers = '8GB';
+INFO:root:Restarting Postgres
+INFO:root:Done!
+INFO:root:waiting 5 secs...
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+INFO:root:Trying config: config_tpch_tokens_9223372036854775807_0.2_1770507933
+INFO:root:Found best execution time. Setting timeout to 16.0823917388916 - 0.0 = 16.0823917388916
+INFO:root:Running query: 1 with timeout: 16.0823917388916
+INFO:root:Running query: 2 with timeout: 13.951272249221802
+INFO:root:Running query: 3 with timeout: 13.572110652923584
+INFO:root:Running query: 4 with timeout: 12.901002407073975
+INFO:root:Running query: 5 with timeout: 12.7260582447052
+INFO:root:Running query: 6 with timeout: 12.425475597381592
+INFO:root:Running query: 7 with timeout: 12.146682024002075
+INFO:root:Running query: 8 with timeout: 11.806011438369751
+INFO:root:Running query: 9 with timeout: 11.60654592514038
+INFO:root:Running query: 10 with timeout: 10.994608879089355
+INFO:root:Running query: 11 with timeout: 10.679109573364258
+INFO:root:Running query: 12 with timeout: 10.597998142242432
+INFO:root:Running query: 13 with timeout: 10.145110130310059
+INFO:root:Running query: 14 with timeout: 8.795001029968262
+INFO:root:Running query: 15 with timeout: 8.48986291885376
+INFO:root:Running query: 16 with timeout: 8.172096014022827
+INFO:root:Running query: 17 with timeout: 7.96284031867981
+INFO:root:Running query: 18 with timeout: 5.773251295089722
+INFO:root:Running query: 19 with timeout: 4.056890249252319
+INFO:root:Running query: 20 with timeout: 4.001896142959595
+INFO:root:Running query: 21 with timeout: 2.4480180740356445
+INFO:root:Running query: 22 with timeout: 1.9608948230743408
+INFO:root:Config config_tpch_tokens_9223372036854775807_0.2_1770507933 succeeded!
+DEBUG:root:Created Indexes: 0, Total Indexes: 14
+INFO:root:{
+  "config_id": "config_tpch_tokens_9223372036854775807_0.2_1770507933",
+  "total_query_execution_time": 14.212429285049438,
+  "total_completed_query_execution_time": 14.212429285049438,
+  "best_execution_time": 14.212429285049438,
+  "duration_seconds": 45.73652982711792,
+  "start_time": 1770507961.9038925,
+  "report_ts": 1770507984.0022016,
+  "round_num_indexes_created": 0,
+  "round_index_creation_time": 0.0,
+  "round_query_execution_time": 14.212429285049438,
+  "round_completed_queries": 22,
+  "round_config_reset_time": 0.01077413558959961,
+  "round_reconfiguration_time": 7.867103099822998,
+  "queries_completed_total": 22,
+  "num_indexes_created_total": 0,
+  "num_indexes_total": 14,
+  "completed": true,
+  "timeout": 16.0823917388916,
+  "alpha": 10,
+  "driver_config": {
+    "allow_in_place_tablespaces": "off",
+    "allow_system_table_mods": "off",
+    "application_name": "",
+    "archive_cleanup_command": "",
+    "archive_command": "(disabled)",
+    "archive_mode": "off",
+    "archive_timeout": "0",
+    "array_nulls": "on",
+    "authentication_timeout": "1min",
+    "autovacuum": "on",
+    "autovacuum_analyze_scale_factor": "0.1",
+    "autovacuum_analyze_threshold": "50",
+    "autovacuum_freeze_max_age": "200000000",
+    "autovacuum_max_workers": "3",
+    "autovacuum_multixact_freeze_max_age": "400000000",
+    "autovacuum_naptime": "1min",
+    "autovacuum_vacuum_cost_delay": "2ms",
+    "autovacuum_vacuum_cost_limit": "-1",
+    "autovacuum_vacuum_insert_scale_factor": "0.2",
+    "autovacuum_vacuum_insert_threshold": "1000",
+    "autovacuum_vacuum_scale_factor": "0.2",
+    "autovacuum_vacuum_threshold": "50",
+    "autovacuum_work_mem": "-1",
+    "backend_flush_after": "0",
+    "backslash_quote": "safe_encoding",
+    "backtrace_functions": "",
+    "bgwriter_delay": "200ms",
+    "bgwriter_flush_after": "512kB",
+    "bgwriter_lru_maxpages": "100",
+    "bgwriter_lru_multiplier": "2",
+    "block_size": "8192",
+    "bonjour": "off",
+    "bonjour_name": "",
+    "bytea_output": "hex",
+    "check_function_bodies": "on",
+    "checkpoint_completion_target": "0.9",
+    "checkpoint_flush_after": "256kB",
+    "checkpoint_timeout": "5min",
+    "checkpoint_warning": "30s",
+    "client_connection_check_interval": "0",
+    "client_encoding": "UTF8",
+    "client_min_messages": "notice",
+    "cluster_name": "14/main",
+    "commit_delay": "0",
+    "commit_siblings": "5",
+    "compute_query_id": "auto",
+    "config_file": "/etc/postgresql/14/main/postgresql.conf",
+    "constraint_exclusion": "partition",
+    "cpu_index_tuple_cost": "0.005",
+    "cpu_operator_cost": "0.0025",
+    "cpu_tuple_cost": "0.01",
+    "cursor_tuple_fraction": "0.1",
+    "data_checksums": "off",
+    "data_directory": "/var/lib/postgresql/14/main",
+    "data_directory_mode": "0700",
+    "data_sync_retry": "off",
+    "DateStyle": "ISO, MDY",
+    "db_user_namespace": "off",
+    "deadlock_timeout": "1s",
+    "debug_assertions": "off",
+    "debug_discard_caches": "0",
+    "debug_pretty_print": "on",
+    "debug_print_parse": "off",
+    "debug_print_plan": "off",
+    "debug_print_rewritten": "off",
+    "default_statistics_target": "100",
+    "default_table_access_method": "heap",
+    "default_tablespace": "",
+    "default_text_search_config": "pg_catalog.english",
+    "default_toast_compression": "pglz",
+    "default_transaction_deferrable": "off",
+    "default_transaction_isolation": "read committed",
+    "default_transaction_read_only": "off",
+    "dynamic_library_path": "$libdir",
+    "dynamic_shared_memory_type": "posix",
+    "effective_cache_size": "24GB",
+    "effective_io_concurrency": "200",
+    "enable_async_append": "on",
+    "enable_bitmapscan": "on",
+    "enable_gathermerge": "on",
+    "enable_hashagg": "on",
+    "enable_hashjoin": "on",
+    "enable_incremental_sort": "on",
+    "enable_indexonlyscan": "on",
+    "enable_indexscan": "on",
+    "enable_material": "on",
+    "enable_memoize": "on",
+    "enable_mergejoin": "on",
+    "enable_nestloop": "on",
+    "enable_parallel_append": "on",
+    "enable_parallel_hash": "on",
+    "enable_partition_pruning": "on",
+    "enable_partitionwise_aggregate": "off",
+    "enable_partitionwise_join": "off",
+    "enable_seqscan": "on",
+    "enable_sort": "on",
+    "enable_tidscan": "on",
+    "escape_string_warning": "on",
+    "event_source": "PostgreSQL",
+    "exit_on_error": "off",
+    "extension_destdir": "",
+    "external_pid_file": "/var/run/postgresql/14-main.pid",
+    "extra_float_digits": "1",
+    "force_parallel_mode": "off",
+    "from_collapse_limit": "8",
+    "fsync": "on",
+    "full_page_writes": "on",
+    "geqo": "on",
+    "geqo_effort": "5",
+    "geqo_generations": "0",
+    "geqo_pool_size": "0",
+    "geqo_seed": "0",
+    "geqo_selection_bias": "2",
+    "geqo_threshold": "12",
+    "gin_fuzzy_search_limit": "0",
+    "gin_pending_list_limit": "4MB",
+    "hash_mem_multiplier": "1",
+    "hba_file": "/etc/postgresql/14/main/pg_hba.conf",
+    "hot_standby": "on",
+    "hot_standby_feedback": "off",
+    "huge_page_size": "0",
+    "huge_pages": "try",
+    "ident_file": "/etc/postgresql/14/main/pg_ident.conf",
+    "idle_in_transaction_session_timeout": "0",
+    "idle_session_timeout": "0",
+    "ignore_checksum_failure": "off",
+    "ignore_invalid_pages": "off",
+    "ignore_system_indexes": "off",
+    "in_hot_standby": "off",
+    "integer_datetimes": "on",
+    "IntervalStyle": "postgres",
+    "jit": "on",
+    "jit_above_cost": "100000",
+    "jit_debugging_support": "off",
+    "jit_dump_bitcode": "off",
+    "jit_expressions": "on",
+    "jit_inline_above_cost": "500000",
+    "jit_optimize_above_cost": "500000",
+    "jit_profiling_support": "off",
+    "jit_provider": "llvmjit",
+    "jit_tuple_deforming": "on",
+    "join_collapse_limit": "8",
+    "krb_caseins_users": "off",
+    "krb_server_keyfile": "FILE:/etc/postgresql-common/krb5.keytab",
+    "lc_collate": "C.UTF-8",
+    "lc_ctype": "C.UTF-8",
+    "lc_messages": "C.UTF-8",
+    "lc_monetary": "C.UTF-8",
+    "lc_numeric": "C.UTF-8",
+    "lc_time": "C.UTF-8",
+    "listen_addresses": "localhost",
+    "lo_compat_privileges": "off",
+    "local_preload_libraries": "",
+    "lock_timeout": "0",
+    "log_autovacuum_min_duration": "-1",
+    "log_checkpoints": "off",
+    "log_connections": "off",
+    "log_destination": "stderr",
+    "log_directory": "log",
+    "log_disconnections": "off",
+    "log_duration": "off",
+    "log_error_verbosity": "default",
+    "log_executor_stats": "off",
+    "log_file_mode": "0600",
+    "log_filename": "postgresql-%Y-%m-%d_%H%M%S.log",
+    "log_hostname": "off",
+    "log_line_prefix": "%m [%p] %q%u@%d ",
+    "log_lock_waits": "off",
+    "log_min_duration_sample": "-1",
+    "log_min_duration_statement": "-1",
+    "log_min_error_statement": "error",
+    "log_min_messages": "warning",
+    "log_parameter_max_length": "-1",
+    "log_parameter_max_length_on_error": "0",
+    "log_parser_stats": "off",
+    "log_planner_stats": "off",
+    "log_recovery_conflict_waits": "off",
+    "log_replication_commands": "off",
+    "log_rotation_age": "1d",
+    "log_rotation_size": "10MB",
+    "log_statement": "none",
+    "log_statement_sample_rate": "1",
+    "log_statement_stats": "off",
+    "log_temp_files": "-1",
+    "log_timezone": "Etc/UTC",
+    "log_transaction_sample_rate": "0",
+    "log_truncate_on_rotation": "off",
+    "logging_collector": "off",
+    "logical_decoding_work_mem": "64MB",
+    "maintenance_io_concurrency": "10",
+    "maintenance_work_mem": "2GB",
+    "max_connections": "100",
+    "max_files_per_process": "1000",
+    "max_function_args": "100",
+    "max_identifier_length": "63",
+    "max_index_keys": "32",
+    "max_locks_per_transaction": "64",
+    "max_logical_replication_workers": "4",
+    "max_parallel_maintenance_workers": "2",
+    "max_parallel_workers": "4",
+    "max_parallel_workers_per_gather": "2",
+    "max_pred_locks_per_page": "2",
+    "max_pred_locks_per_relation": "-2",
+    "max_pred_locks_per_transaction": "64",
+    "max_prepared_transactions": "0",
+    "max_replication_slots": "10",
+    "max_slot_wal_keep_size": "-1",
+    "max_stack_depth": "2MB",
+    "max_standby_archive_delay": "30s",
+    "max_standby_streaming_delay": "30s",
+    "max_sync_workers_per_subscription": "2",
+    "max_wal_senders": "10",
+    "max_wal_size": "1GB",
+    "max_worker_processes": "4",
+    "min_dynamic_shared_memory": "0",
+    "min_parallel_index_scan_size": "512kB",
+    "min_parallel_table_scan_size": "8MB",
+    "min_wal_size": "80MB",
+    "old_snapshot_threshold": "-1",
+    "parallel_leader_participation": "on",
+    "parallel_setup_cost": "1000",
+    "parallel_tuple_cost": "0.1",
+    "password_encryption": "scram-sha-256",
+    "plan_cache_mode": "auto",
+    "port": "5432",
+    "post_auth_delay": "0",
+    "pre_auth_delay": "0",
+    "primary_conninfo": "",
+    "primary_slot_name": "",
+    "promote_trigger_file": "",
+    "quote_all_identifiers": "off",
+    "random_page_cost": "1.1",
+    "recovery_end_command": "",
+    "recovery_init_sync_method": "fsync",
+    "recovery_min_apply_delay": "0",
+    "recovery_target": "",
+    "recovery_target_action": "pause",
+    "recovery_target_inclusive": "on",
+    "recovery_target_lsn": "",
+    "recovery_target_name": "",
+    "recovery_target_time": "",
+    "recovery_target_timeline": "latest",
+    "recovery_target_xid": "",
+    "remove_temp_files_after_crash": "on",
+    "restart_after_crash": "on",
+    "restore_command": "",
+    "restrict_nonsystem_relation_kind": "",
+    "row_security": "on",
+    "search_path": "\"$user\", public",
+    "segment_size": "1GB",
+    "seq_page_cost": "1",
+    "server_encoding": "UTF8",
+    "server_version": "14.20 (Ubuntu 14.20-0ubuntu0.22.04.1)",
+    "server_version_num": "140020",
+    "session_preload_libraries": "",
+    "session_replication_role": "origin",
+    "shared_buffers": "8GB",
+    "shared_memory_type": "mmap",
+    "shared_preload_libraries": "",
+    "ssl": "on",
+    "ssl_ca_file": "",
+    "ssl_cert_file": "/etc/ssl/certs/ssl-cert-snakeoil.pem",
+    "ssl_ciphers": "HIGH:MEDIUM:+3DES:!aNULL",
+    "ssl_crl_dir": "",
+    "ssl_crl_file": "",
+    "ssl_dh_params_file": "",
+    "ssl_ecdh_curve": "prime256v1",
+    "ssl_key_file": "/etc/ssl/private/ssl-cert-snakeoil.key",
+    "ssl_library": "OpenSSL",
+    "ssl_max_protocol_version": "",
+    "ssl_min_protocol_version": "TLSv1.2",
+    "ssl_passphrase_command": "",
+    "ssl_passphrase_command_supports_reload": "off",
+    "ssl_prefer_server_ciphers": "on",
+    "standard_conforming_strings": "on",
+    "statement_timeout": "0",
+    "stats_temp_directory": "/var/run/postgresql/14-main.pg_stat_tmp",
+    "superuser_reserved_connections": "3",
+    "synchronize_seqscans": "on",
+    "synchronous_commit": "on",
+    "synchronous_standby_names": "",
+    "syslog_facility": "local0",
+    "syslog_ident": "postgres",
+    "syslog_sequence_numbers": "on",
+    "syslog_split_messages": "on",
+    "tcp_keepalives_count": "9",
+    "tcp_keepalives_idle": "7200",
+    "tcp_keepalives_interval": "75",
+    "tcp_user_timeout": "0",
+    "temp_buffers": "8MB",
+    "temp_file_limit": "-1",
+    "temp_tablespaces": "",
+    "TimeZone": "Etc/UTC",
+    "timezone_abbreviations": "Default",
+    "trace_notify": "off",
+    "trace_recovery_messages": "log",
+    "trace_sort": "off",
+    "track_activities": "on",
+    "track_activity_query_size": "1kB",
+    "track_commit_timestamp": "off",
+    "track_counts": "on",
+    "track_functions": "none",
+    "track_io_timing": "off",
+    "track_wal_io_timing": "off",
+    "transaction_deferrable": "off",
+    "transaction_isolation": "read committed",
+    "transaction_read_only": "off",
+    "transform_null_equals": "off",
+    "unix_socket_directories": "/var/run/postgresql",
+    "unix_socket_group": "",
+    "unix_socket_permissions": "0777",
+    "update_process_title": "on",
+    "vacuum_cost_delay": "0",
+    "vacuum_cost_limit": "200",
+    "vacuum_cost_page_dirty": "20",
+    "vacuum_cost_page_hit": "1",
+    "vacuum_cost_page_miss": "2",
+    "vacuum_defer_cleanup_age": "0",
+    "vacuum_failsafe_age": "1600000000",
+    "vacuum_freeze_min_age": "50000000",
+    "vacuum_freeze_table_age": "150000000",
+    "vacuum_multixact_failsafe_age": "1600000000",
+    "vacuum_multixact_freeze_min_age": "5000000",
+    "vacuum_multixact_freeze_table_age": "150000000",
+    "wal_block_size": "8192",
+    "wal_buffers": "16MB",
+    "wal_compression": "off",
+    "wal_consistency_checking": "",
+    "wal_init_zero": "on",
+    "wal_keep_size": "0",
+    "wal_level": "replica",
+    "wal_log_hints": "off",
+    "wal_receiver_create_temp_slot": "off",
+    "wal_receiver_status_interval": "10s",
+    "wal_receiver_timeout": "1min",
+    "wal_recycle": "on",
+    "wal_retrieve_retry_interval": "5s",
+    "wal_segment_size": "16MB",
+    "wal_sender_timeout": "1min",
+    "wal_skip_threshold": "2MB",
+    "wal_sync_method": "fdatasync",
+    "wal_writer_delay": "200ms",
+    "wal_writer_flush_after": "1MB",
+    "work_mem": "64MB",
+    "xmlbinary": "base64",
+    "xmloption": "content",
+    "zero_damaged_pages": "off"
+  },
+  "lambda_tune_config": [
+    "ALTER SYSTEM SET max_parallel_workers = 4;",
+    "ALTER SYSTEM SET maintenance_work_mem = '2GB';",
+    "ALTER SYSTEM SET random_page_cost = 1.1;",
+    "ALTER SYSTEM SET effective_io_concurrency = 200;",
+    "ALTER SYSTEM SET effective_cache_size = '24GB';",
+    "ALTER SYSTEM SET max_worker_processes = 4;",
+    "ALTER SYSTEM SET max_parallel_workers_per_gather = 2;",
+    "ALTER SYSTEM SET work_mem = '64MB';",
+    "ALTER SYSTEM SET shared_buffers = '8GB';"
+  ],
+  "created_indexes": [
+    "idx_supplier_nationkey",
+    "idx_partsupp_partkey",
+    "idx_partsupp_suppkey",
+    "idx_customer_nationkey",
+    "idx_orders_custkey",
+    "idx_lineitem_orderkey",
+    "idx_lineitem_partkey_suppkey",
+    "idx_nation_regionkey"
+  ],
+  "round_completed_query_times": {
+    "1": 2.1311194896698,
+    "2": 0.3791615962982178,
+    "3": 0.6711082458496094,
+    "4": 0.17494416236877441,
+    "5": 0.3005826473236084,
+    "6": 0.2787935733795166,
+    "7": 0.3406705856323242,
+    "8": 0.19946551322937012,
+    "9": 0.6119370460510254,
+    "10": 0.31549930572509766,
+    "11": 0.08111143112182617,
+    "12": 0.45288801193237305,
+    "13": 1.3501091003417969,
+    "14": 0.30513811111450195,
+    "15": 0.3177669048309326,
+    "16": 0.20925569534301758,
+    "17": 2.189589023590088,
+    "18": 1.7163610458374023,
+    "19": 0.05499410629272461,
+    "20": 1.5538780689239502,
+    "21": 0.4871232509613037,
+    "22": 0.09093236923217773
+  }
+}
+INFO:root:Resetting configuration
+INFO:root:Resetting Postgres configuration
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+DEBUG:root:Resetting config took: 0.011126041412353516
+INFO:root:Resetting Postgres
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers = 4;
+INFO:root:Setting config: ALTER SYSTEM SET maintenance_work_mem = '2GB';
+INFO:root:Setting config: ALTER SYSTEM SET random_page_cost = 1.1;
+INFO:root:Setting config: ALTER SYSTEM SET effective_io_concurrency = 200;
+INFO:root:Setting config: ALTER SYSTEM SET effective_cache_size = '24GB';
+INFO:root:Setting config: ALTER SYSTEM SET work_mem = '256MB';
+INFO:root:Setting config: ALTER SYSTEM SET max_worker_processes = 4;
+INFO:root:Setting config: ALTER SYSTEM SET max_parallel_workers_per_gather = 2;
+INFO:root:Setting config: ALTER SYSTEM SET shared_buffers = '8GB';
+INFO:root:Restarting Postgres
+INFO:root:Done!
+INFO:root:waiting 5 secs...
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+INFO:root:Trying config: config_tpch_tokens_9223372036854775807_0.2_1770507937
+INFO:root:Found best execution time. Setting timeout to 14.212429285049438 - 0.0 = 14.212429285049438
+INFO:root:Running query: 1 with timeout: 14.212429285049438
+INFO:root:Running query: 2 with timeout: 12.11198091506958
+INFO:root:Running query: 3 with timeout: 11.740605592727661
+INFO:root:Running query: 4 with timeout: 11.08121109008789
+INFO:root:Running query: 5 with timeout: 10.902477741241455
+INFO:root:Running query: 6 with timeout: 10.59224796295166
+INFO:root:Running query: 7 with timeout: 10.30913257598877
+INFO:root:Running query: 8 with timeout: 9.967668771743774
+INFO:root:Running query: 9 with timeout: 9.77105164527893
+INFO:root:Running query: 10 with timeout: 9.178199052810669
+INFO:root:Running query: 11 with timeout: 8.864744186401367
+INFO:root:Running query: 12 with timeout: 8.79022765159607
+INFO:root:Running query: 13 with timeout: 8.338772535324097
+INFO:root:Running query: 14 with timeout: 6.973455429077148
+INFO:root:Running query: 15 with timeout: 6.674648284912109
+INFO:root:Running query: 16 with timeout: 6.345958471298218
+INFO:root:Running query: 17 with timeout: 6.135376214981079
+INFO:root:Running query: 18 with timeout: 4.19734263420105
+INFO:root:Running query: 19 with timeout: 0.4258120059967041
+INFO:root:Running query: 20 with timeout: 0.372039794921875
+INFO:root:Config exceeded timeout
+INFO:root:{
+  "config_id": "config_tpch_tokens_9223372036854775807_0.2_1770507937",
+  "total_query_execution_time": 14.223253726959229,
+  "total_completed_query_execution_time": 13.840389490127563,
+  "best_execution_time": 14.212429285049438,
+  "duration_seconds": 67.84722113609314,
+  "start_time": 1770507984.0054183,
+  "report_ts": 1770508006.1128924,
+  "round_num_indexes_created": 0,
+  "round_index_creation_time": 0.0,
+  "round_query_execution_time": 14.223253726959229,
+  "round_completed_queries": 19,
+  "round_config_reset_time": 0.011126041412353516,
+  "round_reconfiguration_time": 7.865904331207275,
+  "queries_completed_total": 19,
+  "num_indexes_created_total": 0,
+  "num_indexes_total": 14,
+  "completed": false,
+  "timeout": 14.212429285049438,
+  "alpha": 10,
+  "driver_config": {
+    "allow_in_place_tablespaces": "off",
+    "allow_system_table_mods": "off",
+    "application_name": "",
+    "archive_cleanup_command": "",
+    "archive_command": "(disabled)",
+    "archive_mode": "off",
+    "archive_timeout": "0",
+    "array_nulls": "on",
+    "authentication_timeout": "1min",
+    "autovacuum": "on",
+    "autovacuum_analyze_scale_factor": "0.1",
+    "autovacuum_analyze_threshold": "50",
+    "autovacuum_freeze_max_age": "200000000",
+    "autovacuum_max_workers": "3",
+    "autovacuum_multixact_freeze_max_age": "400000000",
+    "autovacuum_naptime": "1min",
+    "autovacuum_vacuum_cost_delay": "2ms",
+    "autovacuum_vacuum_cost_limit": "-1",
+    "autovacuum_vacuum_insert_scale_factor": "0.2",
+    "autovacuum_vacuum_insert_threshold": "1000",
+    "autovacuum_vacuum_scale_factor": "0.2",
+    "autovacuum_vacuum_threshold": "50",
+    "autovacuum_work_mem": "-1",
+    "backend_flush_after": "0",
+    "backslash_quote": "safe_encoding",
+    "backtrace_functions": "",
+    "bgwriter_delay": "200ms",
+    "bgwriter_flush_after": "512kB",
+    "bgwriter_lru_maxpages": "100",
+    "bgwriter_lru_multiplier": "2",
+    "block_size": "8192",
+    "bonjour": "off",
+    "bonjour_name": "",
+    "bytea_output": "hex",
+    "check_function_bodies": "on",
+    "checkpoint_completion_target": "0.9",
+    "checkpoint_flush_after": "256kB",
+    "checkpoint_timeout": "5min",
+    "checkpoint_warning": "30s",
+    "client_connection_check_interval": "0",
+    "client_encoding": "UTF8",
+    "client_min_messages": "notice",
+    "cluster_name": "14/main",
+    "commit_delay": "0",
+    "commit_siblings": "5",
+    "compute_query_id": "auto",
+    "config_file": "/etc/postgresql/14/main/postgresql.conf",
+    "constraint_exclusion": "partition",
+    "cpu_index_tuple_cost": "0.005",
+    "cpu_operator_cost": "0.0025",
+    "cpu_tuple_cost": "0.01",
+    "cursor_tuple_fraction": "0.1",
+    "data_checksums": "off",
+    "data_directory": "/var/lib/postgresql/14/main",
+    "data_directory_mode": "0700",
+    "data_sync_retry": "off",
+    "DateStyle": "ISO, MDY",
+    "db_user_namespace": "off",
+    "deadlock_timeout": "1s",
+    "debug_assertions": "off",
+    "debug_discard_caches": "0",
+    "debug_pretty_print": "on",
+    "debug_print_parse": "off",
+    "debug_print_plan": "off",
+    "debug_print_rewritten": "off",
+    "default_statistics_target": "100",
+    "default_table_access_method": "heap",
+    "default_tablespace": "",
+    "default_text_search_config": "pg_catalog.english",
+    "default_toast_compression": "pglz",
+    "default_transaction_deferrable": "off",
+    "default_transaction_isolation": "read committed",
+    "default_transaction_read_only": "off",
+    "dynamic_library_path": "$libdir",
+    "dynamic_shared_memory_type": "posix",
+    "effective_cache_size": "24GB",
+    "effective_io_concurrency": "200",
+    "enable_async_append": "on",
+    "enable_bitmapscan": "on",
+    "enable_gathermerge": "on",
+    "enable_hashagg": "on",
+    "enable_hashjoin": "on",
+    "enable_incremental_sort": "on",
+    "enable_indexonlyscan": "on",
+    "enable_indexscan": "on",
+    "enable_material": "on",
+    "enable_memoize": "on",
+    "enable_mergejoin": "on",
+    "enable_nestloop": "on",
+    "enable_parallel_append": "on",
+    "enable_parallel_hash": "on",
+    "enable_partition_pruning": "on",
+    "enable_partitionwise_aggregate": "off",
+    "enable_partitionwise_join": "off",
+    "enable_seqscan": "on",
+    "enable_sort": "on",
+    "enable_tidscan": "on",
+    "escape_string_warning": "on",
+    "event_source": "PostgreSQL",
+    "exit_on_error": "off",
+    "extension_destdir": "",
+    "external_pid_file": "/var/run/postgresql/14-main.pid",
+    "extra_float_digits": "1",
+    "force_parallel_mode": "off",
+    "from_collapse_limit": "8",
+    "fsync": "on",
+    "full_page_writes": "on",
+    "geqo": "on",
+    "geqo_effort": "5",
+    "geqo_generations": "0",
+    "geqo_pool_size": "0",
+    "geqo_seed": "0",
+    "geqo_selection_bias": "2",
+    "geqo_threshold": "12",
+    "gin_fuzzy_search_limit": "0",
+    "gin_pending_list_limit": "4MB",
+    "hash_mem_multiplier": "1",
+    "hba_file": "/etc/postgresql/14/main/pg_hba.conf",
+    "hot_standby": "on",
+    "hot_standby_feedback": "off",
+    "huge_page_size": "0",
+    "huge_pages": "try",
+    "ident_file": "/etc/postgresql/14/main/pg_ident.conf",
+    "idle_in_transaction_session_timeout": "0",
+    "idle_session_timeout": "0",
+    "ignore_checksum_failure": "off",
+    "ignore_invalid_pages": "off",
+    "ignore_system_indexes": "off",
+    "in_hot_standby": "off",
+    "integer_datetimes": "on",
+    "IntervalStyle": "postgres",
+    "jit": "on",
+    "jit_above_cost": "100000",
+    "jit_debugging_support": "off",
+    "jit_dump_bitcode": "off",
+    "jit_expressions": "on",
+    "jit_inline_above_cost": "500000",
+    "jit_optimize_above_cost": "500000",
+    "jit_profiling_support": "off",
+    "jit_provider": "llvmjit",
+    "jit_tuple_deforming": "on",
+    "join_collapse_limit": "8",
+    "krb_caseins_users": "off",
+    "krb_server_keyfile": "FILE:/etc/postgresql-common/krb5.keytab",
+    "lc_collate": "C.UTF-8",
+    "lc_ctype": "C.UTF-8",
+    "lc_messages": "C.UTF-8",
+    "lc_monetary": "C.UTF-8",
+    "lc_numeric": "C.UTF-8",
+    "lc_time": "C.UTF-8",
+    "listen_addresses": "localhost",
+    "lo_compat_privileges": "off",
+    "local_preload_libraries": "",
+    "lock_timeout": "0",
+    "log_autovacuum_min_duration": "-1",
+    "log_checkpoints": "off",
+    "log_connections": "off",
+    "log_destination": "stderr",
+    "log_directory": "log",
+    "log_disconnections": "off",
+    "log_duration": "off",
+    "log_error_verbosity": "default",
+    "log_executor_stats": "off",
+    "log_file_mode": "0600",
+    "log_filename": "postgresql-%Y-%m-%d_%H%M%S.log",
+    "log_hostname": "off",
+    "log_line_prefix": "%m [%p] %q%u@%d ",
+    "log_lock_waits": "off",
+    "log_min_duration_sample": "-1",
+    "log_min_duration_statement": "-1",
+    "log_min_error_statement": "error",
+    "log_min_messages": "warning",
+    "log_parameter_max_length": "-1",
+    "log_parameter_max_length_on_error": "0",
+    "log_parser_stats": "off",
+    "log_planner_stats": "off",
+    "log_recovery_conflict_waits": "off",
+    "log_replication_commands": "off",
+    "log_rotation_age": "1d",
+    "log_rotation_size": "10MB",
+    "log_statement": "none",
+    "log_statement_sample_rate": "1",
+    "log_statement_stats": "off",
+    "log_temp_files": "-1",
+    "log_timezone": "Etc/UTC",
+    "log_transaction_sample_rate": "0",
+    "log_truncate_on_rotation": "off",
+    "logging_collector": "off",
+    "logical_decoding_work_mem": "64MB",
+    "maintenance_io_concurrency": "10",
+    "maintenance_work_mem": "2GB",
+    "max_connections": "100",
+    "max_files_per_process": "1000",
+    "max_function_args": "100",
+    "max_identifier_length": "63",
+    "max_index_keys": "32",
+    "max_locks_per_transaction": "64",
+    "max_logical_replication_workers": "4",
+    "max_parallel_maintenance_workers": "2",
+    "max_parallel_workers": "4",
+    "max_parallel_workers_per_gather": "2",
+    "max_pred_locks_per_page": "2",
+    "max_pred_locks_per_relation": "-2",
+    "max_pred_locks_per_transaction": "64",
+    "max_prepared_transactions": "0",
+    "max_replication_slots": "10",
+    "max_slot_wal_keep_size": "-1",
+    "max_stack_depth": "2MB",
+    "max_standby_archive_delay": "30s",
+    "max_standby_streaming_delay": "30s",
+    "max_sync_workers_per_subscription": "2",
+    "max_wal_senders": "10",
+    "max_wal_size": "1GB",
+    "max_worker_processes": "4",
+    "min_dynamic_shared_memory": "0",
+    "min_parallel_index_scan_size": "512kB",
+    "min_parallel_table_scan_size": "8MB",
+    "min_wal_size": "80MB",
+    "old_snapshot_threshold": "-1",
+    "parallel_leader_participation": "on",
+    "parallel_setup_cost": "1000",
+    "parallel_tuple_cost": "0.1",
+    "password_encryption": "scram-sha-256",
+    "plan_cache_mode": "auto",
+    "port": "5432",
+    "post_auth_delay": "0",
+    "pre_auth_delay": "0",
+    "primary_conninfo": "",
+    "primary_slot_name": "",
+    "promote_trigger_file": "",
+    "quote_all_identifiers": "off",
+    "random_page_cost": "1.1",
+    "recovery_end_command": "",
+    "recovery_init_sync_method": "fsync",
+    "recovery_min_apply_delay": "0",
+    "recovery_target": "",
+    "recovery_target_action": "pause",
+    "recovery_target_inclusive": "on",
+    "recovery_target_lsn": "",
+    "recovery_target_name": "",
+    "recovery_target_time": "",
+    "recovery_target_timeline": "latest",
+    "recovery_target_xid": "",
+    "remove_temp_files_after_crash": "on",
+    "restart_after_crash": "on",
+    "restore_command": "",
+    "restrict_nonsystem_relation_kind": "",
+    "row_security": "on",
+    "search_path": "\"$user\", public",
+    "segment_size": "1GB",
+    "seq_page_cost": "1",
+    "server_encoding": "UTF8",
+    "server_version": "14.20 (Ubuntu 14.20-0ubuntu0.22.04.1)",
+    "server_version_num": "140020",
+    "session_preload_libraries": "",
+    "session_replication_role": "origin",
+    "shared_buffers": "8GB",
+    "shared_memory_type": "mmap",
+    "shared_preload_libraries": "",
+    "ssl": "on",
+    "ssl_ca_file": "",
+    "ssl_cert_file": "/etc/ssl/certs/ssl-cert-snakeoil.pem",
+    "ssl_ciphers": "HIGH:MEDIUM:+3DES:!aNULL",
+    "ssl_crl_dir": "",
+    "ssl_crl_file": "",
+    "ssl_dh_params_file": "",
+    "ssl_ecdh_curve": "prime256v1",
+    "ssl_key_file": "/etc/ssl/private/ssl-cert-snakeoil.key",
+    "ssl_library": "OpenSSL",
+    "ssl_max_protocol_version": "",
+    "ssl_min_protocol_version": "TLSv1.2",
+    "ssl_passphrase_command": "",
+    "ssl_passphrase_command_supports_reload": "off",
+    "ssl_prefer_server_ciphers": "on",
+    "standard_conforming_strings": "on",
+    "statement_timeout": "0",
+    "stats_temp_directory": "/var/run/postgresql/14-main.pg_stat_tmp",
+    "superuser_reserved_connections": "3",
+    "synchronize_seqscans": "on",
+    "synchronous_commit": "on",
+    "synchronous_standby_names": "",
+    "syslog_facility": "local0",
+    "syslog_ident": "postgres",
+    "syslog_sequence_numbers": "on",
+    "syslog_split_messages": "on",
+    "tcp_keepalives_count": "9",
+    "tcp_keepalives_idle": "7200",
+    "tcp_keepalives_interval": "75",
+    "tcp_user_timeout": "0",
+    "temp_buffers": "8MB",
+    "temp_file_limit": "-1",
+    "temp_tablespaces": "",
+    "TimeZone": "Etc/UTC",
+    "timezone_abbreviations": "Default",
+    "trace_notify": "off",
+    "trace_recovery_messages": "log",
+    "trace_sort": "off",
+    "track_activities": "on",
+    "track_activity_query_size": "1kB",
+    "track_commit_timestamp": "off",
+    "track_counts": "on",
+    "track_functions": "none",
+    "track_io_timing": "off",
+    "track_wal_io_timing": "off",
+    "transaction_deferrable": "off",
+    "transaction_isolation": "read committed",
+    "transaction_read_only": "off",
+    "transform_null_equals": "off",
+    "unix_socket_directories": "/var/run/postgresql",
+    "unix_socket_group": "",
+    "unix_socket_permissions": "0777",
+    "update_process_title": "on",
+    "vacuum_cost_delay": "0",
+    "vacuum_cost_limit": "200",
+    "vacuum_cost_page_dirty": "20",
+    "vacuum_cost_page_hit": "1",
+    "vacuum_cost_page_miss": "2",
+    "vacuum_defer_cleanup_age": "0",
+    "vacuum_failsafe_age": "1600000000",
+    "vacuum_freeze_min_age": "50000000",
+    "vacuum_freeze_table_age": "150000000",
+    "vacuum_multixact_failsafe_age": "1600000000",
+    "vacuum_multixact_freeze_min_age": "5000000",
+    "vacuum_multixact_freeze_table_age": "150000000",
+    "wal_block_size": "8192",
+    "wal_buffers": "16MB",
+    "wal_compression": "off",
+    "wal_consistency_checking": "",
+    "wal_init_zero": "on",
+    "wal_keep_size": "0",
+    "wal_level": "replica",
+    "wal_log_hints": "off",
+    "wal_receiver_create_temp_slot": "off",
+    "wal_receiver_status_interval": "10s",
+    "wal_receiver_timeout": "1min",
+    "wal_recycle": "on",
+    "wal_retrieve_retry_interval": "5s",
+    "wal_segment_size": "16MB",
+    "wal_sender_timeout": "1min",
+    "wal_skip_threshold": "2MB",
+    "wal_sync_method": "fdatasync",
+    "wal_writer_delay": "200ms",
+    "wal_writer_flush_after": "1MB",
+    "work_mem": "256MB",
+    "xmlbinary": "base64",
+    "xmloption": "content",
+    "zero_damaged_pages": "off"
+  },
+  "lambda_tune_config": [
+    "ALTER SYSTEM SET max_parallel_workers = 4;",
+    "ALTER SYSTEM SET maintenance_work_mem = '2GB';",
+    "ALTER SYSTEM SET random_page_cost = 1.1;",
+    "ALTER SYSTEM SET effective_io_concurrency = 200;",
+    "ALTER SYSTEM SET effective_cache_size = '24GB';",
+    "ALTER SYSTEM SET work_mem = '256MB';",
+    "ALTER SYSTEM SET max_worker_processes = 4;",
+    "ALTER SYSTEM SET max_parallel_workers_per_gather = 2;",
+    "ALTER SYSTEM SET shared_buffers = '8GB';"
+  ],
+  "created_indexes": [
+    "idx_supplier_nationkey",
+    "idx_partsupp_partkey",
+    "idx_partsupp_suppkey",
+    "idx_customer_nationkey",
+    "idx_orders_custkey",
+    "idx_lineitem_orderkey",
+    "idx_lineitem_partkey_suppkey",
+    "idx_nation_regionkey"
+  ],
+  "round_completed_query_times": {
+    "1": 2.1004483699798584,
+    "2": 0.37137532234191895,
+    "3": 0.6593945026397705,
+    "4": 0.17873334884643555,
+    "5": 0.3102297782897949,
+    "6": 0.2831153869628906,
+    "7": 0.3414638042449951,
+    "8": 0.19661712646484375,
+    "9": 0.5928525924682617,
+    "10": 0.31345486640930176,
+    "11": 0.07451653480529785,
+    "12": 0.45145511627197266,
+    "13": 1.3653171062469482,
+    "14": 0.29880714416503906,
+    "15": 0.3286898136138916,
+    "16": 0.21058225631713867,
+    "17": 1.9380335807800293,
+    "18": 3.7715306282043457,
+    "19": 0.0537722110748291
+  }
+}
+INFO:root:New config order
+INFO:root:config_tpch_tokens_9223372036854775807_0.2_1770507931.json: 19
+INFO:root:config_tpch_tokens_9223372036854775807_0.2_1770507933.json: 19
+INFO:root:config_tpch_tokens_9223372036854775807_0.2_1770507937.json: 19
+INFO:root:Resetting configuration
+INFO:root:Resetting Postgres configuration
+INFO:root:Restarting Postgres
+INFO:root:Done!
+INFO:root:Connected to Postgres with dbname tpch_1_template user postgres
+INFO:root:Done!
+Recommend some configuration parameters for postgres to optimize the system's performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).
+
+Each row in the following list has the following format:
+{a join key A}:{all the joins with A in the workload}.
+
+supplier.s_nationkey: ['nation.n_nationkey']
+nation.n_regionkey: ['region.r_regionkey']
+partsupp.ps_suppkey: ['supplier.s_suppkey']
+partsupp.ps_partkey: ['part.p_partkey']
+orders.o_custkey: ['customer.c_custkey']
+lineitem.l_orderkey: ['lineitem.l_orderkey', 'orders.o_orderkey']
+customer.c_nationkey: ['nation.n_nationkey']
+lineitem.l_partkey: ['lineitem.l_partkey', 'part.p_partkey']
+orders.o_orderkey: ['lineitem.l_orderkey']
+customer.c_custkey: ['orders.o_custkey']
+supplier.s_suppkey: ['--', 'lineitem.l_suppkey', 'partsupp.ps_suppkey']
+part.p_partkey: ['lineitem.l_partkey']
+nation.n_nationkey: ['supplier.s_nationkey']
+lineitem.l_suppkey: ['supplier.s_suppkey']
+
+The workload runs on a system with the following specs:memory: 32GiB
+cores: 4
+
+Your response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.
+{
+	commands: [list of the SQL commands]
+}
+Done: new_config
+Recommend some configuration parameters for postgres to optimize the system's performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).
+
+Each row in the following list has the following format:
+{a join key A}:{all the joins with A in the workload}.
+
+supplier.s_nationkey: ['nation.n_nationkey']
+nation.n_regionkey: ['region.r_regionkey']
+partsupp.ps_suppkey: ['supplier.s_suppkey']
+partsupp.ps_partkey: ['part.p_partkey']
+orders.o_custkey: ['customer.c_custkey']
+lineitem.l_orderkey: ['lineitem.l_orderkey', 'orders.o_orderkey']
+customer.c_nationkey: ['nation.n_nationkey']
+lineitem.l_partkey: ['lineitem.l_partkey', 'part.p_partkey']
+orders.o_orderkey: ['lineitem.l_orderkey']
+customer.c_custkey: ['orders.o_custkey']
+supplier.s_suppkey: ['--', 'lineitem.l_suppkey', 'partsupp.ps_suppkey']
+part.p_partkey: ['lineitem.l_partkey']
+nation.n_nationkey: ['supplier.s_nationkey']
+lineitem.l_suppkey: ['supplier.s_suppkey']
+
+The workload runs on a system with the following specs:memory: 32GiB
+cores: 4
+
+Your response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.
+{
+	commands: [list of the SQL commands]
+}
+Done: new_config
+Recommend some configuration parameters for postgres to optimize the system's performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).
+
+Each row in the following list has the following format:
+{a join key A}:{all the joins with A in the workload}.
+
+supplier.s_nationkey: ['nation.n_nationkey']
+nation.n_regionkey: ['region.r_regionkey']
+partsupp.ps_suppkey: ['supplier.s_suppkey']
+partsupp.ps_partkey: ['part.p_partkey']
+orders.o_custkey: ['customer.c_custkey']
+lineitem.l_orderkey: ['lineitem.l_orderkey', 'orders.o_orderkey']
+customer.c_nationkey: ['nation.n_nationkey']
+lineitem.l_partkey: ['lineitem.l_partkey', 'part.p_partkey']
+orders.o_orderkey: ['lineitem.l_orderkey']
+customer.c_custkey: ['orders.o_custkey']
+supplier.s_suppkey: ['--', 'lineitem.l_suppkey', 'partsupp.ps_suppkey']
+part.p_partkey: ['lineitem.l_partkey']
+nation.n_nationkey: ['supplier.s_nationkey']
+lineitem.l_suppkey: ['supplier.s_suppkey']
+
+The workload runs on a system with the following specs:memory: 32GiB
+cores: 4
+
+Your response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.
+{
+	commands: [list of the SQL commands]
+}
+Done: new_config
+Loading: config_tpch_tokens_9223372036854775807_0.2_1770507931.json
+Loading: config_tpch_tokens_9223372036854775807_0.2_1770507933.json
+Loading: config_tpch_tokens_9223372036854775807_0.2_1770507937.json
+CREATE INDEX idx_orders_o_custkey ON orders(o_custkey);
+CREATE INDEX idx_partsupp_ps_partkey ON partsupp(ps_partkey);
+CREATE INDEX idx_part_p_partkey ON part(p_partkey);
+CREATE INDEX idx_nation_n_nationkey ON nation(n_nationkey);
+CREATE INDEX idx_orders_o_orderkey ON orders(o_orderkey);
+CREATE INDEX idx_lineitem_l_partkey ON lineitem(l_partkey);
+CREATE INDEX idx_customer_c_nationkey ON customer(c_nationkey);
+CREATE INDEX idx_supplier_s_nationkey ON supplier(s_nationkey);
+CREATE INDEX idx_lineitem_l_orderkey ON lineitem(l_orderkey);
+CREATE INDEX idx_lineitem_l_suppkey ON lineitem(l_suppkey);
+CREATE INDEX idx_supplier_s_suppkey ON supplier(s_suppkey);
+CREATE INDEX idx_nation_n_regionkey ON nation(n_regionkey);
+CREATE INDEX idx_customer_c_custkey ON customer(c_custkey);
+CREATE INDEX idx_partsupp_ps_suppkey ON partsupp(ps_suppkey);
+CREATE INDEX ON customer (c_nationkey);
+CREATE INDEX ON partsupp (ps_suppkey);
+CREATE INDEX ON customer (c_custkey);
+CREATE INDEX ON partsupp (ps_partkey);
+CREATE INDEX ON lineitem (l_orderkey);
+CREATE INDEX ON part (p_partkey);
+CREATE INDEX ON orders (o_custkey);
+CREATE INDEX ON supplier (s_suppkey);
+CREATE INDEX ON supplier (s_nationkey);
+CREATE INDEX ON nation (n_nationkey);
+CREATE INDEX ON lineitem (l_partkey);
+CREATE INDEX ON nation (n_regionkey);
+CREATE INDEX ON lineitem (l_suppkey);
+CREATE INDEX ON orders (o_orderkey);
+CREATE INDEX idx_orders_o_custkey ON orders(o_custkey);
+CREATE INDEX idx_partsupp_ps_partkey ON partsupp(ps_partkey);
+CREATE INDEX idx_part_p_partkey ON part(p_partkey);
+CREATE INDEX idx_nation_n_nationkey ON nation(n_nationkey);
+CREATE INDEX idx_orders_o_orderkey ON orders(o_orderkey);
+CREATE INDEX idx_lineitem_l_partkey ON lineitem(l_partkey);
+CREATE INDEX idx_customer_c_nationkey ON customer(c_nationkey);
+CREATE INDEX idx_supplier_s_nationkey ON supplier(s_nationkey);
+CREATE INDEX idx_lineitem_l_orderkey ON lineitem(l_orderkey);
+CREATE INDEX idx_lineitem_l_suppkey ON lineitem(l_suppkey);
+CREATE INDEX idx_supplier_s_suppkey ON supplier(s_suppkey);
+CREATE INDEX idx_nation_n_regionkey ON nation(n_regionkey);
+CREATE INDEX idx_customer_c_custkey ON customer(c_custkey);
+CREATE INDEX idx_partsupp_ps_suppkey ON partsupp(ps_suppkey);
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+End time: 2026-02-07 23:46:49
+End time (Unix): 1770508009
+Finished Lambda-Tune run 1 at Sat Feb  7 23:46:49 UTC 2026. Exit code: 0
+Saving results for run 1...
+Moved configs to final_data/tpch/increase_data_size/22_queries_1gb/test_1/
+Cleared new_config directory
+Moved reports.json to final_data/tpch/increase_data_size/22_queries_1gb/test_1/reports_1.json
+Cleared test directory
+Results saved and directories reset for run 1
+Completed Lambda-Tune run 1

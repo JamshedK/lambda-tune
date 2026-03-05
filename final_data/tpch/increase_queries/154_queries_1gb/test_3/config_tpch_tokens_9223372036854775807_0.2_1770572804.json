@@ -1,0 +1,39 @@
+{
+  "prompt": "Recommend some configuration parameters for postgres to optimize the system's performance. Such parameters might include system-level configurations, like memory, query optimizer hints (such as join strategies, scan costs, parallelism, etc), or query-level configurations.Include index recommendations (CREATE INDEX).\n\nEach row in the following list has the following format:\n{a join key A}:{all the joins with A in the workload}.\n\nsupplier.s_nationkey: ['nation.n_nationkey']\nnation.n_regionkey: ['region.r_regionkey']\npartsupp.ps_suppkey: ['supplier.s_suppkey']\npartsupp.ps_partkey: ['part.p_partkey']\norders.o_custkey: ['customer.c_custkey']\nlineitem.l_orderkey: ['lineitem.l_orderkey', 'orders.o_orderkey']\ncustomer.c_nationkey: ['nation.n_nationkey']\nlineitem.l_partkey: ['lineitem.l_partkey', 'part.p_partkey']\norders.o_orderkey: ['lineitem.l_orderkey']\ncustomer.c_custkey: ['orders.o_custkey']\nsupplier.s_suppkey: ['--', 'lineitem.l_suppkey', 'partsupp.ps_suppkey']\npart.p_partkey: ['lineitem.l_partkey']\nnation.n_nationkey: ['supplier.s_nationkey']\nlineitem.l_suppkey: ['supplier.s_suppkey']\n\nThe workload runs on a system with the following specs:memory: 32GiB\ncores: 4\n\nYour response should strictly consist of a python-compatible JSON response of the following schema. Do not include any additional text in the prompt, such as descriptions or intros. Return just apython-compatible list only.\n{\n\tcommands: [list of the SQL commands]\n}",
+  "response": {
+    "id": "chatcmpl-D739kL6LlaHNoPjheJ9WvKMqFeHY7",
+    "object": "chat.completion",
+    "created": 1770572800,
+    "model": "gpt-4o-2024-08-06",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```json\n{\n    \"commands\": [\n        \"ALTER SYSTEM SET shared_buffers = '8GB';\",\n        \"ALTER SYSTEM SET work_mem = '256MB';\",\n        \"ALTER SYSTEM SET maintenance_work_mem = '2GB';\",\n        \"ALTER SYSTEM SET effective_cache_size = '24GB';\",\n        \"ALTER SYSTEM SET max_parallel_workers_per_gather = 2;\",\n        \"ALTER SYSTEM SET max_worker_processes = 4;\",\n        \"ALTER SYSTEM SET max_parallel_workers = 4;\",\n        \"ALTER SYSTEM SET random_page_cost = 1.1;\",\n        \"ALTER SYSTEM SET effective_io_concurrency = 200;\",\n        \"CREATE INDEX idx_supplier_s_nationkey ON supplier(s_nationkey);\",\n        \"CREATE INDEX idx_nation_n_regionkey ON nation(n_regionkey);\",\n        \"CREATE INDEX idx_partsupp_ps_suppkey ON partsupp(ps_suppkey);\",\n        \"CREATE INDEX idx_partsupp_ps_partkey ON partsupp(ps_partkey);\",\n        \"CREATE INDEX idx_orders_o_custkey ON orders(o_custkey);\",\n        \"CREATE INDEX idx_lineitem_l_orderkey ON lineitem(l_orderkey);\",\n        \"CREATE INDEX idx_customer_c_nationkey ON customer(c_nationkey);\",\n        \"CREATE INDEX idx_lineitem_l_partkey ON lineitem(l_partkey);\",\n        \"CREATE INDEX idx_orders_o_orderkey ON orders(o_orderkey);\",\n        \"CREATE INDEX idx_customer_c_custkey ON customer(c_custkey);\",\n        \"CREATE INDEX idx_supplier_s_suppkey ON supplier(s_suppkey);\",\n        \"CREATE INDEX idx_part_p_partkey ON part(p_partkey);\",\n        \"CREATE INDEX idx_nation_n_nationkey ON nation(n_nationkey);\",\n        \"CREATE INDEX idx_lineitem_l_suppkey ON lineitem(l_suppkey);\"\n    ]\n}\n```",
+          "refusal": null,
+          "annotations": []
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 375,
+      "completion_tokens": 386,
+      "total_tokens": 761,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    "service_tier": "default",
+    "system_fingerprint": "fp_ad98c18a04"
+  }
+}
