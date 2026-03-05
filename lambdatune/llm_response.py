@@ -23,7 +23,18 @@ class LLMResponse:
         return self.hidden_table_cols
 
     def get_config(self, hide=False):
-        config = json.loads(self.config)["commands"]
+        # Strip markdown code blocks if present
+        content = self.config.strip()
+        if content.startswith("```"):
+            # Remove ```json or ``` at start and ``` at end
+            lines = content.split('\n')
+            if lines[0].startswith("```"):
+                lines = lines[1:]  # Remove first line with ```json
+            if lines[-1].strip() == "```":
+                lines = lines[:-1]  # Remove last line with ```
+            content = '\n'.join(lines)
+        
+        config = json.loads(content)["commands"]
 
         if self.has_hidden_table_cols() and not hide:
             for idx, cfg in enumerate(config):

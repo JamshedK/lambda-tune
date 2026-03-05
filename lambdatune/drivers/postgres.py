@@ -65,7 +65,7 @@ class PostgresDriver(Driver):
                 )
                 self.cursor = self.conn.cursor()
                 self.cursor.connection.autocommit = True
-                logging.info("Connected to Postgres")
+                logging.info(f"Connected to Postgres with dbname {self.config['db']} user {self.config['user']}") 
                 break
             except Exception as e:
                 logging.warning(f"Attempt {attempt} failed: {e}")
@@ -111,13 +111,23 @@ class PostgresDriver(Driver):
                 print(f"Setting config: {conf}")
                 cursor.execute(conf)
 
+        # Convert CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN
+        query_to_use = query
+        if 'create view' in query.lower():
+            query_to_use = query.replace('create view', 'with', 1)
+            query_to_use = query_to_use.replace(') as\n', ') as MATERIALIZED (', 1)
+            query_to_use = query_to_use.replace(';\n\n\nselect', ')\n\n\nselect', 1)
+            # Remove DROP VIEW statement
+            if 'drop view' in query_to_use.lower():
+                query_to_use = query_to_use[:query_to_use.lower().rfind('drop view')].rstrip(';\n')
+            print("Transformed CREATE VIEW to WITH ... AS MATERIALIZED for EXPLAIN")
 
         explain_cmd = "EXPLAIN "
 
         if explain_json:
             explain_cmd += "(FORMAT JSON)"
 
-        explain_cmd = f"{explain_cmd} {query}"
+        explain_cmd = f"{explain_cmd} {query_to_use}"
         cursor.execute(explain_cmd)
         plan = cursor.fetchall()
 
@@ -158,7 +168,7 @@ class PostgresDriver(Driver):
 
             try:
                 if analyze:
-                    explain_cmd = f"{explain_cmd} {query}"
+                    explain_cmd = f"{explain_cmd} {query_to_use}"
                     cursor.execute(explain_cmd)
 
                     if explain_json:
@@ -167,7 +177,7 @@ class PostgresDriver(Driver):
                         plan = cursor.fetchall()
                         plan = '\n'.join([d[0] for d in plan])
                 else:
-                    cursor.execute(query)
+                    cursor.execute(query_to_use)
 
                 duration = (time.time() - start) * 1_000
             except Exception as e:

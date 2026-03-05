@@ -1,5 +1,5 @@
 
-with revenue0 as (
+with revenue0  as MATERIALIZED (
 	select
 		l_suppkey as supplier_no,
 		sum(l_extendedprice * (1 - l_discount)) as total_revenue
