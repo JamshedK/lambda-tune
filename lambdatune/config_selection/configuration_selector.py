@@ -195,10 +195,12 @@ class ConfigurationSelector:
             raise Exception("No configurations were found.")
 
         # run under default configuration
-        default_execution_time = self.run_query_under_default()
+        # default_execution_time = self.run_query_under_default()
+
+        # logging.info(f"Default configuration execution time: {default_execution_time}")
         # Save default config execution time to reports
-        reports_output = f"{self.results_dir}/reports.json"
-        self.save_default_configuration_data_to_reports(reports_output, default_execution_time)
+        # reports_output = f"{self.results_dir}/reports.json"
+        # self.save_default_configuration_data_to_reports(reports_output, default_execution_time)
 
         start: float = time.time()
         while rounds_ran < self.max_rounds:

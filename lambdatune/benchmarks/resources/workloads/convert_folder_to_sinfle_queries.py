@@ -1,6 +1,6 @@
 import os
 
-queries_dir = './88_queries_out'
+queries_dir = './440_queries_out'
 output_file = './tpch_88.sql'
 
 # Get all .sql files and sort them naturally
